@@ -36,6 +36,10 @@ public class SceneManager {
 
         switchToFXML("/fxml/guest/guest-main.fxml");
     }
+    public void logout() {
+        currentGuest = null;
+        switchToFXML("/fxml/auth/login.fxml");
+    }
 
     public void switchScene(Parent root) {
 

@@ -3,21 +3,20 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:id="guestRoot"
             fx:controller="gui.controller.guest.GuestMainController"
             prefWidth="1050"
             prefHeight="650"
-            stylesheets="@/css/guest.css"            style="-fx-background-color:#F8F7F4;">
+            stylesheets="@/css/guest.css"
+            style="-fx-background-color:#F8F7F4;">
 
     <!-- SIDEBAR -->
     <left>
-        <VBox prefWidth="210"
-              spacing="12"
+        <VBox prefWidth="210" spacing="12"
               style="-fx-background-color:#102344;
                      -fx-padding:25 12 20 12;">
 
-            <!-- HOTEL LOGO -->
-            <VBox alignment="CENTER"
-                  spacing="5"
+            <VBox alignment="CENTER" spacing="5"
                   style="-fx-padding:0 0 25 0;">
 
                 <Label text="♛"
@@ -33,16 +32,15 @@
             </VBox>
 
             <!-- NAVIGATION -->
+
             <Button text="▣   Book a Room"
+                    onAction="#showBooking"
                     maxWidth="Infinity"
                     prefHeight="43"
-                    style="-fx-background-color:linear-gradient(#F8D992,#D69B39);
-                           -fx-text-fill:#102344;
-                           -fx-font-size:14px;
-                           -fx-font-weight:bold;
-                           -fx-background-radius:10;"/>
+                    styleClass="guest-nav-button"/>
 
             <Button text="▤   My Reservations"
+                    onAction="#showMyReservations"
                     maxWidth="Infinity"
                     prefHeight="42"
                     styleClass="guest-nav-button"/>
@@ -77,10 +75,10 @@
             <Separator/>
 
             <Button text="⇥   Logout"
+                    onAction="#logout"
                     maxWidth="Infinity"
                     prefHeight="42"
                     styleClass="guest-nav-button"/>
-
         </VBox>
     </left>
 
@@ -102,34 +100,31 @@
                            text="Welcome!"
                            wrapText="true"
                            style="-fx-text-fill:#102344;
-                  -fx-font-size:30px;
-                  -fx-font-weight:bold;"/>
+                                  -fx-font-size:30px;
+                                  -fx-font-weight:bold;"/>
 
                     <Label text="Enjoy your stay at Elite Hotel."
                            style="-fx-text-fill:#687180;
-                  -fx-font-size:14px;"/>
+                                  -fx-font-size:14px;"/>
 
                     <Separator/>
 
                     <Label text="Book a Room"
                            style="-fx-text-fill:#102344;
-                  -fx-font-size:24px;
-                  -fx-font-weight:bold;"/>
+                                  -fx-font-size:24px;
+                                  -fx-font-weight:bold;"/>
 
                     <Label text="Explore our rooms, then reserve the type you love."
                            wrapText="true"
                            style="-fx-text-fill:#687180;
-                  -fx-font-size:14px;"/>
+                                  -fx-font-size:14px;"/>
 
                 </VBox>
 
                 <!-- MATCHING FILTERS -->
-                <HBox spacing="12"
-                      alignment="BOTTOM_LEFT">
+                <HBox spacing="12" alignment="BOTTOM_LEFT">
 
-                    <VBox spacing="7"
-                          HBox.hgrow="ALWAYS">
-
+                    <VBox spacing="7" HBox.hgrow="ALWAYS">
                         <Label text="Check-in Date"
                                styleClass="filter-label"/>
 
@@ -138,9 +133,7 @@
                                     prefHeight="40"/>
                     </VBox>
 
-                    <VBox spacing="7"
-                          HBox.hgrow="ALWAYS">
-
+                    <VBox spacing="7" HBox.hgrow="ALWAYS">
                         <Label text="Check-out Date"
                                styleClass="filter-label"/>
 
@@ -149,9 +142,7 @@
                                     prefHeight="40"/>
                     </VBox>
 
-                    <VBox spacing="7"
-                          HBox.hgrow="ALWAYS">
-
+                    <VBox spacing="7" HBox.hgrow="ALWAYS">
                         <Label text="Room Type"
                                styleClass="filter-label"/>
 
@@ -160,9 +151,7 @@
                                   prefHeight="40"/>
                     </VBox>
 
-                    <VBox spacing="7"
-                          prefWidth="85">
-
+                    <VBox spacing="7" prefWidth="85">
                         <Label text="Guests"
                                styleClass="filter-label"/>
 
@@ -184,8 +173,7 @@
                 </HBox>
 
                 <!-- ROOMS HEADER -->
-                <HBox spacing="12"
-                      alignment="CENTER_LEFT">
+                <HBox spacing="12" alignment="CENTER_LEFT">
 
                     <Label text="Explore Our Rooms"
                            style="-fx-text-fill:#102344;
@@ -196,12 +184,10 @@
                             onAction="#showAllRooms"/>
                 </HBox>
 
-                <!-- STATUS MESSAGE -->
                 <Label fx:id="statusLabel"
                        wrapText="true"
                        style="-fx-text-fill:#687180;"/>
 
-                <!-- DYNAMIC ROOM CARDS -->
                 <VBox fx:id="roomsContainer"
                       spacing="16"
                       fillWidth="true"/>
