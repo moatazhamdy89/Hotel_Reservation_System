@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controller.receptionist.InvoicesController"
+            fitToWidth="true"
+            fitToHeight="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            stylesheets="@../../css/receptionist.css"
+            style="-fx-background: #FCF7F3;">
+
+    <content>
+
+        <VBox spacing="12"
+              style="-fx-background-color: #FCF7F3;">
+
+            <padding>
+                <Insets top="18" right="25"
+                        bottom="18" left="25"/>
+            </padding>
+
+            <VBox spacing="4">
+
+                <Label text="Invoices"
+                       style="-fx-font-size: 28;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #14243E;"/>
+
+                <Label text="View hotel invoices and manage payments."
+                       style="-fx-font-size: 13;
+                              -fx-text-fill: #687180;"/>
+
+            </VBox>
+
+            <HBox spacing="12">
+
+                <VBox alignment="CENTER"
+                      spacing="3"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="dashboard-card">
+
+                    <Label text="▤"
+                           styleClass="dashboard-icon"/>
+
+                    <Label fx:id="totalInvoicesCount"
+                           text="0"
+                           styleClass="dashboard-number"/>
+
+                    <Label text="Total Invoices"
+                           styleClass="dashboard-caption"/>
+
+                </VBox>
+
+                <VBox alignment="CENTER"
+                      spacing="3"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="dashboard-card">
+
+                    <Label text="◷"
+                           styleClass="dashboard-icon"/>
+
+                    <Label fx:id="unpaidInvoicesCount"
+                           text="0"
+                           styleClass="dashboard-number"/>
+
+                    <Label text="Unpaid Invoices"
+                           styleClass="dashboard-caption"/>
+
+                </VBox>
+
+                <VBox alignment="CENTER"
+                      spacing="3"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="dashboard-card">
+
+                    <Label text="EGP"
+                           styleClass="dashboard-icon"/>
+
+                    <Label fx:id="totalRevenueLabel"
+                           text="0"
+                           styleClass="dashboard-number"/>
+
+                    <Label text="Total Revenue (EGP)"
+                           styleClass="dashboard-caption"/>
+
+                </VBox>
+
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+
+                <TextField fx:id="searchField"
+                           promptText="Search by invoice ID..."
+                           prefHeight="36"
+                           HBox.hgrow="ALWAYS"
+                           styleClass="receptionist-input"/>
+
+                <ComboBox fx:id="typeFilter"
+                          prefWidth="125"
+                          prefHeight="36"
+                          onAction="#applyFilters"
+                          styleClass="receptionist-input"/>
+
+                <ComboBox fx:id="statusFilter"
+                          prefWidth="125"
+                          prefHeight="36"
+                          onAction="#applyFilters"
+                          styleClass="receptionist-input"/>
+
+                <Button text="Clear"
+                        prefHeight="36"
+                        onAction="#clearFilters"
+                        styleClass="receptionist-secondary-button"/>
+
+                <Button text="Refresh"
+                        prefHeight="36"
+                        onAction="#refresh"
+                        styleClass="receptionist-gold-button"/>
+
+            </HBox>
+
+            <Label fx:id="resultsLabel"
+                   text="0 invoices found"
+                   style="-fx-text-fill: #687180;
+                          -fx-font-size: 12;"/>
+
+            <TableView fx:id="invoicesTable"
+                       minHeight="180"
+                       prefHeight="260"
+                       maxHeight="Infinity"
+                       VBox.vgrow="ALWAYS">
+
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+
+                <columns>
+
+                    <TableColumn fx:id="idColumn"
+                                 text="Invoice ID"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="typeColumn"
+                                 text="Type"
+                                 prefWidth="90"/>
+
+                    <TableColumn fx:id="guestColumn"
+                                 text="Guest"
+                                 prefWidth="160"/>
+
+                    <TableColumn fx:id="totalColumn"
+                                 text="Total (EGP)"
+                                 prefWidth="120"/>
+
+                    <TableColumn fx:id="remainingColumn"
+                                 text="Remaining (EGP)"
+                                 prefWidth="130"/>
+
+                    <TableColumn fx:id="statusColumn"
+                                 text="Status"
+                                 prefWidth="90"/>
+
+                </columns>
+
+                <placeholder>
+                    <Label text="No invoices found."/>
+                </placeholder>
+
+            </TableView>
+
+            <VBox spacing="10"
+                  styleClass="receptionist-details-card">
+
+                <Label text="Selected Invoice Details"
+                       style="-fx-font-size: 17;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #14243E;"/>
+
+                <GridPane hgap="20" vgap="10">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="33"/>
+                        <ColumnConstraints percentWidth="33"/>
+                        <ColumnConstraints percentWidth="34"/>
+                    </columnConstraints>
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Invoice ID"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="invoiceIdLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Guest Name"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="guestNameLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="2"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Reservation / Booking ID"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="bookingIdLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Total Amount"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="totalAmountLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Remaining Amount"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="remainingAmountLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="2"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Payment Status"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="paymentStatusLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                </GridPane>
+
+                <Separator/>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+
+                    <ComboBox fx:id="paymentMethodBox"
+                              promptText="Payment Method"
+                              prefWidth="180"
+                              prefHeight="36"
+                              disable="true"
+                              styleClass="receptionist-input"/>
+
+                    <Button fx:id="payButton"
+                            text="Pay Invoice"
+                            prefWidth="150"
+                            prefHeight="36"
+                            disable="true"
+                            onAction="#handlePayment"
+                            styleClass="receptionist-gold-button"/>
+
+                </HBox>
+
+                <Label fx:id="messageLabel"
+                       text="Select an invoice."
+                       wrapText="true"
+                       style="-fx-text-fill: #687180;
+                              -fx-font-size: 12;"/>
+
+            </VBox>
+
+        </VBox>
+
+    </content>
+
+</ScrollPane>

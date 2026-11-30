@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controller.receptionist.RoomsController"
+            fitToWidth="true"
+            fitToHeight="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            stylesheets="@../../css/receptionist.css"
+            style="-fx-background: #FCF7F3;
+                   -fx-background-color: #FCF7F3;">
+
+    <content>
+
+        <VBox spacing="12"
+              style="-fx-background-color: #FCF7F3;">
+
+            <padding>
+                <Insets top="18" right="25"
+                        bottom="18" left="25"/>
+            </padding>
+
+            <!-- PAGE HEADER -->
+
+            <VBox spacing="4">
+
+                <Label text="Rooms"
+                       style="-fx-font-size: 28;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #14243E;"/>
+
+                <Label text="Monitor hotel rooms and manage their current status."
+                       style="-fx-text-fill: #687180;
+                              -fx-font-size: 13;"/>
+
+            </VBox>
+
+            <!-- SUMMARY CARDS -->
+
+            <HBox spacing="10">
+
+                <VBox alignment="CENTER"
+                      spacing="3"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="dashboard-card">
+
+                    <Label text="▤"
+                           styleClass="dashboard-icon"/>
+
+                    <Label fx:id="totalRoomsCount"
+                           text="0"
+                           styleClass="dashboard-number"/>
+
+                    <Label text="Total Rooms"
+                           styleClass="dashboard-caption"/>
+
+                </VBox>
+
+                <VBox alignment="CENTER"
+                      spacing="3"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="dashboard-card">
+
+                    <Label text="✓"
+                           styleClass="dashboard-icon"/>
+
+                    <Label fx:id="availableRoomsCount"
+                           text="0"
+                           styleClass="dashboard-number"/>
+
+                    <Label text="Available"
+                           styleClass="dashboard-caption"/>
+
+                </VBox>
+
+                <VBox alignment="CENTER"
+                      spacing="3"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="dashboard-card">
+
+                    <Label text="●"
+                           styleClass="dashboard-icon"/>
+
+                    <Label fx:id="occupiedRoomsCount"
+                           text="0"
+                           styleClass="dashboard-number"/>
+
+                    <Label text="Occupied"
+                           styleClass="dashboard-caption"/>
+
+                </VBox>
+
+                <VBox alignment="CENTER"
+                      spacing="3"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="dashboard-card">
+
+                    <Label text="✦"
+                           styleClass="dashboard-icon"/>
+
+                    <Label fx:id="cleaningRoomsCount"
+                           text="0"
+                           styleClass="dashboard-number"/>
+
+                    <Label text="Under Cleaning"
+                           styleClass="dashboard-caption"/>
+
+                </VBox>
+
+                <VBox alignment="CENTER"
+                      spacing="3"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="dashboard-card">
+
+                    <Label text="⚒"
+                           styleClass="dashboard-icon"/>
+
+                    <Label fx:id="maintenanceRoomsCount"
+                           text="0"
+                           styleClass="dashboard-number"/>
+
+                    <Label text="Maintenance"
+                           styleClass="dashboard-caption"/>
+
+                </VBox>
+
+            </HBox>
+
+            <!-- SEARCH AND FILTERS -->
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+
+                <TextField fx:id="searchField"
+                           promptText="Search by room number..."
+                           prefHeight="36"
+                           HBox.hgrow="ALWAYS"
+                           styleClass="receptionist-input"/>
+
+                <ComboBox fx:id="typeFilter"
+                          prefWidth="125"
+                          prefHeight="36"
+                          onAction="#applyFilters"
+                          styleClass="receptionist-input"/>
+
+                <ComboBox fx:id="statusFilter"
+                          prefWidth="155"
+                          prefHeight="36"
+                          onAction="#applyFilters"
+                          styleClass="receptionist-input"/>
+
+                <Button text="Clear"
+                        prefHeight="36"
+                        onAction="#clearFilters"
+                        styleClass="receptionist-secondary-button"/>
+
+                <Button text="Refresh"
+                        prefHeight="36"
+                        onAction="#refresh"
+                        styleClass="receptionist-gold-button"/>
+
+            </HBox>
+
+            <Label fx:id="resultsLabel"
+                   text="0 rooms found"
+                   style="-fx-text-fill: #687180;
+                          -fx-font-size: 12;"/>
+
+            <!-- ROOMS TABLE -->
+
+            <TableView fx:id="roomsTable"
+                       minHeight="180"
+                       prefHeight="260"
+                       maxHeight="Infinity"
+                       VBox.vgrow="ALWAYS">
+
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+
+                <columns>
+
+                    <TableColumn fx:id="numberColumn"
+                                 text="Room Number"
+                                 prefWidth="115"/>
+
+                    <TableColumn fx:id="typeColumn"
+                                 text="Type"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="capacityColumn"
+                                 text="Max Guests"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="viewColumn"
+                                 text="View"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="priceColumn"
+                                 text="Base Price (EGP)"
+                                 prefWidth="140"/>
+
+                    <TableColumn fx:id="statusColumn"
+                                 text="Status"
+                                 prefWidth="150"/>
+
+                </columns>
+
+                <placeholder>
+                    <Label text="No rooms found."/>
+                </placeholder>
+
+            </TableView>
+
+            <!-- SELECTED ROOM DETAILS -->
+
+            <VBox spacing="10"
+                  styleClass="receptionist-details-card">
+
+                <Label text="Selected Room Details"
+                       style="-fx-font-size: 17;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #14243E;"/>
+
+                <GridPane hgap="20" vgap="10">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="33"/>
+                        <ColumnConstraints percentWidth="33"/>
+                        <ColumnConstraints percentWidth="34"/>
+                    </columnConstraints>
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Room Number"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="roomNumberLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Room Type"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="roomTypeLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="2"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Room Status"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="roomStatusLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Maximum Guests"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="capacityLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="1">
+
+                        <Label text="View Type"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="viewLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="2"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Base Price"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="priceLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                </GridPane>
+
+                <Separator/>
+
+                <!-- ROOM STATUS ACTIONS -->
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+
+                    <Button fx:id="markCleanedButton"
+                            text="Mark as Cleaned"
+                            prefHeight="36"
+                            prefWidth="180"
+                            disable="true"
+                            onAction="#handleMarkCleaned"
+                            styleClass="receptionist-gold-button"/>
+
+                    <Button fx:id="maintenanceButton"
+                            text="Mark as Maintenance"
+                            prefHeight="36"
+                            prefWidth="180"
+                            disable="true"
+                            onAction="#handleMaintenance"
+                            styleClass="receptionist-secondary-button"/>
+
+                </HBox>
+
+                <Label fx:id="messageLabel"
+                       text="Select a room."
+                       wrapText="true"
+                       style="-fx-text-fill: #687180;
+                              -fx-font-size: 12;"/>
+
+            </VBox>
+
+        </VBox>
+
+    </content>
+
+</ScrollPane>

@@ -2,11 +2,13 @@
 package gui.navigation;
 
 import com.hotel.model.Guest;
+import com.hotel.model.Receptionist;
 
 import gui.controller.auth.WelcomeController;
 import gui.controller.auth.LoginController;
 import gui.controller.auth.RegisterController;
 import gui.controller.guest.GuestMainController;
+import gui.controller.receptionist.ReceptionistMainController;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -21,10 +23,13 @@ public class SceneManager {
     private final Stage stage;
 
     private Guest currentGuest;
+    private Receptionist currentReceptionist;
 
     public SceneManager(Stage stage) {
         this.stage = stage;
     }
+
+    // ==================== GUEST ====================
 
     public Guest getCurrentGuest() {
         return currentGuest;
@@ -33,9 +38,38 @@ public class SceneManager {
     public void openGuestHome(Guest guest) {
 
         this.currentGuest = guest;
+        this.currentReceptionist = null;
 
         switchToFXML("/fxml/guest/guest-main.fxml");
     }
+
+    // ==================== RECEPTIONIST ====================
+
+    public Receptionist getCurrentReceptionist() {
+        return currentReceptionist;
+    }
+
+    public void openReceptionistHome(Receptionist receptionist) {
+
+        this.currentReceptionist = receptionist;
+        this.currentGuest = null;
+
+        switchToFXML(
+                "/fxml/receptionist/receptionist-main.fxml"
+        );
+    }
+
+    // ==================== LOGOUT ====================
+
+    public void logout() {
+
+        currentGuest = null;
+        currentReceptionist = null;
+
+        switchToFXML("/fxml/auth/login.fxml");
+    }
+
+    // ==================== SCENE ====================
 
     public void switchScene(Parent root) {
 
@@ -50,6 +84,8 @@ public class SceneManager {
         stage.setScene(scene);
         stage.show();
     }
+
+    // ==================== FXML NAVIGATION ====================
 
     public void switchToFXML(String fxmlPath) {
 
@@ -71,18 +107,21 @@ public class SceneManager {
 
             // Welcome Controller
             if (controller instanceof WelcomeController) {
+
                 ((WelcomeController) controller)
                         .setSceneManager(this);
             }
 
             // Login Controller
             if (controller instanceof LoginController) {
+
                 ((LoginController) controller)
                         .setSceneManager(this);
             }
 
             // Register Controller
             if (controller instanceof RegisterController) {
+
                 ((RegisterController) controller)
                         .setSceneManager(this);
             }
@@ -96,6 +135,19 @@ public class SceneManager {
                 guestController.setSceneManager(this);
 
                 guestController.setGuest(currentGuest);
+            }
+
+            // Receptionist Main Controller
+            if (controller instanceof ReceptionistMainController) {
+
+                ReceptionistMainController receptionistController =
+                        (ReceptionistMainController) controller;
+
+                receptionistController.setSceneManager(this);
+
+                receptionistController.setReceptionist(
+                        currentReceptionist
+                );
             }
 
             switchScene(root);

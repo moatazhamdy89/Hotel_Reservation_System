@@ -7,6 +7,7 @@ import com.hotel.model.Room;
 import com.hotel.repository.HibernateRepository;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ReservationManager {
@@ -171,6 +172,21 @@ public class ReservationManager {
             }
         }
 
+
         return true;
+    }
+
+    public List<Reservation> findReservationsByGuest(int guestId) {
+
+        List<Reservation> reservations = new ArrayList<>();
+
+        for (Reservation r : findAllReservations()) {
+
+            if (r.getGuest().getUserID() == guestId) {
+                reservations.add(r);
+            }
+        }
+
+        return reservations;
     }
 }

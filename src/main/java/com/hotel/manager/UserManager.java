@@ -185,4 +185,8 @@ public class UserManager {
         if (guestId <= 0) return null;
         return repository.findById(Guest.class, guestId);
     }
+
+    public List<Guest> findAllGuests() {
+        return repository.findAll(Guest.class);
+    }
 }
