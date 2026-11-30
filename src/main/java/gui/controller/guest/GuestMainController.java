@@ -1,12 +1,15 @@
-
 package gui.controller.guest;
 
 import com.hotel.manager.RoomManager;
 import com.hotel.model.*;
+import gui.navigation.SceneManager;
+import gui.utils.CustomAlert;
 
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -14,27 +17,26 @@ import javafx.scene.layout.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import gui.navigation.SceneManager;
+import java.util.*;
+import java.util.concurrent.Callable;
+import java.util.function.Consumer;
 
 public class GuestMainController {
 
-    @FXML private DatePicker checkInPicker;
-    @FXML private DatePicker checkOutPicker;
+    @FXML private DatePicker checkInPicker, checkOutPicker;
     @FXML private ComboBox<String> roomTypeCombo;
     @FXML private ComboBox<Integer> guestsCombo;
     @FXML private Button searchButton;
     @FXML private VBox roomsContainer;
-    @FXML private Label statusLabel;
-    @FXML private Label welcomeLabel;
+    @FXML private Label statusLabel, welcomeLabel;
+    @FXML private BorderPane guestRoot;
 
+    private Node bookingPage;
     private SceneManager sceneManager;
-
     private Guest currentGuest;
+    private boolean reservationInProgress;
 
     private final RoomManager roomManager = new RoomManager();
-
     private List<Room> allRooms = new ArrayList<>();
 
     private static final BigDecimal MAX_PRICE =
@@ -45,35 +47,27 @@ public class GuestMainController {
     }
 
     public void setGuest(Guest guest) {
+        currentGuest = guest;
 
-        this.currentGuest = guest;
-
-        if (guest != null) {
-
-            welcomeLabel.setText(
-                    "Welcome, " + guest.getFirstName()
-                            + " " + guest.getLastName() + "!"
-            );
-
-        } else {
-
-            welcomeLabel.setText("Welcome!");
-        }
+        welcomeLabel.setText(guest == null ? "Welcome!" :
+                "Welcome, " + guest.getFirstName()
+                        + " " + guest.getLastName() + "!");
     }
 
     @FXML
     private void initialize() {
+        bookingPage = guestRoot.getCenter();
+
 
         roomTypeCombo.getItems().addAll(
-                "All Types", "Single", "Double", "Suite", "VIP"
-        );
+                "All Types", "Single", "Double", "Suite", "VIP");
+
         roomTypeCombo.setValue("All Types");
 
-        for (int i = 1; i <= 20; i++) {
+        for (int i = 1; i <= 20; i++)
             guestsCombo.getItems().add(i);
-        }
-        guestsCombo.setValue(2);
 
+        guestsCombo.setValue(2);
         checkInPicker.setValue(LocalDate.now().plusDays(1));
         checkOutPicker.setValue(LocalDate.now().plusDays(2));
 
@@ -81,171 +75,104 @@ public class GuestMainController {
     }
 
     private void loadRooms() {
-
         statusLabel.setText("Loading rooms from database...");
 
-        Task<List<Room>> task = new Task<>() {
-            @Override
-            protected List<Room> call() {
-                return roomManager.findAllRooms();
-            }
-        };
-
-        task.setOnSucceeded(event -> {
-            allRooms = task.getValue();
+        runTask(roomManager::findAllRooms, rooms -> {
+            allRooms = rooms;
             showAllRooms();
         });
-
-        task.setOnFailed(event -> {
-            statusLabel.setText(
-                    "Could not load rooms. Check database connection."
-            );
-            task.getException().printStackTrace();
-        });
-
-        Thread thread = new Thread(task, "load-rooms");
-        thread.setDaemon(true);
-        thread.start();
     }
 
     @FXML
     private void showAllRooms() {
-
         roomTypeCombo.setValue("All Types");
 
-        statusLabel.setText(
-                "Browsing " + allRooms.size()
-                        + " rooms. Availability is checked when you reserve."
-        );
+        statusLabel.setText("Browsing " + allRooms.size()
+                + " rooms. Availability is checked when you reserve.");
 
         displayRooms(allRooms);
     }
 
     private void displayRooms(List<Room> rooms) {
-
         roomsContainer.getChildren().clear();
 
         if (rooms.isEmpty()) {
-            roomsContainer.getChildren().add(
-                    new Label("No rooms found.")
-            );
+            roomsContainer.getChildren().add(new Label("No rooms found."));
             return;
         }
 
-        for (Room room : rooms) {
-            roomsContainer.getChildren().add(
-                    createRoomCard(room)
-            );
-        }
+        List<Room> shuffled = new ArrayList<>(rooms);
+        Collections.shuffle(shuffled);
+
+        shuffled.forEach(room ->
+                roomsContainer.getChildren().add(createRoomCard(room)));
     }
 
     private HBox createRoomCard(Room room) {
-
         String type = typeName(room);
 
-        HBox card = new HBox(18);
-        card.setAlignment(Pos.CENTER_LEFT);
-        card.getStyleClass().add("guest-room-card");
-
-        // ROOM IMAGE
         StackPane picture = new StackPane();
-
         picture.setMinSize(205, 145);
         picture.setPrefSize(205, 145);
         picture.setMaxSize(205, 145);
-
         picture.getStyleClass().add("room-image-placeholder");
 
-        String path =
-                "/images/rooms/" + type.toLowerCase() + ".jpg";
-
-        java.net.URL url = getClass().getResource(path);
+        var url = getClass().getResource("/images/rooms/"
+                + type.toLowerCase(Locale.ROOT) + ".jpg");
 
         if (url != null) {
-
-            ImageView image = new ImageView(
-                    new Image(url.toExternalForm())
-            );
-
+            ImageView image = new ImageView(new Image(url.toExternalForm()));
             image.setFitWidth(205);
             image.setFitHeight(145);
             image.setPreserveRatio(false);
-
             picture.getChildren().add(image);
-
         } else {
-            picture.getChildren().add(
-                    new Label(type + " Room")
-            );
+            picture.getChildren().add(new Label(type + " Room"));
         }
 
-        // ROOM DETAILS
-        Label title = new Label(type + " Room");
-        title.getStyleClass().add("room-title");
+        String description = room.getDescription();
 
-        Label description = new Label(roomDescription(room));
-        description.setWrapText(true);
-        description.getStyleClass().add("room-description");
-
-        Label details = new Label(
-                "Up to " + room.getMaxGuests()
-                        + " guests  |  View: "
-                        + room.getViewType()
-        );
-        details.getStyleClass().add("room-details");
-
-        VBox info = new VBox(12, title, description, details);
+        VBox info = new VBox(12,
+                label(type + " Room", "room-title"),
+                label(description == null || description.isBlank()
+                                ? "No description available." : description,
+                        "room-description"),
+                label("Up to " + room.getMaxGuests()
+                                + " guests | View: " + room.getViewType(),
+                        "room-details"));
 
         HBox.setHgrow(info, Priority.ALWAYS);
-        info.setMaxWidth(Double.MAX_VALUE);
 
-        // PRICE
-        Label price = new Label(
-                room.getBasePrice() == null
+        Label price = label(room.getBasePrice() == null
                         ? "Price unavailable"
-                        : room.getBasePrice().toPlainString()
-                        + " EGP base / night"
-        );
+                        : room.getBasePrice().toPlainString() + " EGP base / night",
+                "room-price");
 
-        price.getStyleClass().add("room-price");
-        price.setWrapText(true);
-
-        // RESERVE BUTTON
         Button reserve = new Button("Reserve");
         reserve.getStyleClass().add("reserve-button");
         reserve.setPrefSize(115, 38);
-
-        reserve.setOnAction(event -> reserveType(room));
+        reserve.setOnAction(e -> reserveType(room, reserve));
 
         VBox right = new VBox(20, price, reserve);
         right.setAlignment(Pos.CENTER_RIGHT);
         right.setPrefWidth(170);
 
-        card.getChildren().addAll(picture, info, right);
+        HBox card = new HBox(18, picture, info, right);
+        card.setAlignment(Pos.CENTER_LEFT);
+        card.getStyleClass().add("guest-room-card");
 
         return card;
     }
 
-    private String roomDescription(Room room) {
-        String description = room.getDescription();
-
-        return description == null || description.isBlank()
-                ? "No description available."
-                : description;
-    }
-
     private String typeName(Room room) {
-
         if (room instanceof SingleRoom) return "Single";
         if (room instanceof DoubleRoom) return "Double";
         if (room instanceof SuiteRoom) return "Suite";
         if (room instanceof VIPRoom) return "VIP";
-
         return "Unknown";
     }
 
     private Class<? extends Room> typeClass(String type) {
-
         return switch (type) {
             case "Single" -> SingleRoom.class;
             case "Double" -> DoubleRoom.class;
@@ -256,18 +183,15 @@ public class GuestMainController {
     }
 
     private boolean validDates() {
-
         LocalDate in = checkInPicker.getValue();
         LocalDate out = checkOutPicker.getValue();
 
         if (in == null || out == null
-                || in.isBefore(LocalDate.now())
-                || !out.isAfter(in)) {
+                || in.isBefore(LocalDate.now()) || !out.isAfter(in)) {
 
-            new Alert(
-                    Alert.AlertType.WARNING,
-                    "Select valid check-in and check-out dates."
-            ).showAndWait();
+            new Alert(Alert.AlertType.WARNING,
+                    "Select valid check-in and check-out dates.")
+                    .showAndWait();
 
             return false;
         }
@@ -275,173 +199,208 @@ public class GuestMainController {
         return true;
     }
 
+    private Room findRoom(String type, LocalDate in,
+                          LocalDate out, int guests) {
+
+        RoomSearchFilter filter = new RoomSearchFilter(
+                typeClass(type), null,
+                BigDecimal.ZERO, MAX_PRICE, guests);
+
+        return roomManager.findMatchingRoom(filter, in, out);
+    }
+
     @FXML
     private void findMatches() {
-
-        if (!validDates()) return;
-
-        searchButton.setDisable(true);
-        statusLabel.setText("Checking availability...");
+        if (reservationInProgress || !validDates()) return;
 
         String selected = roomTypeCombo.getValue();
         int guests = guestsCombo.getValue();
-
         LocalDate in = checkInPicker.getValue();
         LocalDate out = checkOutPicker.getValue();
 
-        Task<List<Room>> task = new Task<>() {
+        statusLabel.setText("Checking availability...");
 
-            @Override
-            protected List<Room> call() {
+        runTask(() -> {
+            List<Room> matches = new ArrayList<>();
 
-                List<Room> matches = new ArrayList<>();
+            List<String> types = "All Types".equals(selected)
+                    ? List.of("Single", "Double", "Suite", "VIP")
+                    : List.of(selected);
 
-                List<String> types =
-                        "All Types".equals(selected)
-                                ? List.of(
-                                "Single",
-                                "Double",
-                                "Suite",
-                                "VIP"
-                        )
-                                : List.of(selected);
-
-                for (String type : types) {
-
-                    RoomSearchFilter filter =
-                            new RoomSearchFilter(
-                                    typeClass(type),
-                                    null,
-                                    BigDecimal.ZERO,
-                                    MAX_PRICE,
-                                    guests
-                            );
-
-                    Room match = roomManager.findMatchingRoom(
-                            filter, in, out
-                    );
-
-                    if (match != null) {
-                        matches.add(match);
-                    }
-                }
-
-                return matches;
+            for (String type : types) {
+                Room match = findRoom(type, in, out, guests);
+                if (match != null) matches.add(match);
             }
-        };
 
-        task.setOnSucceeded(event -> {
+            return matches;
 
-            searchButton.setDisable(false);
-
-            List<Room> matches = task.getValue();
-
-            statusLabel.setText(
-                    matches.size()
-                            + " matching room type(s) available."
-            );
+        }, matches -> {
+            statusLabel.setText(matches.size()
+                    + " matching room type(s) available.");
 
             displayRooms(matches);
         });
-
-        task.setOnFailed(event -> {
-
-            searchButton.setDisable(false);
-            statusLabel.setText("Availability check failed.");
-
-            task.getException().printStackTrace();
-        });
-
-        Thread thread = new Thread(task, "room-matching");
-        thread.setDaemon(true);
-        thread.start();
     }
 
-    private void reserveType(Room browsedRoom) {
+    private void reserveType(Room room, Button reserveButton) {
+        if (reservationInProgress) return;
 
-        String type = typeName(browsedRoom);
-
-        // Automatically select the browsed room type.
+        String type = typeName(room);
         roomTypeCombo.setValue(type);
 
         if (!validDates()) return;
 
-        int guests = guestsCombo.getValue();
+        Integer guests = guestsCombo.getValue();
+
+        if (guests == null || guests <= 0) {
+            new Alert(Alert.AlertType.WARNING,
+                    "Select the number of guests.").showAndWait();
+            return;
+        }
 
         LocalDate in = checkInPicker.getValue();
         LocalDate out = checkOutPicker.getValue();
 
-        statusLabel.setText(
-                "Finding an available " + type + " room..."
-        );
+        reserveButton.setText("Checking...");
+        statusLabel.setText("Finding an available " + type + " room...");
 
-        Task<Room> task = new Task<>() {
-
-            @Override
-            protected Room call() {
-
-                RoomSearchFilter filter =
-                        new RoomSearchFilter(
-                                typeClass(type),
-                                null,
-                                BigDecimal.ZERO,
-                                MAX_PRICE,
-                                guests
-                        );
-
-                return roomManager.findMatchingRoom(
-                        filter, in, out
-                );
-            }
-        };
-
-        task.setOnSucceeded(event -> {
-
-            Room matched = task.getValue();
+        runTask(() -> findRoom(type, in, out, guests), matched -> {
 
             if (matched == null) {
+                statusLabel.setText("No matching " + type + " room available.");
 
-                new Alert(
-                        Alert.AlertType.INFORMATION,
-                        "No " + type
-                                + " room is available for these dates."
-                ).showAndWait();
-
+                new Alert(Alert.AlertType.INFORMATION,
+                        "No " + type + " room is available.")
+                        .showAndWait();
                 return;
             }
 
-            Alert preview = new Alert(Alert.AlertType.INFORMATION);
+            statusLabel.setText(type + " room available.");
+            openReservationDetails(matched, in, out, guests);
 
-            preview.setTitle("Booking Details");
-            preview.setHeaderText(type + " Room - Available");
+        }, () -> reserveButton.setText("Reserve"));
+    }
 
-            preview.setContentText(
-                    "Check-in: " + in
-                            + "\nCheck-out: " + out
-                            + "\nGuests: " + guests
-                            + "\nMatched Room ID: "
-                            + matched.getRoomId()
-                            + "\nBase Price: "
-                            + matched.getBasePrice()
-                            + " EGP/night"
-                            + "\n\nNo reservation has been saved yet."
-            );
+    private void openReservationDetails(Room matched, LocalDate in,
+                                        LocalDate out, int guests) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/fxml/guest/reservation-details.fxml"));
 
-            preview.showAndWait();
+            Node page = loader.load();
+            ReservationDetailsController controller = loader.getController();
+
+            controller.setPaymentContext(
+                    guestRoot, currentGuest, this::showMyReservations);
+
+            controller.setReservationData(
+                    matched, in, out, guests, this::showBooking);
+
+            guestRoot.setCenter(page);
+
+        } catch (Exception e) {
+            showReservationError("Could not open reservation details.", e);
+        }
+    }
+
+    // Navigation
+
+    @FXML
+    private void showBooking() {
+        guestRoot.setCenter(bookingPage);
+    }
+
+    @FXML
+    private void showMyReservations() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/fxml/guest/my-reservations.fxml"));
+
+            Node page = loader.load();
+            MyReservationsController controller = loader.getController();
+
+            controller.setGuestData(currentGuest, this::showBooking);
+            guestRoot.setCenter(page);
+
+
+        } catch (Exception e) {
+            showReservationError("Could not open My Reservations.", e);
+        }
+    }
+
+
+    // Background Tasks
+
+    private <T> void runTask(Callable<T> work, Consumer<T> success) {
+        runTask(work, success, () -> {});
+    }
+
+    private <T> void runTask(Callable<T> work, Consumer<T> success,
+                             Runnable cleanup) {
+
+        setBusy(true);
+
+        Task<T> task = new Task<>() {
+            @Override
+            protected T call() throws Exception {
+                return work.call();
+            }
+        };
+
+        task.setOnSucceeded(e -> {
+            setBusy(false);
+            cleanup.run();
+            success.accept(task.getValue());
         });
 
-        task.setOnFailed(event -> {
-
-            new Alert(
-                    Alert.AlertType.ERROR,
-                    "Could not check room availability."
-            ).showAndWait();
-
-            task.getException().printStackTrace();
+        task.setOnFailed(e -> {
+            setBusy(false);
+            cleanup.run();
+            statusLabel.setText("Operation failed.");
+            showReservationError("Operation failed.", task.getException());
         });
 
-        Thread thread = new Thread(task, "reserve-match");
+        task.setOnCancelled(e -> {
+            setBusy(false);
+            cleanup.run();
+        });
+
+        Thread thread = new Thread(task);
         thread.setDaemon(true);
         thread.start();
+    }
+
+    private void setBusy(boolean busy) {
+        reservationInProgress = busy;
+        searchButton.setDisable(busy);
+        roomsContainer.setDisable(busy);
+    }
+
+    private Label label(String text, String style) {
+        Label label = new Label(text);
+        label.getStyleClass().add(style);
+        label.setWrapText(true);
+        return label;
+    }
+
+    private void showReservationError(String message, Throwable error) {
+        if (error != null) error.printStackTrace();
+
+        CustomAlert.error(guestRoot.getScene().getWindow(),
+                "Something Went Wrong", message);
+    }
+    @FXML
+    private void logout() {
+        boolean confirmed = CustomAlert.confirm(
+                guestRoot.getScene().getWindow(),
+                "Confirm Logout",
+                "Are you sure you want to log out of your account?",
+                "Logout"
+        );
+
+        if (confirmed) {
+            sceneManager.logout();
+            currentGuest = null;
+        }
     }
 }
