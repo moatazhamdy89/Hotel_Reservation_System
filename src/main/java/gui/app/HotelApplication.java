@@ -14,7 +14,9 @@ public class HotelApplication extends Application {
 
         stage.setTitle("Elite Hotel Reservation System");
 
-        sceneManager.switchToFXML("/fxml/auth/welcome.fxml");    }
+        sceneManager.switchToFXML(
+                "/fxml/auth/welcome.fxml"
+        );    }
 
     public static void main(String[] args) {
         launch(args);

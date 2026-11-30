@@ -4,6 +4,8 @@ package gui.controller.auth;
 import com.hotel.manager.UserManager;
 import com.hotel.model.User;
 import com.hotel.model.Guest;
+import com.hotel.model.Receptionist;
+
 import gui.navigation.SceneManager;
 
 import javafx.concurrent.Task;
@@ -135,8 +137,16 @@ public class LoginController {
                 return;
             }
 
+            if (sceneManager == null) {
+                message.setText("Navigation error.");
+                return;
+            }
+
             passwordField.clear();
             message.setText("");
+
+            // Guest Login
+            if (user instanceof Guest guest) {
 
             if (user instanceof Guest guest) {
 
@@ -147,7 +157,17 @@ public class LoginController {
 
                 sceneManager.openGuestHome(guest);
 
-            } else {
+            }
+
+            // Receptionist Login
+            else if (user instanceof Receptionist receptionist) {
+
+                sceneManager.openReceptionistHome(receptionist);
+
+            }
+
+            // Other Employee Roles
+            else {
 
                 message.setText(
                         "Welcome, " + user.getFirstName()

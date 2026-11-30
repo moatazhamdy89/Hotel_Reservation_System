@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="gui.controller.receptionist.ReservationsController"
+      prefWidth="840"
+      prefHeight="650"
+      spacing="16"
+      stylesheets="@../../css/receptionist.css"
+      style="-fx-background-color:#FCF7F3;
+             -fx-padding:25;">
+
+    <!-- PAGE HEADER -->
+
+    <VBox spacing="5">
+
+        <Label text="Reservations"
+               style="-fx-font-size:30px;
+                      -fx-font-weight:bold;
+                      -fx-text-fill:#102344;"/>
+
+        <Label text="View and manage hotel reservation records."
+               style="-fx-font-size:14px;
+                      -fx-text-fill:#687180;"/>
+
+    </VBox>
+
+    <!-- SUMMARY CARDS -->
+
+    <HBox spacing="12">
+
+        <VBox alignment="CENTER"
+              spacing="5"
+              prefWidth="180"
+              prefHeight="95"
+              HBox.hgrow="ALWAYS"
+              maxWidth="Infinity"
+              styleClass="dashboard-card">
+
+            <Label text="Total Reservations"
+                   styleClass="dashboard-caption"/>
+
+            <Label fx:id="totalCount"
+                   text="—"
+                   styleClass="dashboard-number"/>
+
+        </VBox>
+
+        <VBox alignment="CENTER"
+              spacing="5"
+              prefWidth="180"
+              prefHeight="95"
+              HBox.hgrow="ALWAYS"
+              maxWidth="Infinity"
+              styleClass="dashboard-card">
+
+            <Label text="Confirmed"
+                   styleClass="dashboard-caption"/>
+
+            <Label fx:id="confirmedCount"
+                   text="—"
+                   styleClass="dashboard-number"/>
+
+        </VBox>
+
+        <VBox alignment="CENTER"
+              spacing="5"
+              prefWidth="180"
+              prefHeight="95"
+              HBox.hgrow="ALWAYS"
+              maxWidth="Infinity"
+              styleClass="dashboard-card">
+
+            <Label text="Pending"
+                   styleClass="dashboard-caption"/>
+
+            <Label fx:id="pendingCount"
+                   text="—"
+                   styleClass="dashboard-number"/>
+
+        </VBox>
+
+        <VBox alignment="CENTER"
+              spacing="5"
+              prefWidth="180"
+              prefHeight="95"
+              HBox.hgrow="ALWAYS"
+              maxWidth="Infinity"
+              styleClass="dashboard-card">
+
+            <Label text="Checked In"
+                   styleClass="dashboard-caption"/>
+
+            <Label fx:id="checkedInCount"
+                   text="—"
+                   styleClass="dashboard-number"/>
+
+        </VBox>
+
+    </HBox>
+
+    <!-- SEARCH AND FILTERS -->
+
+    <HBox spacing="10"
+          alignment="CENTER_LEFT">
+
+        <TextField fx:id="searchField"
+                   promptText="Search ID, guest or room..."
+                   prefHeight="38"
+                   HBox.hgrow="ALWAYS"
+                   styleClass="receptionist-input"/>
+
+        <ComboBox fx:id="statusFilter"
+                  prefWidth="145"
+                  prefHeight="38"
+                  styleClass="receptionist-input"/>
+
+        <DatePicker fx:id="dateFilter"
+                    promptText="Check-in Date"
+                    prefWidth="145"
+                    prefHeight="38"
+                    styleClass="receptionist-input"/>
+
+        <Button text="Clear"
+                onAction="#clearFilters"
+                prefHeight="38"
+                styleClass="receptionist-secondary-button"/>
+
+        <Button fx:id="refreshButton"
+                text="Refresh"
+                onAction="#refresh"
+                prefHeight="38"
+                styleClass="receptionist-secondary-button"/>
+
+    </HBox>
+
+    <!-- TABLE HEADER -->
+
+    <HBox alignment="CENTER_LEFT">
+
+        <Label text="All Reservations"
+               style="-fx-font-size:20px;
+                      -fx-font-weight:bold;
+                      -fx-text-fill:#102344;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Label fx:id="resultsLabel"
+               text="0 reservations"
+               style="-fx-text-fill:#687180;
+                      -fx-font-size:12px;"/>
+
+    </HBox>
+
+    <!-- RESERVATIONS TABLE -->
+
+    <TableView fx:id="reservationsTable"
+               prefHeight="230"
+               VBox.vgrow="ALWAYS">
+
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+
+        <columns>
+
+            <TableColumn fx:id="idColumn"
+                         text="ID"
+                         prefWidth="60"/>
+
+            <TableColumn fx:id="guestColumn"
+                         text="Guest Name"
+                         prefWidth="155"/>
+
+            <TableColumn fx:id="roomColumn"
+                         text="Room"
+                         prefWidth="65"/>
+
+            <TableColumn fx:id="checkInColumn"
+                         text="Check-in"
+                         prefWidth="110"/>
+
+            <TableColumn fx:id="checkOutColumn"
+                         text="Check-out"
+                         prefWidth="110"/>
+
+            <TableColumn fx:id="statusColumn"
+                         text="Status"
+                         prefWidth="120"/>
+
+        </columns>
+
+    </TableView>
+
+    <!-- RESERVATION DETAILS -->
+
+    <VBox spacing="12"
+          styleClass="receptionist-details-card">
+
+        <Label text="Reservation Details"
+               style="-fx-font-size:19px;
+                      -fx-font-weight:bold;
+                      -fx-text-fill:#102344;"/>
+
+        <GridPane hgap="20" vgap="12">
+
+            <columnConstraints>
+
+                <ColumnConstraints percentWidth="33.33"/>
+
+                <ColumnConstraints percentWidth="33.33"/>
+
+                <ColumnConstraints percentWidth="33.34"/>
+
+            </columnConstraints>
+
+            <VBox spacing="4"
+                  GridPane.columnIndex="0"
+                  GridPane.rowIndex="0">
+
+                <Label text="Guest Name"
+                       styleClass="detail-caption"/>
+
+                <Label fx:id="guestNameLabel"
+                       text="—"
+                       styleClass="detail-value"/>
+
+            </VBox>
+
+            <VBox spacing="4"
+                  GridPane.columnIndex="1"
+                  GridPane.rowIndex="0">
+
+                <Label text="Room"
+                       styleClass="detail-caption"/>
+
+                <Label fx:id="roomLabel"
+                       text="—"
+                       styleClass="detail-value"/>
+
+            </VBox>
+
+            <VBox spacing="4"
+                  GridPane.columnIndex="2"
+                  GridPane.rowIndex="0">
+
+                <Label text="Booking Date"
+                       styleClass="detail-caption"/>
+
+                <Label fx:id="bookingDateLabel"
+                       text="—"
+                       styleClass="detail-value"/>
+
+            </VBox>
+
+            <VBox spacing="4"
+                  GridPane.columnIndex="0"
+                  GridPane.rowIndex="1">
+
+                <Label text="Number of Nights"
+                       styleClass="detail-caption"/>
+
+                <Label fx:id="nightsLabel"
+                       text="—"
+                       styleClass="detail-value"/>
+
+            </VBox>
+
+            <VBox spacing="4"
+                  GridPane.columnIndex="1"
+                  GridPane.rowIndex="1">
+
+                <Label text="Deposit Amount"
+                       styleClass="detail-caption"/>
+
+                <Label fx:id="depositAmountLabel"
+                       text="—"
+                       styleClass="detail-value"/>
+
+            </VBox>
+
+            <VBox spacing="4"
+                  GridPane.columnIndex="2"
+                  GridPane.rowIndex="1">
+
+                <Label text="Deposit Status"
+                       styleClass="detail-caption"/>
+
+                <Label fx:id="depositStatusLabel"
+                       text="—"
+                       styleClass="detail-value"/>
+
+            </VBox>
+
+        </GridPane>
+
+    </VBox>
+
+</VBox>

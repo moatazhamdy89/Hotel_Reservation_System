@@ -1,0 +1,279 @@
+
+/* ============================= */
+/* SIDEBAR NAVIGATION            */
+/* ============================= */
+
+.guest-nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 12;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.guest-nav-button:hover {
+    -fx-background-color: #263C5D;
+}
+
+.receptionist-nav-active {
+    -fx-background-color: linear-gradient(
+            to bottom,
+            #F8D992,
+            #D69B39
+    );
+
+    -fx-text-fill: #102344;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 12;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.receptionist-nav-active:hover {
+    -fx-background-color: #E6B75C;
+}
+
+
+/* ============================= */
+/* DASHBOARD CARDS               */
+/* ============================= */
+
+.dashboard-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #E7E2D8;
+    -fx-border-radius: 12;
+    -fx-padding: 15 8;
+}
+
+.dashboard-icon {
+    -fx-text-fill: #B68A35;
+    -fx-font-size: 28px;
+}
+
+.dashboard-number {
+    -fx-text-fill: #102344;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.dashboard-caption {
+    -fx-text-fill: #687180;
+    -fx-font-size: 11px;
+    -fx-wrap-text: true;
+    -fx-text-alignment: center;
+}
+
+
+/* ============================= */
+/* TABLE VIEW                    */
+/* ============================= */
+
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E7E2D8;
+    -fx-border-radius: 10;
+}
+
+.table-view .column-header {
+    -fx-background-color: #F1EEE7;
+    -fx-size: 42px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #102344;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-cell-size: 45px;
+}
+
+
+/* ============================= */
+/* INPUTS AND FILTERS            */
+/* ============================= */
+
+.receptionist-input {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #E7E2D8;
+    -fx-border-radius: 8;
+    -fx-font-size: 13px;
+    -fx-text-fill: #102344;
+}
+
+.receptionist-input:focused {
+    -fx-border-color: #D6AB55;
+}
+
+
+/* ============================= */
+/* RESERVATION DETAILS           */
+/* ============================= */
+
+.receptionist-details-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #E7E2D8;
+    -fx-border-radius: 12;
+    -fx-padding: 16;
+}
+
+.detail-caption {
+    -fx-text-fill: #687180;
+    -fx-font-size: 12px;
+}
+
+.detail-value {
+    -fx-text-fill: #102344;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+
+/* ============================= */
+/* GOLD ACTION BUTTONS           */
+/* ============================= */
+
+.receptionist-gold-button {
+    -fx-background-color: linear-gradient(
+            to bottom,
+            #F8D992,
+            #D69B39
+    );
+
+    -fx-text-fill: #102344;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+/* Enabled button hover */
+
+.receptionist-gold-button:hover {
+    -fx-background-color: #E6B75C;
+}
+
+/* Disabled button */
+
+.receptionist-gold-button:disabled,
+.receptionist-gold-button:disabled:hover,
+.receptionist-gold-button:disabled:pressed {
+    -fx-background-color: #E8E8E8;
+    -fx-text-fill: #999999;
+    -fx-opacity: 1;
+    -fx-cursor: default;
+    -fx-effect: null;
+}
+
+
+/* ============================= */
+/* SECONDARY BUTTONS             */
+/* ============================= */
+
+.receptionist-secondary-button {
+    -fx-background-color: white;
+    -fx-border-color: #D6AB55;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: #102344;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.receptionist-secondary-button:hover {
+    -fx-background-color: #F4E6C9;
+}
+
+.receptionist-secondary-button:disabled,
+.receptionist-secondary-button:disabled:hover {
+    -fx-background-color: #E8E8E8;
+    -fx-border-color: #D5D5D5;
+    -fx-text-fill: #999999;
+    -fx-opacity: 1;
+    -fx-cursor: default;
+}
+
+/* Hotel Alerts */
+
+.hotel-alert {
+    -fx-background-color: #FCF7F3;
+    -fx-border-color: #B68A35;
+    -fx-border-width: 2;
+    -fx-padding: 0;
+}
+
+.hotel-alert .header-panel {
+    -fx-background-color: #14243E;
+    -fx-padding: 20;
+}
+
+.hotel-alert .header-panel .label {
+    -fx-text-fill: #E9C477;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.hotel-alert .content.label {
+    -fx-text-fill: #14243E;
+    -fx-font-size: 14px;
+    -fx-padding: 25;
+    -fx-wrap-text: true;
+}
+
+.hotel-alert .button-bar {
+    -fx-background-color: #FCF7F3;
+    -fx-padding: 15;
+}
+
+.hotel-alert .button {
+    -fx-background-color: linear-gradient(
+            to bottom, #F8D992, #D69B39
+    );
+    -fx-text-fill: #14243E;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-min-width: 100;
+    -fx-pref-height: 35;
+    -fx-cursor: hand;
+}
+
+.hotel-alert .button:hover {
+    -fx-background-color: #E6B75C;
+}
+
+.hotel-alert .button:cancel {
+    -fx-background-color: white;
+    -fx-border-color: #B68A35;
+    -fx-border-radius: 8;
+}
+
+/* Today's Date Card */
+
+.date-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E7E2D8;
+    -fx-border-radius: 10;
+    -fx-padding: 12 15;
+}
+
+.date-icon {
+    -fx-font-size: 28px;
+    -fx-text-fill: #B68A35;
+}
+
+.date-value {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+

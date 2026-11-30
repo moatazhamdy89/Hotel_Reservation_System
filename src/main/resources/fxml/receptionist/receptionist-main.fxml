@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controller.receptionist.ReceptionistMainController"
+            prefWidth="1050"
+            prefHeight="650"
+            stylesheets="@../../css/receptionist.css"
+            style="-fx-background-color:#FCF7F3;">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="210"
+              spacing="12"
+              style="-fx-background-color:#102344;
+             -fx-padding:15 8 20 8;">
+
+            <!-- HOTEL LOGO -->
+            <VBox alignment="CENTER"
+                  spacing="2"
+                  style="-fx-padding:0 0 15 0;">
+
+                <ImageView fitWidth="220"
+                           fitHeight="200"
+                           preserveRatio="true"
+                           smooth="true">
+                    <image>
+                        <Image url="@../../images/hotel-logo-white.png"/>
+                    </image>
+                </ImageView>
+
+                <Label text="Receptionist"
+                       style="-fx-text-fill:#E6B75C;
+                  -fx-font-size:14px;
+                  -fx-font-weight:bold;"/>
+
+            </VBox>
+            <!-- NAVIGATION -->
+
+            <Button fx:id="dashboardButton"
+                    text="⌂   Dashboard"
+                    onAction="#openDashboard"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="receptionist-nav-active"/>
+
+            <Button fx:id="reservationsButton"
+                    text="▤   Reservations"
+                    onAction="#openReservations"
+                    maxWidth="Infinity"
+                    prefHeight="42"
+                    styleClass="guest-nav-button"/>
+
+            <Button fx:id="checkInOutButton"
+                    text="⇄   Check-in / Check-out"
+                    onAction="#openCheckInOut"
+                    maxWidth="Infinity"
+                    prefHeight="42"
+                    styleClass="guest-nav-button"/>
+
+            <Button fx:id="invoicesButton"
+                    text="Invoices"
+                    onAction="#openInvoices"
+                    prefHeight="45"
+                    maxWidth="Infinity"
+                    styleClass="guest-nav-button"/>
+
+            <Button fx:id="guestsButton"
+                    text="Guests"
+                    onAction="#openGuests"
+                    prefHeight="45"
+                    maxWidth="Infinity"
+                    styleClass="guest-nav-button"/>
+
+            <Button fx:id="roomsButton"
+                    text="Rooms"
+                    onAction="#openRooms"
+                    prefHeight="45"
+                    maxWidth="Infinity"
+                    styleClass="guest-nav-button"/>
+
+            <Button text="♙   My Profile"
+                    maxWidth="Infinity"
+                    prefHeight="42"
+                    styleClass="guest-nav-button"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Separator/>
+
+            <Button text="⇥   Logout"
+                    onAction="#logout"
+                    maxWidth="Infinity"
+                    prefHeight="42"
+                    styleClass="guest-nav-button"/>
+
+        </VBox>
+    </left>
+
+    <!-- DYNAMIC CONTENT -->
+
+    <center>
+        <StackPane fx:id="contentArea"
+                   style="-fx-background-color:#FCF7F3;"/>
+    </center>
+
+</BorderPane>

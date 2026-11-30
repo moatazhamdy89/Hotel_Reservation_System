@@ -94,6 +94,7 @@ public class RoomManager {
         return repository.update(room);
     }
 
+
     // Find the cheapest room matching guest requirements
     public Room findMatchingRoom(
             RoomSearchFilter filter,
