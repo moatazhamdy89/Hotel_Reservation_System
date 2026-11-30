@@ -1,4 +1,3 @@
-
 package gui.navigation;
 
 import com.hotel.model.Guest;
@@ -36,15 +35,10 @@ public class SceneManager {
     }
 
     public void openGuestHome(Guest guest) {
-
         this.currentGuest = guest;
         this.currentReceptionist = null;
 
         switchToFXML("/fxml/guest/guest-main.fxml");
-    }
-    public void logout() {
-        currentGuest = null;
-        switchToFXML("/fxml/auth/login.fxml");
     }
 
     // ==================== RECEPTIONIST ====================
@@ -54,19 +48,15 @@ public class SceneManager {
     }
 
     public void openReceptionistHome(Receptionist receptionist) {
-
         this.currentReceptionist = receptionist;
         this.currentGuest = null;
 
-        switchToFXML(
-                "/fxml/receptionist/receptionist-main.fxml"
-        );
+        switchToFXML("/fxml/receptionist/receptionist-main.fxml");
     }
 
     // ==================== LOGOUT ====================
 
     public void logout() {
-
         currentGuest = null;
         currentReceptionist = null;
 
@@ -76,7 +66,6 @@ public class SceneManager {
     // ==================== SCENE ====================
 
     public void switchScene(Parent root) {
-
         Scene scene = new Scene(root, 1050, 650);
 
         scene.getStylesheets().add(
@@ -92,9 +81,7 @@ public class SceneManager {
     // ==================== FXML NAVIGATION ====================
 
     public void switchToFXML(String fxmlPath) {
-
         try {
-
             URL location = getClass().getResource(fxmlPath);
 
             if (location == null) {
@@ -104,60 +91,39 @@ public class SceneManager {
             }
 
             FXMLLoader loader = new FXMLLoader(location);
-
             Parent root = loader.load();
-
             Object controller = loader.getController();
 
             // Welcome Controller
-            if (controller instanceof WelcomeController) {
-
-                ((WelcomeController) controller)
-                        .setSceneManager(this);
+            if (controller instanceof WelcomeController welcomeController) {
+                welcomeController.setSceneManager(this);
             }
 
             // Login Controller
-            if (controller instanceof LoginController) {
-
-                ((LoginController) controller)
-                        .setSceneManager(this);
+            if (controller instanceof LoginController loginController) {
+                loginController.setSceneManager(this);
             }
 
             // Register Controller
-            if (controller instanceof RegisterController) {
-
-                ((RegisterController) controller)
-                        .setSceneManager(this);
+            if (controller instanceof RegisterController registerController) {
+                registerController.setSceneManager(this);
             }
 
             // Guest Main Controller
-            if (controller instanceof GuestMainController) {
-
-                GuestMainController guestController =
-                        (GuestMainController) controller;
-
+            if (controller instanceof GuestMainController guestController) {
                 guestController.setSceneManager(this);
-
                 guestController.setGuest(currentGuest);
             }
 
             // Receptionist Main Controller
-            if (controller instanceof ReceptionistMainController) {
-
-                ReceptionistMainController receptionistController =
-                        (ReceptionistMainController) controller;
-
+            if (controller instanceof ReceptionistMainController receptionistController) {
                 receptionistController.setSceneManager(this);
-
-                receptionistController.setReceptionist(
-                        currentReceptionist
-                );
+                receptionistController.setReceptionist(currentReceptionist);
             }
 
             switchScene(root);
 
         } catch (IOException e) {
-
             throw new RuntimeException(
                     "Failed to load FXML: " + fxmlPath, e
             );
