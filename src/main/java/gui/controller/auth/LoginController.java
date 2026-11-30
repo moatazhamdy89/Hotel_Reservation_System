@@ -1,4 +1,3 @@
-
 package gui.controller.auth;
 
 import com.hotel.manager.UserManager;
@@ -18,17 +17,12 @@ import javafx.scene.layout.StackPane;
 public class LoginController {
 
     private final UserManager userManager = new UserManager();
-
     private SceneManager sceneManager;
 
     @FXML private StackPane root;
-    @FXML private ImageView background;
-    @FXML private ImageView eyeIcon;
-
-    @FXML private TextField emailField;
+    @FXML private ImageView background, eyeIcon;
+    @FXML private TextField emailField, visiblePassword;
     @FXML private PasswordField passwordField;
-    @FXML private TextField visiblePassword;
-
     @FXML private Button loginButton;
     @FXML private Label message;
 
@@ -38,7 +32,6 @@ public class LoginController {
 
     @FXML
     private void initialize() {
-
         background.fitWidthProperty().bind(root.widthProperty());
         background.fitHeightProperty().bind(root.heightProperty());
 
@@ -55,7 +48,6 @@ public class LoginController {
 
     @FXML
     private void togglePassword() {
-
         boolean show = !visiblePassword.isVisible();
 
         int caretPosition = show
@@ -72,7 +64,7 @@ public class LoginController {
                 ? "/images/eye.png"
                 : "/images/eye-off.png";
 
-        java.net.URL iconUrl = getClass().getResource(iconPath);
+        var iconUrl = getClass().getResource(iconPath);
 
         if (iconUrl != null) {
             eyeIcon.setImage(new Image(iconUrl.toExternalForm()));
@@ -87,14 +79,12 @@ public class LoginController {
     }
 
     public User login(String email, String password) {
-
         if (email == null || password == null
                 || email.isBlank() || password.isBlank()) {
             return null;
         }
 
         for (User user : userManager.findAllUsers()) {
-
             if (user.getEmail() != null
                     && user.getEmail().equalsIgnoreCase(email.trim())) {
 
@@ -111,7 +101,6 @@ public class LoginController {
 
     @FXML
     private void handleLogin() {
-
         String email = emailField.getText().trim();
         String password = passwordField.getText();
 
@@ -119,7 +108,6 @@ public class LoginController {
         message.setText("Checking your account...");
 
         Task<User> loginTask = new Task<>() {
-
             @Override
             protected User call() {
                 return login(email, password);
@@ -127,7 +115,6 @@ public class LoginController {
         };
 
         loginTask.setOnSucceeded(event -> {
-
             loginButton.setDisable(false);
 
             User user = loginTask.getValue();
@@ -147,28 +134,16 @@ public class LoginController {
 
             // Guest Login
             if (user instanceof Guest guest) {
-
-            if (user instanceof Guest guest) {
-
-                if (sceneManager == null) {
-                    message.setText("Navigation error.");
-                    return;
-                }
-
                 sceneManager.openGuestHome(guest);
-
             }
 
             // Receptionist Login
             else if (user instanceof Receptionist receptionist) {
-
                 sceneManager.openReceptionistHome(receptionist);
-
             }
 
             // Other Employee Roles
             else {
-
                 message.setText(
                         "Welcome, " + user.getFirstName()
                                 + "! Role: " + user.getRole()
@@ -177,10 +152,8 @@ public class LoginController {
         });
 
         loginTask.setOnFailed(event -> {
-
             loginButton.setDisable(false);
             message.setText("Login failed. Please try again.");
-
             loginTask.getException().printStackTrace();
         });
 
@@ -191,7 +164,6 @@ public class LoginController {
 
     @FXML
     private void openRegister() {
-
         if (sceneManager == null) {
             message.setText("Navigation error. Please try again.");
             return;
