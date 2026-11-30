@@ -90,3 +90,22 @@
     -fx-border-radius: 8;
     -fx-background-radius: 8;
 }
+
+.guest-nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.guest-nav-button:hover {
+    -fx-background-color: linear-gradient(#F8D992, #D69B39);
+    -fx-text-fill: #102344;
+}
+
+.guest-nav-button:pressed {
+    -fx-background-color: #D69B39;
+    -fx-text-fill: #102344;
+}

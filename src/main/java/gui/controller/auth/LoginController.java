@@ -39,17 +39,53 @@ public class LoginController {
     @FXML
     private void initialize() {
 
-        // Responsive background
         background.fitWidthProperty().bind(root.widthProperty());
         background.fitHeightProperty().bind(root.heightProperty());
 
-        // Synchronize hidden and visible password
         visiblePassword.textProperty().bindBidirectional(
                 passwordField.textProperty()
         );
+
+        visiblePassword.setVisible(false);
+        visiblePassword.setManaged(false);
+
+        passwordField.setVisible(true);
+        passwordField.setManaged(true);
     }
 
-    // Login logic
+    @FXML
+    private void togglePassword() {
+
+        boolean show = !visiblePassword.isVisible();
+
+        int caretPosition = show
+                ? passwordField.getCaretPosition()
+                : visiblePassword.getCaretPosition();
+
+        visiblePassword.setVisible(show);
+        visiblePassword.setManaged(show);
+
+        passwordField.setVisible(!show);
+        passwordField.setManaged(!show);
+
+        String iconPath = show
+                ? "/images/eye.png"
+                : "/images/eye-off.png";
+
+        java.net.URL iconUrl = getClass().getResource(iconPath);
+
+        if (iconUrl != null) {
+            eyeIcon.setImage(new Image(iconUrl.toExternalForm()));
+        }
+
+        TextField activeField = show
+                ? visiblePassword
+                : passwordField;
+
+        activeField.requestFocus();
+        activeField.positionCaret(caretPosition);
+    }
+
     public User login(String email, String password) {
 
         if (email == null || password == null
@@ -71,26 +107,6 @@ public class LoginController {
         }
 
         return null;
-    }
-
-    @FXML
-    private void togglePassword() {
-
-        boolean show = !visiblePassword.isVisible();
-
-        visiblePassword.setVisible(show);
-        visiblePassword.setManaged(show);
-
-        passwordField.setVisible(!show);
-        passwordField.setManaged(!show);
-
-        String iconPath = show
-                ? "/images/eye.png"
-                : "/images/eye-off.png";
-
-        eyeIcon.setImage(new Image(
-                getClass().getResourceAsStream(iconPath)
-        ));
     }
 
     @FXML
@@ -131,6 +147,13 @@ public class LoginController {
 
             // Guest Login
             if (user instanceof Guest guest) {
+
+            if (user instanceof Guest guest) {
+
+                if (sceneManager == null) {
+                    message.setText("Navigation error.");
+                    return;
+                }
 
                 sceneManager.openGuestHome(guest);
 

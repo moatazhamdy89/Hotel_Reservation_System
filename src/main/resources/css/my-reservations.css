@@ -1,0 +1,400 @@
+/* =========================
+   PAGE BACKGROUND
+   ========================= */
+
+.reservations-scroll {
+    -fx-background-color: #F8F7F4;
+    -fx-background: #F8F7F4;
+    -fx-border-color: transparent;
+}
+
+.reservations-scroll > .viewport {
+    -fx-background-color: #F8F7F4;
+}
+
+.reservations-root {
+    -fx-background-color: #F8F7F4;
+    -fx-font-family: "Segoe UI";
+}
+
+
+/* =========================
+   PAGE HEADER
+   ========================= */
+
+.page-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+
+.page-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #85745E;
+}
+
+.header-separator .line {
+    -fx-border-color: #DCC9A7;
+    -fx-border-width: 1px 0 0 0;
+}
+
+
+/* =========================
+   REFRESH BUTTON
+   ========================= */
+
+.refresh-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #C99A45;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #102443;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 22px;
+    -fx-cursor: hand;
+}
+
+.refresh-button:hover {
+    -fx-background-color: #F4E5CB;
+}
+
+
+/* =========================
+   FILTER BUTTONS
+   ========================= */
+
+.filters-container {
+    -fx-padding: 5px 0;
+}
+
+.filter-button {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #DED5C7;
+    -fx-border-radius: 8px;
+    -fx-text-fill: #102443;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 20px;
+    -fx-cursor: hand;
+}
+
+.filter-button:hover {
+    -fx-background-color: #F4E5CB;
+    -fx-border-color: #C99A45;
+}
+
+.filter-button::selection {
+    -fx-background-color: #102443;
+    -fx-border-color: #102443;
+    -fx-text-fill: white;
+}
+
+
+/* =========================
+   RESERVATIONS COUNT
+   ========================= */
+
+.reservations-count {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+
+.sort-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #85745E;
+}
+
+
+/* =========================
+   RESERVATION CARD
+   ========================= */
+
+.reservation-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-border-color: #E5DCCE;
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-padding: 24px;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(16, 36, 67, 0.08),
+            15, 0, 0, 4
+    );
+}
+
+.reservation-card:hover {
+    -fx-border-color: #C99A45;
+}
+
+.card-room-image {
+    -fx-background-color: #F4EDE1;
+    -fx-background-radius: 12px;
+}
+
+.card-room-title {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+
+.card-reservation-id {
+    -fx-font-size: 13px;
+    -fx-text-fill: #85745E;
+}
+
+.card-accommodation {
+    -fx-font-size: 14px;
+    -fx-text-fill: #102443;
+}
+
+.card-separator .line {
+    -fx-border-color: #E8E2D8;
+    -fx-border-width: 1px 0 0 0;
+}
+
+
+/* =========================
+   RESERVATION STATUS
+   ========================= */
+
+.status-badge {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 14px;
+    -fx-background-radius: 20px;
+}
+
+.status-confirmed {
+    -fx-background-color: #E5F3E9;
+    -fx-text-fill: #287A45;
+}
+
+.status-pending {
+    -fx-background-color: #FFF1D6;
+    -fx-text-fill: #A66C13;
+}
+
+.status-cancelled {
+    -fx-background-color: #FCE8E8;
+    -fx-text-fill: #B3261E;
+}
+
+.status-checked-in {
+    -fx-background-color: #E5EDF9;
+    -fx-text-fill: #245A9C;
+}
+
+.status-checked-out {
+    -fx-background-color: #ECEEF1;
+    -fx-text-fill: #626B78;
+}
+
+
+/* =========================
+   RESERVATION INFORMATION
+   ========================= */
+
+.detail-title {
+    -fx-font-size: 12px;
+    -fx-text-fill: #85745E;
+}
+
+.detail-value {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+
+.deposit-paid {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #287A45;
+}
+
+.deposit-unpaid {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #B3261E;
+}
+
+
+/* =========================
+   PRICE SUMMARY
+   ========================= */
+
+.price-summary {
+    -fx-background-color: #F4EDE1;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E5D5BF;
+    -fx-border-radius: 10px;
+    -fx-padding: 18px;
+}
+
+.price-title {
+    -fx-font-size: 14px;
+    -fx-text-fill: #102443;
+}
+
+.price-value {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+
+.paid-price {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #287A45;
+}
+
+.remaining-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+
+.remaining-value {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+
+.price-separator .line {
+    -fx-border-color: #D9C9AF;
+    -fx-border-width: 1px 0 0 0;
+}
+
+/* =========================
+   CANCEL RESERVATION BUTTON
+   ========================= */
+
+.cancel-reservation-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8px;
+    -fx-border-color: #B94A48;
+    -fx-border-radius: 8px;
+    -fx-text-fill: #B94A48;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 11px 20px;
+    -fx-cursor: hand;
+}
+
+.cancel-reservation-button:hover {
+    -fx-background-color: #FCE8E8;
+}
+
+.cancel-reservation-button:disabled {
+    -fx-opacity: 0.5;
+    -fx-cursor: default;
+}
+
+
+/* =========================
+   EMPTY STATE
+   ========================= */
+
+.empty-container {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-border-color: #E5DCCE;
+    -fx-border-radius: 16px;
+    -fx-padding: 60px 30px;
+}
+
+.empty-icon {
+    -fx-font-size: 55px;
+    -fx-text-fill: #C99A45;
+}
+
+.empty-title {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+
+.empty-message {
+    -fx-font-size: 14px;
+    -fx-text-fill: #85745E;
+    -fx-text-alignment: center;
+}
+
+.browse-button {
+    -fx-background-color: #E6B75C;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #102443;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 25px;
+    -fx-cursor: hand;
+}
+
+.browse-button:hover {
+    -fx-background-color: #D4A44C;
+}
+
+
+/* =========================
+   LOADING STATE
+   ========================= */
+
+.loading-container {
+    -fx-padding: 50px;
+}
+
+.loading-container .progress-indicator {
+    -fx-progress-color: #C99A45;
+}
+
+.loading-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #85745E;
+}
+
+
+/* =========================
+   ERROR STATE
+   ========================= */
+
+.error-label {
+    -fx-background-color: #FCE8E8;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #B3261E;
+    -fx-font-size: 14px;
+    -fx-padding: 15px;
+}
+
+
+/* =========================
+   SCROLL BAR
+   ========================= */
+
+.reservations-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 9px;
+}
+
+.reservations-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #D5C5AB;
+    -fx-background-radius: 10px;
+}
+
+.reservations-scroll .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.reservations-scroll .scroll-bar .increment-button,
+.reservations-scroll .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.reservations-scroll .scroll-bar .increment-arrow,
+.reservations-scroll .scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+}

@@ -1,7 +1,6 @@
 
 /* =========================================
    ELITE HOTEL - GLOBAL THEME
-   Colors:
    Navy  : #102443
    Gold  : #C99A45
    Cream : #FCF7F3
@@ -12,24 +11,19 @@
    WELCOME PAGE
    ========================================= */
 
-/* Main background */
 .welcome-root {
     -fx-background-color: #FCF7F3;
-
     -fx-background-image: url("../images/hotel-building.png");
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center;
-
     -fx-background-size: 100% 100%;
 }
 
-/* Header */
 .header {
     -fx-background-color: transparent;
     -fx-alignment: center;
 }
 
-/* Home button */
 .home-button {
     -fx-background-color: transparent;
     -fx-text-fill: #102443;
@@ -38,8 +32,8 @@
 
     -fx-border-color:
             transparent transparent #C79A45 transparent;
-    -fx-border-width: 0 0 3 0;
 
+    -fx-border-width: 0 0 3 0;
     -fx-cursor: hand;
 }
 
@@ -47,7 +41,6 @@
     -fx-text-fill: #C99A45;
 }
 
-/* Welcome title */
 .welcome-title {
     -fx-font-family: "Georgia";
     -fx-font-size: 50px;
@@ -55,7 +48,6 @@
     -fx-text-fill: #102443;
 }
 
-/* Hotel name */
 .hotel-name {
     -fx-font-family: "Georgia";
     -fx-font-size: 60px;
@@ -64,14 +56,12 @@
     -fx-text-fill: #C99A45;
 }
 
-/* Welcome description */
 .welcome-description {
     -fx-font-size: 19px;
     -fx-text-fill: #34445A;
     -fx-line-spacing: 5px;
 }
 
-/* Login button on Welcome */
 .login-button {
     -fx-background-color: #102443;
     -fx-text-fill: white;
@@ -86,16 +76,13 @@
     -fx-background-color: #24466F;
 }
 
-/* Register button on Welcome */
 .register-button {
     -fx-background-color: white;
     -fx-text-fill: #102443;
-
     -fx-border-color: #C79A45;
     -fx-border-width: 2;
     -fx-border-radius: 12;
     -fx-background-radius: 12;
-
     -fx-font-size: 19px;
     -fx-font-weight: bold;
     -fx-cursor: hand;
@@ -106,7 +93,6 @@
     -fx-background-color: #FFF2D9;
 }
 
-/* Welcome ScrollPane */
 .welcome-scroll {
     -fx-background-color: transparent;
     -fx-background: transparent;
@@ -122,11 +108,6 @@
    LOGIN PAGE
    ========================================= */
 
-
-
-
-
-/* Responsive login ScrollPane */
 .login-scroll {
     -fx-background-color: linear-gradient(
             to bottom right,
@@ -142,7 +123,6 @@
     -fx-background-color: transparent;
 }
 
-/* Login card */
 .login-card {
     -fx-background-color: rgba(255, 255, 255, 0.96);
     -fx-background-radius: 16;
@@ -160,7 +140,6 @@
     );
 }
 
-/* Login heading */
 .login-heading {
     -fx-font-family: "Georgia";
     -fx-font-size: 19px;
@@ -169,7 +148,6 @@
     -fx-padding: 0 0 10 0;
 }
 
-/* Email and password fields */
 .auth-field {
     -fx-background-color: #FFFFFF;
 
@@ -187,8 +165,8 @@
 }
 
 
+/* Show / Hide Password */
 
-/* Show/hide password button */
 .eye-button {
     -fx-background-color: transparent;
     -fx-text-fill: #102443;
@@ -201,7 +179,6 @@
     -fx-text-fill: #C99A45;
 }
 
-/* Remember Me */
 .remember-check {
     -fx-font-size: 12px;
     -fx-text-fill: #34445A;
@@ -213,9 +190,6 @@
     -fx-border-radius: 3;
 }
 
-
-
-/* Links */
 .link-button {
     -fx-background-color: transparent;
     -fx-text-fill: #B48A3D;
@@ -229,7 +203,6 @@
     -fx-underline: true;
 }
 
-/* Gold login button */
 .gold-button {
     -fx-background-color: linear-gradient(
             to bottom,
@@ -251,13 +224,11 @@
     -fx-background-color: #D5A64F;
 }
 
-/* Login messages */
 .auth-message {
     -fx-text-fill: #A94442;
     -fx-font-size: 12px;
     -fx-alignment: center;
 }
-
 
 .login-root {
     -fx-background-color: #FCF7F3;
@@ -265,7 +236,6 @@
     -fx-background-image: url("../images/reception.png");
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center;
-
     -fx-background-size: 100% 100%;
 }
 
@@ -274,7 +244,9 @@
 }
 
 
-/* Registration Page */
+/* =========================================
+   REGISTRATION PAGE
+   ========================================= */
 
 .register-scroll {
     -fx-background-color: transparent;
@@ -292,7 +264,12 @@
     -fx-border-radius: 16;
     -fx-border-color: #E5DED3;
     -fx-padding: 25;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 15, 0.15, 0, 4);
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(0,0,0,0.12),
+            15, 0.15, 0, 4
+    );
 }
 
 .register-title {
@@ -311,12 +288,17 @@
     -fx-font-size: 13px;
 }
 
-.register-field:focused {
+.register-field:focus {
     -fx-border-color: #C99639;
 }
 
 .register-button {
-    -fx-background-color: linear-gradient(to bottom, #F5D58A, #C58B29);
+    -fx-background-color: linear-gradient(
+            to bottom,
+            #F5D58A,
+            #C58B29
+    );
+
     -fx-background-radius: 9;
     -fx-text-fill: #102443;
     -fx-font-size: 17px;
@@ -337,7 +319,21 @@
     -fx-text-fill: #B3261E;
     -fx-font-size: 12px;
 }
+
 .field-error {
     -fx-text-fill: #c62828;
     -fx-font-size: 11px;
+}
+
+
+/* =========================================
+   PASSWORD VISIBILITY FIELDS
+   ========================================= */
+
+.auth-field.password-input {
+    -fx-padding: 0 45 0 12;
+}
+
+.register-field.password-input {
+    -fx-padding: 0 36 0 10;
 }
