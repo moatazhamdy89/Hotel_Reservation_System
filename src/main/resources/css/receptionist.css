@@ -1,4 +1,3 @@
-
 /* ============================= */
 /* SIDEBAR NAVIGATION            */
 /* ============================= */
@@ -7,8 +6,12 @@
     -fx-background-color: transparent;
     -fx-text-fill: white;
     -fx-font-size: 13px;
+
     -fx-alignment: CENTER_LEFT;
-    -fx-padding: 0 0 0 12;
+    -fx-content-display: LEFT;
+    -fx-graphic-text-gap: 12px;
+
+    -fx-padding: 0 12px 0 14px;
     -fx-background-radius: 10;
     -fx-cursor: hand;
 }
@@ -16,6 +19,9 @@
 .guest-nav-button:hover {
     -fx-background-color: #263C5D;
 }
+
+
+/* ACTIVE NAVIGATION BUTTON */
 
 .receptionist-nav-active {
     -fx-background-color: linear-gradient(
@@ -27,45 +33,18 @@
     -fx-text-fill: #102344;
     -fx-font-weight: bold;
     -fx-font-size: 13px;
+
     -fx-alignment: CENTER_LEFT;
-    -fx-padding: 0 0 0 12;
+    -fx-content-display: LEFT;
+    -fx-graphic-text-gap: 12px;
+
+    -fx-padding: 0 12px 0 14px;
     -fx-background-radius: 10;
     -fx-cursor: hand;
 }
 
 .receptionist-nav-active:hover {
     -fx-background-color: #E6B75C;
-}
-
-
-/* ============================= */
-/* DASHBOARD CARDS               */
-/* ============================= */
-
-.dashboard-card {
-    -fx-background-color: white;
-    -fx-background-radius: 12;
-    -fx-border-color: #E7E2D8;
-    -fx-border-radius: 12;
-    -fx-padding: 15 8;
-}
-
-.dashboard-icon {
-    -fx-text-fill: #B68A35;
-    -fx-font-size: 28px;
-}
-
-.dashboard-number {
-    -fx-text-fill: #102344;
-    -fx-font-size: 30px;
-    -fx-font-weight: bold;
-}
-
-.dashboard-caption {
-    -fx-text-fill: #687180;
-    -fx-font-size: 11px;
-    -fx-wrap-text: true;
-    -fx-text-alignment: center;
 }
 
 
