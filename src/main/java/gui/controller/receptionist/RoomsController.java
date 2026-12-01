@@ -3,7 +3,6 @@ package gui.controller.receptionist;
 
 import com.hotel.enums.RoomStatus;
 import com.hotel.manager.RoomManager;
-import com.hotel.manager.DashboardManager;
 import com.hotel.model.*;
 
 import javafx.beans.property.SimpleStringProperty;
@@ -19,16 +18,7 @@ public class RoomsController {
 
     private final RoomManager roomManager = new RoomManager();
 
-    private final DashboardManager dashboardManager =
-            new DashboardManager();
-
     private List<Room> allRooms = new ArrayList<>();
-
-    @FXML private Label totalRoomsCount;
-    @FXML private Label availableRoomsCount;
-    @FXML private Label occupiedRoomsCount;
-    @FXML private Label cleaningRoomsCount;
-    @FXML private Label maintenanceRoomsCount;
 
     @FXML private TextField searchField;
     @FXML private ComboBox<String> typeFilter;
@@ -199,42 +189,6 @@ public class RoomsController {
 
             allRooms = roomManager.findAllRooms();
 
-            totalRoomsCount.setText(
-                    String.valueOf(allRooms.size())
-            );
-
-            availableRoomsCount.setText(
-                    String.valueOf(
-                            dashboardManager.calculateRoomsCountByStatus(
-                                    RoomStatus.AVAILABLE
-                            )
-                    )
-            );
-
-            occupiedRoomsCount.setText(
-                    String.valueOf(
-                            dashboardManager.calculateRoomsCountByStatus(
-                                    RoomStatus.OCCUPIED
-                            )
-                    )
-            );
-
-            cleaningRoomsCount.setText(
-                    String.valueOf(
-                            dashboardManager.calculateRoomsCountByStatus(
-                                    RoomStatus.UNDER_CLEANING
-                            )
-                    )
-            );
-
-            maintenanceRoomsCount.setText(
-                    String.valueOf(
-                            dashboardManager.calculateRoomsCountByStatus(
-                                    RoomStatus.UNDER_MAINTAINANCE
-                            )
-                    )
-            );
-
             applyFilters();
 
         } catch (Exception e) {
@@ -242,12 +196,6 @@ public class RoomsController {
             allRooms = new ArrayList<>();
 
             roomsTable.getItems().clear();
-
-            totalRoomsCount.setText("—");
-            availableRoomsCount.setText("—");
-            occupiedRoomsCount.setText("—");
-            cleaningRoomsCount.setText("—");
-            maintenanceRoomsCount.setText("—");
 
             resultsLabel.setText("Unable to load rooms.");
 
@@ -470,21 +418,9 @@ public class RoomsController {
 
             loadRooms();
 
-            Alert alert = new Alert(
-                    Alert.AlertType.INFORMATION
-            );
-
-            alert.setTitle("Room Updated");
-
-            alert.setHeaderText(null);
-
-            alert.setContentText(
-                    "Room " + room.getRoomNumber()
-                            + " status: "
-                            + getStatusName(newStatus)
-            );
-
-            alert.showAndWait();
+            HotelAlert.success("Room Updated",
+                    "Room " + room.getRoomNumber() + " status: "
+                            + getStatusName(newStatus));
 
         } catch (Exception e) {
 

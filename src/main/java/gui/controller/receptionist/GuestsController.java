@@ -3,7 +3,6 @@ package gui.controller.receptionist;
 
 import com.hotel.manager.UserManager;
 import com.hotel.manager.ReservationManager;
-import com.hotel.manager.DashboardManager;
 import com.hotel.model.Guest;
 import com.hotel.model.Reservation;
 
@@ -23,16 +22,9 @@ public class GuestsController {
     private final ReservationManager reservationManager =
             new ReservationManager();
 
-    private final DashboardManager dashboardManager =
-            new DashboardManager();
-
     private List<Guest> allGuests = new ArrayList<>();
 
     private List<Reservation> guestReservations = new ArrayList<>();
-
-    @FXML private Label totalGuestsCount;
-    @FXML private Label currentGuestsCount;
-    @FXML private Label arrivingGuestsCount;
 
     @FXML private TextField searchField;
     @FXML private Label resultsLabel;
@@ -104,15 +96,6 @@ public class GuestsController {
 
             allGuests = userManager.findAllGuests();
 
-            totalGuestsCount.setText(
-                    String.valueOf(allGuests.size()));
-
-            currentGuestsCount.setText(String.valueOf(
-                    dashboardManager.calculateCurrentGuestsCount()));
-
-            arrivingGuestsCount.setText(String.valueOf(
-                    dashboardManager.calculateArrivingGuestsCount()));
-
             applySearch();
 
         } catch (Exception e) {
@@ -121,10 +104,6 @@ public class GuestsController {
 
             guestsTable.getSelectionModel().clearSelection();
             guestsTable.getItems().clear();
-
-            totalGuestsCount.setText("—");
-            currentGuestsCount.setText("—");
-            arrivingGuestsCount.setText("—");
 
             resultsLabel.setText("Unable to load guests.");
 

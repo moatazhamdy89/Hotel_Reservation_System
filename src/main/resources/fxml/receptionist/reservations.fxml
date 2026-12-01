@@ -21,85 +21,13 @@
                       -fx-font-weight:bold;
                       -fx-text-fill:#102344;"/>
 
+        <Label fx:id="welcomeLabel" text="Welcome, Receptionist" styleClass="receptionist-welcome"/>
+
         <Label text="View and manage hotel reservation records."
                style="-fx-font-size:14px;
                       -fx-text-fill:#687180;"/>
 
     </VBox>
-
-    <!-- SUMMARY CARDS -->
-
-    <HBox spacing="12">
-
-        <VBox alignment="CENTER"
-              spacing="5"
-              prefWidth="180"
-              prefHeight="95"
-              HBox.hgrow="ALWAYS"
-              maxWidth="Infinity"
-              styleClass="dashboard-card">
-
-            <Label text="Total Reservations"
-                   styleClass="dashboard-caption"/>
-
-            <Label fx:id="totalCount"
-                   text="—"
-                   styleClass="dashboard-number"/>
-
-        </VBox>
-
-        <VBox alignment="CENTER"
-              spacing="5"
-              prefWidth="180"
-              prefHeight="95"
-              HBox.hgrow="ALWAYS"
-              maxWidth="Infinity"
-              styleClass="dashboard-card">
-
-            <Label text="Confirmed"
-                   styleClass="dashboard-caption"/>
-
-            <Label fx:id="confirmedCount"
-                   text="—"
-                   styleClass="dashboard-number"/>
-
-        </VBox>
-
-        <VBox alignment="CENTER"
-              spacing="5"
-              prefWidth="180"
-              prefHeight="95"
-              HBox.hgrow="ALWAYS"
-              maxWidth="Infinity"
-              styleClass="dashboard-card">
-
-            <Label text="Pending"
-                   styleClass="dashboard-caption"/>
-
-            <Label fx:id="pendingCount"
-                   text="—"
-                   styleClass="dashboard-number"/>
-
-        </VBox>
-
-        <VBox alignment="CENTER"
-              spacing="5"
-              prefWidth="180"
-              prefHeight="95"
-              HBox.hgrow="ALWAYS"
-              maxWidth="Infinity"
-              styleClass="dashboard-card">
-
-            <Label text="Checked In"
-                   styleClass="dashboard-caption"/>
-
-            <Label fx:id="checkedInCount"
-                   text="—"
-                   styleClass="dashboard-number"/>
-
-        </VBox>
-
-    </HBox>
 
     <!-- SEARCH AND FILTERS -->
 
@@ -157,7 +85,7 @@
     <!-- RESERVATIONS TABLE -->
 
     <TableView fx:id="reservationsTable"
-               prefHeight="230"
+               prefHeight="360"
                VBox.vgrow="ALWAYS">
 
         <columnResizePolicy>

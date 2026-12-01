@@ -37,64 +37,6 @@
 
             </VBox>
 
-            <HBox spacing="12">
-
-                <VBox alignment="CENTER"
-                      spacing="3"
-                      maxWidth="Infinity"
-                      HBox.hgrow="ALWAYS"
-                      styleClass="dashboard-card">
-
-                    <Label text="▤"
-                           styleClass="dashboard-icon"/>
-
-                    <Label fx:id="totalInvoicesCount"
-                           text="0"
-                           styleClass="dashboard-number"/>
-
-                    <Label text="Total Invoices"
-                           styleClass="dashboard-caption"/>
-
-                </VBox>
-
-                <VBox alignment="CENTER"
-                      spacing="3"
-                      maxWidth="Infinity"
-                      HBox.hgrow="ALWAYS"
-                      styleClass="dashboard-card">
-
-                    <Label text="◷"
-                           styleClass="dashboard-icon"/>
-
-                    <Label fx:id="unpaidInvoicesCount"
-                           text="0"
-                           styleClass="dashboard-number"/>
-
-                    <Label text="Unpaid Invoices"
-                           styleClass="dashboard-caption"/>
-
-                </VBox>
-
-                <VBox alignment="CENTER"
-                      spacing="3"
-                      maxWidth="Infinity"
-                      HBox.hgrow="ALWAYS"
-                      styleClass="dashboard-card">
-
-                    <Label text="EGP"
-                           styleClass="dashboard-icon"/>
-
-                    <Label fx:id="totalRevenueLabel"
-                           text="0"
-                           styleClass="dashboard-number"/>
-
-                    <Label text="Total Revenue (EGP)"
-                           styleClass="dashboard-caption"/>
-
-                </VBox>
-
-            </HBox>
-
             <HBox spacing="10" alignment="CENTER_LEFT">
 
                 <TextField fx:id="searchField"
@@ -134,7 +76,7 @@
 
             <TableView fx:id="invoicesTable"
                        minHeight="180"
-                       prefHeight="260"
+                       prefHeight="360"
                        maxHeight="Infinity"
                        VBox.vgrow="ALWAYS">
 

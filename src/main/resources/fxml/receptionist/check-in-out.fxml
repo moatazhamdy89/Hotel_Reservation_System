@@ -50,44 +50,6 @@
 
     </HBox>
 
-    <!-- SUMMARY CARDS -->
-
-    <HBox spacing="15">
-
-        <VBox alignment="CENTER"
-              spacing="5"
-              HBox.hgrow="ALWAYS"
-              maxWidth="Infinity"
-              prefHeight="90"
-              styleClass="dashboard-card">
-
-            <Label text="Today's Arrivals"
-                   styleClass="dashboard-caption"/>
-
-            <Label fx:id="arrivalsCount"
-                   text="—"
-                   styleClass="dashboard-number"/>
-
-        </VBox>
-
-        <VBox alignment="CENTER"
-              spacing="5"
-              HBox.hgrow="ALWAYS"
-              maxWidth="Infinity"
-              prefHeight="90"
-              styleClass="dashboard-card">
-
-            <Label text="Today's Departures"
-                   styleClass="dashboard-caption"/>
-
-            <Label fx:id="departuresCount"
-                   text="—"
-                   styleClass="dashboard-number"/>
-
-        </VBox>
-
-    </HBox>
-
     <!-- SEARCH AND FILTER -->
 
     <HBox spacing="10" alignment="CENTER_LEFT">
@@ -113,7 +75,7 @@
     <!-- RESERVATIONS TABLE -->
 
     <TableView fx:id="reservationsTable"
-               prefHeight="210"
+               prefHeight="330"
                VBox.vgrow="ALWAYS">
 
         <columnResizePolicy>

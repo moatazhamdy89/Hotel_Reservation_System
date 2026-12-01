@@ -3,7 +3,6 @@ package gui.controller.receptionist;
 
 import com.hotel.enums.PaymentMethod;
 import com.hotel.manager.InvoiceManager;
-import com.hotel.manager.DashboardManager;
 import com.hotel.model.Invoice;
 import com.hotel.model.RoomInvoice;
 import com.hotel.model.EventInvoice;
@@ -23,14 +22,7 @@ public class InvoicesController {
     private final InvoiceManager invoiceManager =
             new InvoiceManager();
 
-    private final DashboardManager dashboardManager =
-            new DashboardManager();
-
     private List<Invoice> allInvoices = new ArrayList<>();
-
-    @FXML private Label totalInvoicesCount;
-    @FXML private Label unpaidInvoicesCount;
-    @FXML private Label totalRevenueLabel;
 
     @FXML private TextField searchField;
     @FXML private ComboBox<String> typeFilter;
@@ -164,16 +156,6 @@ public class InvoicesController {
 
             allInvoices = invoiceManager.findAllInvoices();
 
-            totalInvoicesCount.setText(
-                    String.valueOf(allInvoices.size()));
-
-            unpaidInvoicesCount.setText(
-                    String.valueOf(
-                            dashboardManager.calculatePendingInvoicesCount()));
-
-            totalRevenueLabel.setText(
-                    dashboardManager.calculateTotalRevenue().toString());
-
             applyFilters();
 
         } catch (Exception e) {
@@ -182,10 +164,6 @@ public class InvoicesController {
 
             invoicesTable.getSelectionModel().clearSelection();
             invoicesTable.getItems().clear();
-
-            totalInvoicesCount.setText("—");
-            unpaidInvoicesCount.setText("—");
-            totalRevenueLabel.setText("—");
 
             resultsLabel.setText("Unable to load invoices.");
 
