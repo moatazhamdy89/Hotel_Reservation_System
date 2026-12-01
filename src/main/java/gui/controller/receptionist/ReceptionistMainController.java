@@ -1,22 +1,28 @@
+
 package gui.controller.receptionist;
 
 import com.hotel.model.Receptionist;
 import gui.navigation.SceneManager;
-import gui.util.HotelAlert;
+import gui.utils.CustomAlert;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
+
 import java.io.IOException;
 import java.net.URL;
-import gui.utils.CustomAlert;
 
 public class ReceptionistMainController {
+
     private SceneManager sceneManager;
     private Receptionist currentReceptionist;
 
     @FXML private StackPane contentArea;
+
     @FXML private Button reservationsButton;
     @FXML private Button checkInOutButton;
     @FXML private Button invoicesButton;
@@ -33,61 +39,166 @@ public class ReceptionistMainController {
         openReservations();
     }
 
-    @FXML private void openReservations() {
-        loadPage("/fxml/receptionist/reservations.fxml", reservationsButton);
+    // Navigation
+
+    @FXML
+    private void openReservations() {
+        loadPage("/fxml/receptionist/reservations.fxml",
+                reservationsButton);
     }
 
-    @FXML private void openCheckInOut() {
-        loadPage("/fxml/receptionist/check-in-out.fxml", checkInOutButton);
+    @FXML
+    private void openCheckInOut() {
+        loadPage("/fxml/receptionist/check-in-out.fxml",
+                checkInOutButton);
     }
 
-    @FXML private void openInvoices() {
-        loadPage("/fxml/receptionist/invoices.fxml", invoicesButton);
+    @FXML
+    private void openInvoices() {
+        loadPage("/fxml/receptionist/invoices.fxml",
+                invoicesButton);
     }
 
-    @FXML private void openGuests() {
-        loadPage("/fxml/receptionist/guests.fxml", guestsButton);
+    @FXML
+    private void openGuests() {
+        loadPage("/fxml/receptionist/guests.fxml",
+                guestsButton);
     }
 
-    @FXML private void openRooms() {
-        loadPage("/fxml/receptionist/rooms.fxml", roomsButton);
+    @FXML
+    private void openRooms() {
+        loadPage("/fxml/receptionist/rooms.fxml",
+                roomsButton);
     }
 
-    @FXML private void openProfile() {
-        loadPage("/fxml/receptionist/profile.fxml", profileButton);
+    @FXML
+    private void openProfile() {
+        loadPage("/fxml/receptionist/profile.fxml",
+                profileButton);
     }
+
+    // Load Page
 
     private void loadPage(String path, Button selectedButton) {
+
         try {
+
             URL location = getClass().getResource(path);
-            if (location == null) throw new IOException("FXML file not found: " + path);
+
+            if (location == null) {
+                throw new IOException("FXML file not found: " + path);
+            }
+
             FXMLLoader loader = new FXMLLoader(location);
+
             Parent page = loader.load();
+
             Object controller = loader.getController();
+
             if (controller instanceof ReservationsController reservationsController) {
                 reservationsController.setReceptionist(currentReceptionist);
             }
+
             if (controller instanceof CheckInOutController checkInOutController) {
                 checkInOutController.setReceptionist(currentReceptionist);
             }
+
             if (controller instanceof ProfileController profileController) {
                 profileController.setReceptionist(currentReceptionist);
             }
+
             contentArea.getChildren().setAll(page);
+
             setActiveButton(selectedButton);
+
         } catch (IOException e) {
-            HotelAlert.error("Page Error", "Could not load page.");
+
+            e.printStackTrace();
+
+            CustomAlert.error(
+                    contentArea.getScene() == null
+                            ? null
+                            : contentArea.getScene().getWindow(),
+                    "Page Error",
+                    "Could not load page."
+            );
         }
     }
 
+    // Active Button and Sidebar Icons
+
     private void setActiveButton(Button selectedButton) {
-        for (Button button : new Button[] { reservationsButton, checkInOutButton,
-                invoicesButton, guestsButton, roomsButton, profileButton }) {
-            button.getStyleClass().removeAll("receptionist-nav-active", "guest-nav-button");
-            button.getStyleClass().add(button == selectedButton
-                    ? "receptionist-nav-active" : "guest-nav-button");
+
+        Button[] buttons = {
+                reservationsButton,
+                checkInOutButton,
+                invoicesButton,
+                guestsButton,
+                roomsButton,
+                profileButton
+        };
+
+        String[] icons = {
+                "reservations",
+                "check-in-out",
+                "invoice1",
+                "guests",
+                "room1",
+                "my-profile"
+        };
+
+        for (int i = 0; i < buttons.length; i++) {
+
+            Button button = buttons[i];
+
+            button.getStyleClass().removeAll(
+                    "receptionist-nav-active",
+                    "guest-nav-button"
+            );
+
+            boolean active = button == selectedButton;
+
+            if (active) {
+                button.getStyleClass().add(
+                        "receptionist-nav-active"
+                );
+            } else {
+                button.getStyleClass().add(
+                        "guest-nav-button"
+                );
+            }
+
+            String iconName = icons[i];
+
+            if (active) {
+                iconName += "-active";
+            }
+
+            String path = "/images/icons/" + iconName + ".png";
+
+            URL iconURL = getClass().getResource(path);
+
+            if (iconURL != null) {
+
+                ImageView imageView = new ImageView(
+                        new Image(iconURL.toExternalForm())
+                );
+
+                imageView.setFitWidth(22);
+                imageView.setFitHeight(22);
+                imageView.setPreserveRatio(true);
+                imageView.setSmooth(true);
+
+                button.setGraphic(imageView);
+
+            } else {
+
+                System.err.println("Icon not found: " + path);
+            }
         }
     }
+
+    // Logout
 
     @FXML
     private void logout() {
@@ -108,6 +219,7 @@ public class ReceptionistMainController {
             }
 
             sceneManager.logout();
+
             currentReceptionist = null;
         }
     }
