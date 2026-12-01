@@ -7,9 +7,8 @@
             fx:controller="gui.controller.guest.GuestMainController"
             prefWidth="1050"
             prefHeight="650"
-            stylesheets="@/css/guest.css"            style="-fx-background-color:#FCF7F3;">
             stylesheets="@/css/guest.css"
-            style="-fx-background-color:#F8F7F4;">
+            style="-fx-background-color:#FCF7F3;">
 
     <!-- SIDEBAR -->
     <left>
@@ -49,19 +48,23 @@
             <Button text="▤   My Invoices"
                     maxWidth="Infinity"
                     prefHeight="42"
-                    styleClass="guest-nav-button"/>
+                    styleClass="guest-nav-button"
+                    onAction="#showMyInvoices"/>
 
             <Button text="♧   Services"
+                    onAction="#showServices"
                     maxWidth="Infinity"
                     prefHeight="42"
                     styleClass="guest-nav-button"/>
 
             <Button text="▣   Events"
+                    onAction="#showEventHalls"
                     maxWidth="Infinity"
                     prefHeight="42"
                     styleClass="guest-nav-button"/>
 
             <Button text="☆   Reviews"
+                    onAction="#showReviews"
                     maxWidth="Infinity"
                     prefHeight="42"
                     styleClass="guest-nav-button"/>

@@ -403,4 +403,66 @@ public class GuestMainController {
             currentGuest = null;
         }
     }
+
+    @FXML
+    private void showMyInvoices() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/guest/my-invoices.fxml"));
+
+            Node page = loader.load();
+
+            MyInvoicesController controller = loader.getController();
+            controller.setGuestData(currentGuest);
+
+            guestRoot.setCenter(page);
+
+        } catch (Exception e) {
+            showReservationError("Could not open My Invoices.", e);
+        }
+    }
+    @FXML
+    private void showEventHalls() {
+        try {
+            EventHallGUI eventGUI = new EventHallGUI();
+
+            Node page = eventGUI.createPage(currentGuest);
+
+            guestRoot.setCenter(page);
+
+        } catch (Exception e) {
+            showReservationError(
+                    "Could not open Event Halls.", e);
+        }
+    }
+
+    @FXML
+    private void showServices() {
+        try {
+            ServicesGUI servicesGUI = new ServicesGUI();
+
+            Node page = servicesGUI.createPage(currentGuest);
+
+            guestRoot.setCenter(page);
+
+        } catch (Exception e) {
+            showReservationError(
+                    "Could not open Services.", e);
+        }
+    }
+
+    @FXML
+    private void showReviews() {
+        try {
+            ReviewsGUI reviewsGUI = new ReviewsGUI();
+
+            Node page = reviewsGUI.createPage(currentGuest);
+
+            guestRoot.setCenter(page);
+
+        } catch (Exception e) {
+            showReservationError(
+                    "Could not open Reviews.", e);
+        }
+    }
 }

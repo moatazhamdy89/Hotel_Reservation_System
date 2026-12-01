@@ -6,6 +6,8 @@ import com.hotel.manager.ReservationManager;
 import com.hotel.manager.RoomManager;
 import com.hotel.utils.PasswordHasher;
 import com.hotel.utils.Validation;
+import com.hotel.manager.InvoiceManager;
+import com.hotel.manager.ServiceOrderManager;
 
 import jakarta.persistence.*;
 
@@ -245,6 +247,11 @@ public class Receptionist extends User {
         roomManager.updateRoomStatus(
                 room.getRoomId(),
                 RoomStatus.UNDER_CLEANING);
+
+        ServiceOrder order = new ServiceOrderManager()
+                .findOrderByReservationId(savedReservation.getReservationId());
+
+        new InvoiceManager().createRoomInvoice(savedReservation, order);
 
     }
 

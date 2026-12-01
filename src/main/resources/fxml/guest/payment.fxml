@@ -28,7 +28,8 @@
 
                 <Label text="▤" styleClass="payment-title-icon"/>
 
-                <Label text="Pay Deposit"
+                <Label fx:id="pageTitle"
+                       text="Pay Deposit"
                        styleClass="payment-title"/>
 
                 <Region HBox.hgrow="ALWAYS"
@@ -58,10 +59,26 @@
                                preserveRatio="false"
                                smooth="true"/>
 
-                    <Label text="Booking Summary"
+                    <Label fx:id="summaryTitle"
+                           text="Booking Summary"
                            styleClass="section-title"/>
 
                     <Separator/>
+
+                    <VBox fx:id="invoiceInfo"
+                          spacing="8"
+                          visible="false"
+                          managed="false">
+
+                        <Label fx:id="invoiceIdLabel"
+                               styleClass="section-title"/>
+
+                        <Label fx:id="reservationIdLabel"
+                               styleClass="summary-label"/>
+
+                        <Separator/>
+                    </VBox>
+
 
                     <!-- Guest Name -->
 
@@ -168,12 +185,38 @@
                     <VBox spacing="0"
                           styleClass="price-summary">
 
-                        <!-- Total Price -->
+                        <VBox fx:id="invoiceCharges"
+                              spacing="10"
+                              visible="false"
+                              managed="false">
 
+                            <HBox alignment="CENTER_LEFT">
+                                <Label text="Accommodation" styleClass="summary-label"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="accommodationCostLabel" styleClass="price-value"/>
+                            </HBox>
+
+                            <HBox alignment="CENTER_LEFT">
+                                <Label text="Services" styleClass="summary-label"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="servicesCostLabel" styleClass="price-value"/>
+                            </HBox>
+
+                            <HBox alignment="CENTER_LEFT">
+                                <Label text="Loyalty Discount" styleClass="summary-label"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="discountLabel" styleClass="price-value"/>
+                            </HBox>
+
+                            <Separator/>
+                        </VBox>
+
+                        <!-- Total Price -->
                         <HBox alignment="CENTER_LEFT"
                               styleClass="price-row">
 
-                            <Label text="Total Reservation Price"
+                            <Label fx:id="totalTitle"
+                                   text="Total Reservation Price"
                                    styleClass="summary-label"/>
 
                             <Region HBox.hgrow="ALWAYS"/>
@@ -189,7 +232,8 @@
                         <HBox alignment="CENTER_LEFT"
                               styleClass="deposit-row">
 
-                            <Label text="Deposit Amount (Now)"
+                            <Label fx:id="depositTitle"
+                                   text="Deposit Amount (Now)"
                                    styleClass="summary-label"/>
 
                             <Region HBox.hgrow="ALWAYS"/>
@@ -227,7 +271,8 @@
                         <Label text="ⓘ"
                                styleClass="note-icon"/>
 
-                        <Label text="The remaining balance will be paid after check-out."
+                        <Label fx:id="remainingNoteLabel"
+                               text="The remaining balance will be paid after check-out."
                                wrapText="true"
                                maxWidth="Infinity"
                                HBox.hgrow="ALWAYS"
@@ -380,17 +425,16 @@
                         <Label text="Cash Payment"
                                styleClass="section-title"/>
 
-                        <Label text="Confirm your simulated cash deposit."
+                        <Label text="Confirm your simulated cash payment."
                                wrapText="true"
                                styleClass="payment-hint"/>
 
                         <CheckBox fx:id="cashConfirmation"
-                                  text="I confirm the cash deposit payment."
+                                  text="I confirm the cash payment."
                                   wrapText="true"
                                   styleClass="cash-confirmation"/>
 
                     </VBox>
-
 
                     <!-- Validation Message -->
 
@@ -406,13 +450,12 @@
                            wrapText="true"
                            styleClass="payment-hint"/>
 
-                    <!-- Pay Deposit Button -->
+                    <!-- Payment Button -->
 
                     <Button fx:id="payDepositButton"
-                            text="Pay Deposit ($250.00)"
+                            text="Pay Deposit"
                             maxWidth="Infinity"
                             styleClass="pay-deposit-button"/>
-
                     <!-- Back Button -->
 
                     <Button fx:id="backButton"
