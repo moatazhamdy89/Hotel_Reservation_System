@@ -36,75 +36,6 @@
 
         </VBox>
 
-        <!-- Summary Cards -->
-
-        <HBox spacing="15">
-
-            <VBox alignment="CENTER"
-                  spacing="2"
-                  HBox.hgrow="ALWAYS"
-                  maxWidth="Infinity"
-                  styleClass="dashboard-card"
-                  style="-fx-padding: 5 8;">
-
-                <Label text="♟"
-                       styleClass="dashboard-icon"
-                       style="-fx-font-size: 22px;"/>
-
-                <Label fx:id="totalGuestsCount"
-                       text="0"
-                       styleClass="dashboard-number"
-                       style="-fx-font-size: 25px;"/>
-
-                <Label text="Total Guests"
-                       styleClass="dashboard-caption"/>
-
-            </VBox>
-
-            <VBox alignment="CENTER"
-                  spacing="2"
-                  HBox.hgrow="ALWAYS"
-                  maxWidth="Infinity"
-                  styleClass="dashboard-card"
-                  style="-fx-padding: 5 8;">
-
-                <Label text="✓"
-                       styleClass="dashboard-icon"
-                       style="-fx-font-size: 22px;"/>
-
-                <Label fx:id="currentGuestsCount"
-                       text="0"
-                       styleClass="dashboard-number"
-                       style="-fx-font-size: 25px;"/>
-
-                <Label text="Current Guests"
-                       styleClass="dashboard-caption"/>
-
-            </VBox>
-
-            <VBox alignment="CENTER"
-                  spacing="2"
-                  HBox.hgrow="ALWAYS"
-                  maxWidth="Infinity"
-                  styleClass="dashboard-card"
-                  style="-fx-padding: 5 8;">
-
-                <Label text="▣"
-                       styleClass="dashboard-icon"
-                       style="-fx-font-size: 22px;"/>
-
-                <Label fx:id="arrivingGuestsCount"
-                       text="0"
-                       styleClass="dashboard-number"
-                       style="-fx-font-size: 25px;"/>
-
-                <Label text="Guests Arriving Today"
-                       styleClass="dashboard-caption"/>
-
-            </VBox>
-
-        </HBox>
-
         <!-- Search -->
 
         <HBox spacing="12" alignment="CENTER_LEFT">
@@ -133,7 +64,7 @@
         <TableView fx:id="guestsTable"
                    VBox.vgrow="ALWAYS"
                    minHeight="180"
-                   prefHeight="260"
+                   prefHeight="360"
                    maxHeight="Infinity">
 
             <columnResizePolicy>

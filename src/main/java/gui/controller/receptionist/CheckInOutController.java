@@ -2,7 +2,6 @@
 package gui.controller.receptionist;
 
 import com.hotel.enums.ReservationStatus;
-import com.hotel.manager.DashboardManager;
 import com.hotel.manager.ReservationManager;
 import com.hotel.manager.InvoiceManager;
 import com.hotel.manager.ServiceOrderManager;
@@ -31,9 +30,6 @@ public class CheckInOutController {
     private final ReservationManager reservationManager =
             new ReservationManager();
 
-    private final DashboardManager dashboardManager =
-            new DashboardManager();
-
     private final InvoiceManager invoiceManager =
             new InvoiceManager();
 
@@ -43,9 +39,6 @@ public class CheckInOutController {
     private Receptionist currentReceptionist;
 
     private List<Reservation> allReservations = new ArrayList<>();
-
-    @FXML private Label arrivalsCount;
-    @FXML private Label departuresCount;
     @FXML private Label todayDateLabel;
 
     @FXML private TextField searchField;
@@ -216,12 +209,6 @@ public class CheckInOutController {
 
             allReservations = reservationManager.findAllReservations();
 
-            arrivalsCount.setText(String.valueOf(
-                    dashboardManager.calculateTodayArrivalsCount()));
-
-            departuresCount.setText(String.valueOf(
-                    dashboardManager.calculateTodayDeparturesCount()));
-
             applyFilters();
 
         } catch (Exception e) {
@@ -231,9 +218,6 @@ public class CheckInOutController {
             reservationsTable.getSelectionModel().clearSelection();
 
             reservationsTable.getItems().clear();
-
-            arrivalsCount.setText("—");
-            departuresCount.setText("—");
 
             showReservationDetails(null);
 

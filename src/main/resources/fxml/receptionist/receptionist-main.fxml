@@ -41,19 +41,12 @@
             </VBox>
             <!-- NAVIGATION -->
 
-            <Button fx:id="dashboardButton"
-                    text="⌂   Dashboard"
-                    onAction="#openDashboard"
-                    maxWidth="Infinity"
-                    prefHeight="43"
-                    styleClass="receptionist-nav-active"/>
-
             <Button fx:id="reservationsButton"
                     text="▤   Reservations"
                     onAction="#openReservations"
                     maxWidth="Infinity"
                     prefHeight="42"
-                    styleClass="guest-nav-button"/>
+                    styleClass="receptionist-nav-active"/>
 
             <Button fx:id="checkInOutButton"
                     text="⇄   Check-in / Check-out"
@@ -83,7 +76,8 @@
                     maxWidth="Infinity"
                     styleClass="guest-nav-button"/>
 
-            <Button text="♙   My Profile"
+            <Button fx:id="profileButton" text="♙   My Profile"
+                    onAction="#openProfile"
                     maxWidth="Infinity"
                     prefHeight="42"
                     styleClass="guest-nav-button"/>

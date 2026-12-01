@@ -40,102 +40,6 @@
 
             </VBox>
 
-            <!-- SUMMARY CARDS -->
-
-            <HBox spacing="10">
-
-                <VBox alignment="CENTER"
-                      spacing="3"
-                      maxWidth="Infinity"
-                      HBox.hgrow="ALWAYS"
-                      styleClass="dashboard-card">
-
-                    <Label text="▤"
-                           styleClass="dashboard-icon"/>
-
-                    <Label fx:id="totalRoomsCount"
-                           text="0"
-                           styleClass="dashboard-number"/>
-
-                    <Label text="Total Rooms"
-                           styleClass="dashboard-caption"/>
-
-                </VBox>
-
-                <VBox alignment="CENTER"
-                      spacing="3"
-                      maxWidth="Infinity"
-                      HBox.hgrow="ALWAYS"
-                      styleClass="dashboard-card">
-
-                    <Label text="✓"
-                           styleClass="dashboard-icon"/>
-
-                    <Label fx:id="availableRoomsCount"
-                           text="0"
-                           styleClass="dashboard-number"/>
-
-                    <Label text="Available"
-                           styleClass="dashboard-caption"/>
-
-                </VBox>
-
-                <VBox alignment="CENTER"
-                      spacing="3"
-                      maxWidth="Infinity"
-                      HBox.hgrow="ALWAYS"
-                      styleClass="dashboard-card">
-
-                    <Label text="●"
-                           styleClass="dashboard-icon"/>
-
-                    <Label fx:id="occupiedRoomsCount"
-                           text="0"
-                           styleClass="dashboard-number"/>
-
-                    <Label text="Occupied"
-                           styleClass="dashboard-caption"/>
-
-                </VBox>
-
-                <VBox alignment="CENTER"
-                      spacing="3"
-                      maxWidth="Infinity"
-                      HBox.hgrow="ALWAYS"
-                      styleClass="dashboard-card">
-
-                    <Label text="✦"
-                           styleClass="dashboard-icon"/>
-
-                    <Label fx:id="cleaningRoomsCount"
-                           text="0"
-                           styleClass="dashboard-number"/>
-
-                    <Label text="Under Cleaning"
-                           styleClass="dashboard-caption"/>
-
-                </VBox>
-
-                <VBox alignment="CENTER"
-                      spacing="3"
-                      maxWidth="Infinity"
-                      HBox.hgrow="ALWAYS"
-                      styleClass="dashboard-card">
-
-                    <Label text="⚒"
-                           styleClass="dashboard-icon"/>
-
-                    <Label fx:id="maintenanceRoomsCount"
-                           text="0"
-                           styleClass="dashboard-number"/>
-
-                    <Label text="Maintenance"
-                           styleClass="dashboard-caption"/>
-
-                </VBox>
-
-            </HBox>
-
             <!-- SEARCH AND FILTERS -->
 
             <HBox spacing="10" alignment="CENTER_LEFT">
@@ -179,7 +83,7 @@
 
             <TableView fx:id="roomsTable"
                        minHeight="180"
-                       prefHeight="260"
+                       prefHeight="360"
                        maxHeight="Infinity"
                        VBox.vgrow="ALWAYS">
 

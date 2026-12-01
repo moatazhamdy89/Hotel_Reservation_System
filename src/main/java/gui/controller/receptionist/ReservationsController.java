@@ -2,6 +2,7 @@
 package gui.controller.receptionist;
 
 import com.hotel.enums.ReservationStatus;
+import com.hotel.model.Receptionist;
 import com.hotel.manager.DashboardManager;
 import com.hotel.model.Reservation;
 
@@ -19,6 +20,13 @@ import gui.util.HotelAlert;
 
 public class ReservationsController {
 
+    public void setReceptionist(Receptionist receptionist) {
+        if (receptionist != null) {
+            welcomeLabel.setText("Welcome, " + receptionist.getFirstName()
+                    + " " + receptionist.getLastName());
+        }
+    }
+
     private final DashboardManager dashboardManager =
             new DashboardManager();
 
@@ -31,13 +39,7 @@ public class ReservationsController {
             );
 
 
-    // ==================== SUMMARY CARDS ====================
-
-    @FXML private Label totalCount;
-    @FXML private Label confirmedCount;
-    @FXML private Label pendingCount;
-    @FXML private Label checkedInCount;
-
+    @FXML private Label welcomeLabel;
 
     // ==================== SEARCH AND FILTERS ====================
 
@@ -365,7 +367,6 @@ public class ReservationsController {
             allReservations =
                     dashboardManager.getSortedReservations();
 
-            updateSummary();
 
             applyFilters();
 
@@ -382,11 +383,6 @@ public class ReservationsController {
 
             reservationsTable.getItems().clear();
 
-            totalCount.setText("—");
-            confirmedCount.setText("—");
-            pendingCount.setText("—");
-            checkedInCount.setText("—");
-
             resultsLabel.setText("Unable to load data");
 
             showReservationDetails(null);
@@ -397,19 +393,8 @@ public class ReservationsController {
 
             e.printStackTrace();
 
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-
-            alert.setTitle("Database Error");
-
-            alert.setHeaderText(
-                    "Could not load reservations."
-            );
-
-            alert.setContentText(
-                    "Please check your database connection."
-            );
-
-            alert.showAndWait();
+            HotelAlert.error("Database Error",
+                    "Could not load reservations. Please check your database connection.");
         }
     }
 
@@ -418,38 +403,6 @@ public class ReservationsController {
     private void refresh() {
 
         loadReservations();
-    }
-
-
-    // ==================== SUMMARY CARDS ====================
-
-    private void updateSummary() {
-
-        long total =
-                dashboardManager.getTotalReservations();
-
-        long confirmed =
-                dashboardManager.calculateReservationsCountByStatus(
-                        ReservationStatus.CONFIRMED
-                );
-
-        long pending =
-                dashboardManager.calculateReservationsCountByStatus(
-                        ReservationStatus.PENDING
-                );
-
-        long checkedIn =
-                dashboardManager.calculateReservationsCountByStatus(
-                        ReservationStatus.CHECKED_IN
-                );
-
-        totalCount.setText(String.valueOf(total));
-
-        confirmedCount.setText(String.valueOf(confirmed));
-
-        pendingCount.setText(String.valueOf(pending));
-
-        checkedInCount.setText(String.valueOf(checkedIn));
     }
 
 
