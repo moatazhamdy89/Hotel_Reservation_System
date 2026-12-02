@@ -16,6 +16,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 
 import java.math.BigDecimal;
+import java.net.URL;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.concurrent.Callable;
@@ -463,6 +464,101 @@ public class GuestMainController {
         } catch (Exception e) {
             showReservationError(
                     "Could not open Reviews.", e);
+        }
+    }
+
+    @FXML
+    private void showMyProfile() {
+        try {
+            MyProfileGUI profileGUI = new MyProfileGUI();
+
+            Node page = profileGUI.createPage(currentGuest);
+
+            guestRoot.setCenter(page);
+
+        } catch (Exception e) {
+            showReservationError(
+                    "Could not open My Profile.", e);
+        }
+    }
+
+    private void highlightNavigation(String selectedPage) {
+
+        for (Node node : guestRoot.getLeft()
+                .lookupAll(".elite-nav-button")) {
+
+            if (node instanceof Button button) {
+
+                boolean active =
+                        button.getText().equals(selectedPage);
+
+                button.getStyleClass()
+                        .remove("elite-nav-active");
+
+                if (active) {
+                    button.getStyleClass()
+                            .add("elite-nav-active");
+                }
+
+                updateSidebarIcon(button, active);
+            }
+        }
+    }
+
+    private void updateSidebarIcon(
+            Button button, boolean active) {
+
+        String fileName = switch (button.getText()) {
+
+            case "Book a Room" ->
+                    active ? "rooms-active.png"
+                            : "rooms1.png";
+
+            case "My Reservations" ->
+                    active ? "reservations-active.png"
+                            : "reservations.png";
+
+            case "My Invoices" ->
+                    active ? "invoices-active.png"
+                            : "invoices1.png";
+
+            case "Services" ->
+                    active ? "services-active.png"
+                            : "services.png";
+
+            case "Events" ->
+                    active ? "events-active.png"
+                            : "events.png";
+
+            case "Reviews" ->
+                    active ? "reviews-active.png"
+                            : "reviews.png";
+
+            case "My Profile" ->
+                    active ? "my-profile-active.png"
+                            : "my-profile.png";
+
+            case "Logout" ->
+                    active ? "logout-active.png"
+                            : "logout.png";
+
+            default -> null;
+        };
+
+        if (fileName == null) {
+            return;
+        }
+
+        URL imageUrl = getClass().getResource(
+                "/images/icons/sidebar-icons/" + fileName
+        );
+
+        if (imageUrl != null &&
+                button.getGraphic() instanceof ImageView icon) {
+
+            icon.setImage(
+                    new Image(imageUrl.toExternalForm())
+            );
         }
     }
 }

@@ -1,3 +1,4 @@
+
 package gui.controller.guest;
 
 import com.hotel.manager.EventBookingManager;
@@ -308,13 +309,7 @@ public class EventHallGUI {
                     return;
                 }
                 submit.setDisable(true);
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.initOwner(stage);
-                alert.setTitle("Booking Successful");
-                alert.setHeaderText("Your booking has been created!");
-                alert.setContentText("Booking ID: " + booking.getBookingId() +
-                        "\nStatus: " + booking.getStatus() + "\nDeposit payment is still required.");
-                alert.showAndWait();
+                showBookingSuccess(stage, booking, hall, start, end, rental, amount);
                 stage.close();
             } catch (Exception ex) { feedback(message, ex.getMessage(), false); }
         });
@@ -330,6 +325,62 @@ public class EventHallGUI {
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         stage.setScene(new Scene(scroll, 590, 690));
         stage.show();
+    }
+
+    private void showBookingSuccess(Stage owner, EventBooking booking, EventHall hall,
+                                    LocalDateTime start, LocalDateTime end,
+                                    BigDecimal rental, BigDecimal deposit) {
+        java.time.format.DateTimeFormatter format = java.time.format.DateTimeFormatter.ofPattern("dd MMM yyyy, HH:mm", java.util.Locale.ENGLISH);
+        showEliteSuccess(owner, "Event Booking Created!", "Your event reservation was created successfully.",
+                "Booking ID: #" + booking.getBookingId() + "\nHall: " + hall.getHallName()
+                        + "\nStart: " + start.format(format) + "\nEnd: " + end.format(format)
+                        + "\nTotal: " + money(rental) + "\nRequired deposit: " + money(deposit)
+                        + "\nRemaining after deposit: " + money(rental.subtract(deposit)) + "\nStatus: " + booking.getStatus(),
+                "Deposit payment is still required to confirm your reservation.");
+    }
+
+    private void showEliteSuccess(Stage owner, String title, String subtitle, String details, String note) {
+        Stage dialog = new Stage(javafx.stage.StageStyle.TRANSPARENT);
+        dialog.initOwner(owner);
+        dialog.initModality(Modality.WINDOW_MODAL);
+        Label crown = new Label("♛");
+        crown.setStyle("-fx-font-size:36px;-fx-text-fill:#B38D42;");
+        Label brand = new Label("Elite Hotel");
+        brand.setStyle("-fx-font-family:Georgia;-fx-font-size:25px;-fx-font-style:italic;-fx-font-weight:bold;-fx-text-fill:#102344;");
+        Region line = new Region();
+        line.setMinHeight(1); line.setMaxHeight(1);
+        line.setStyle("-fx-background-color:#D6B875;");
+        Label tick = new Label("✓");
+        tick.setAlignment(Pos.CENTER); tick.setMinSize(62,62); tick.setMaxSize(62,62);
+        tick.setStyle("-fx-background-color:#F4E8CA;-fx-background-radius:50;-fx-border-color:#C9A65C;-fx-border-radius:50;-fx-font-size:34px;-fx-text-fill:#B38D42;");
+        Label heading = new Label(title);
+        heading.setStyle("-fx-font-family:Georgia;-fx-font-size:22px;-fx-font-weight:bold;-fx-text-fill:#102344;");
+        Label message = successText(subtitle);
+        Label info = successText(details);
+        Label reminder = successText(note);
+        Button done = new Button("Done");
+        done.setMaxWidth(Double.MAX_VALUE); done.setPrefHeight(42);
+        done.setStyle("-fx-background-color:#102344;-fx-background-radius:8;-fx-text-fill:#E6B75C;-fx-font-weight:bold;-fx-cursor:hand;");
+        done.setOnAction(e -> dialog.close());
+        Label footer = successText("Exceptional stays. Unforgettable experiences.");
+        footer.setStyle("-fx-font-size:10px;-fx-font-style:italic;-fx-text-fill:#93897A;");
+        VBox body = new VBox(12,crown,brand,line,tick,heading,message,info,reminder,done,footer);
+        body.setAlignment(Pos.CENTER); body.setPadding(new Insets(24));
+        body.setPrefWidth(390);
+        body.setStyle("-fx-background-color:#FCF9F1;-fx-background-radius:20;-fx-border-color:#D6B875;-fx-border-radius:20;");
+        StackPane shell = new StackPane(body); shell.setPadding(new Insets(12));
+        shell.setStyle("-fx-background-color:transparent;");
+        body.setEffect(new javafx.scene.effect.DropShadow(12, javafx.scene.paint.Color.rgb(0,0,0,0.22)));
+        Scene scene = new Scene(shell); scene.setFill(javafx.scene.paint.Color.TRANSPARENT);
+        dialog.setScene(scene); dialog.sizeToScene(); dialog.showAndWait();
+    }
+
+    private Label successText(String value) {
+        Label label = new Label(value); label.setWrapText(true);
+        label.setMaxWidth(340); label.setAlignment(Pos.CENTER);
+        label.setTextAlignment(javafx.scene.text.TextAlignment.CENTER);
+        label.setStyle("-fx-font-size:13px;-fx-text-fill:#716C65;");
+        return label;
     }
 
     private Label heading(String text, int size) {
