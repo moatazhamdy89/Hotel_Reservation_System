@@ -7,11 +7,11 @@
             fx:controller="gui.controller.guest.GuestMainController"
             prefWidth="1050"
             prefHeight="650"
-            stylesheets="@/css/guest.css"            style="-fx-background-color:#FCF7F3;">
             stylesheets="@/css/guest.css"
-            style="-fx-background-color:#F8F7F4;">
+            style="-fx-background-color:#FCF7F3;">
 
     <!-- SIDEBAR -->
+
     <left>
         <VBox prefWidth="210" spacing="12"
               style="-fx-background-color:#102344;
@@ -80,11 +80,15 @@
                     maxWidth="Infinity"
                     prefHeight="42"
                     styleClass="guest-nav-button"/>
+
         </VBox>
     </left>
 
+
     <!-- MAIN CONTENT -->
+
     <center>
+
         <ScrollPane fitToWidth="true"
                     hbarPolicy="NEVER"
                     style="-fx-background:#FCF7F3;
@@ -95,6 +99,7 @@
                          -fx-background-color:#FCF7F3;">
 
                 <!-- PAGE HEADER -->
+
                 <VBox spacing="8">
 
                     <Label fx:id="welcomeLabel"
@@ -122,43 +127,53 @@
 
                 </VBox>
 
+
                 <!-- MATCHING FILTERS -->
+
                 <HBox spacing="12" alignment="BOTTOM_LEFT">
 
                     <VBox spacing="7" HBox.hgrow="ALWAYS">
+
                         <Label text="Check-in Date"
                                styleClass="filter-label"/>
 
                         <DatePicker fx:id="checkInPicker"
                                     maxWidth="Infinity"
                                     prefHeight="40"/>
+
                     </VBox>
 
                     <VBox spacing="7" HBox.hgrow="ALWAYS">
+
                         <Label text="Check-out Date"
                                styleClass="filter-label"/>
 
                         <DatePicker fx:id="checkOutPicker"
                                     maxWidth="Infinity"
                                     prefHeight="40"/>
+
                     </VBox>
 
                     <VBox spacing="7" HBox.hgrow="ALWAYS">
+
                         <Label text="Room Type"
                                styleClass="filter-label"/>
 
                         <ComboBox fx:id="roomTypeCombo"
                                   maxWidth="Infinity"
                                   prefHeight="40"/>
+
                     </VBox>
 
                     <VBox spacing="7" prefWidth="85">
+
                         <Label text="Guests"
                                styleClass="filter-label"/>
 
                         <ComboBox fx:id="guestsCombo"
                                   maxWidth="Infinity"
                                   prefHeight="40"/>
+
                     </VBox>
 
                     <Button fx:id="searchButton"
@@ -171,9 +186,12 @@
                                    -fx-font-size:14px;
                                    -fx-font-weight:bold;
                                    -fx-background-radius:10;"/>
+
                 </HBox>
 
+
                 <!-- ROOMS HEADER -->
+
                 <HBox spacing="12" alignment="CENTER_LEFT">
 
                     <Label text="Explore Our Rooms"
@@ -183,6 +201,7 @@
 
                     <Button text="Show All Rooms"
                             onAction="#showAllRooms"/>
+
                 </HBox>
 
                 <Label fx:id="statusLabel"
@@ -194,7 +213,9 @@
                       fillWidth="true"/>
 
             </VBox>
+
         </ScrollPane>
+
     </center>
 
 </BorderPane>

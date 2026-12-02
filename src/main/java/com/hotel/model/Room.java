@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 public abstract class Room {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "room_id")
     protected int roomId;
 

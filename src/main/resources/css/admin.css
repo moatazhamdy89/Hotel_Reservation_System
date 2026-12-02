@@ -1,0 +1,162 @@
+/* =========================================
+   ELITE HOTEL - ADMIN STYLESHEET
+   ========================================= */
+
+
+/* ==================== SIDEBAR ==================== */
+@import "shared.css";
+.admin-sidebar {
+    -fx-background-color: #102344;
+}
+
+.admin-role-label {
+    -fx-text-fill: #E6B75C;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+
+/* ==================== NAVIGATION BUTTONS ==================== */
+
+.admin-nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-font-weight: normal;
+
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 12px 0 14px;
+
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+
+    -fx-cursor: hand;
+
+    -fx-content-display: LEFT;
+    -fx-graphic-text-gap: 12px;
+}
+
+.admin-nav-button:hover {
+    -fx-background-color: #263C5D;
+}
+
+/*noinspection ALL*/
+.admin-nav-button:pressed {
+    -fx-background-color: #0B192F;
+}
+
+
+/* ==================== ACTIVE BUTTON ==================== */
+
+.admin-nav-active {
+
+    -fx-background-color: linear-gradient(
+            to bottom,
+            #F8D992,
+            #D69B39
+    );
+
+    -fx-text-fill: #102344;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 12px 0 14px;
+
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+
+    -fx-cursor: hand;
+
+    -fx-content-display: LEFT;
+    -fx-graphic-text-gap: 12px;
+}
+
+.admin-nav-active:hover {
+    -fx-background-color: #E6B75C;
+}
+
+/*noinspection ALL*/
+.admin-nav-active:pressed {
+    -fx-background-color: #D69B39;
+}
+
+
+/* ==================== SIDEBAR SCROLL PANE ==================== */
+
+.admin-nav-scroll {
+    -fx-background-color: transparent;
+    -fx-background: #102344;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+
+.admin-nav-scroll > .viewport {
+    -fx-background-color: #102344;
+}
+
+.admin-nav-scroll > .corner {
+    -fx-background-color: transparent;
+}
+
+
+/* ==================== SIDEBAR SCROLL BAR ==================== */
+
+.admin-nav-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 5px;
+    -fx-padding: 0;
+}
+
+.admin-nav-scroll .scroll-bar .track {
+    -fx-background-color: transparent;
+}
+
+.admin-nav-scroll .scroll-bar .thumb {
+    -fx-background-color: #B68A35;
+    -fx-background-radius: 10px;
+}
+
+.admin-nav-scroll .scroll-bar .thumb:hover {
+    -fx-background-color: #E6B75C;
+}
+
+.admin-nav-scroll .increment-button,
+.admin-nav-scroll .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.admin-nav-scroll .increment-arrow,
+.admin-nav-scroll .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+
+/* ==================== SIDEBAR SEPARATOR ==================== */
+
+.admin-sidebar .separator .line {
+    -fx-border-color: #46536B;
+    -fx-border-width: 1px 0 0 0;
+}
+
+
+/* ==================== MAIN CONTENT ==================== */
+
+.admin-content-area {
+    -fx-background-color: #FCF7F3;
+}
+
+
+/* ==================== TEMPORARY PLACEHOLDER ==================== */
+
+.admin-placeholder {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
