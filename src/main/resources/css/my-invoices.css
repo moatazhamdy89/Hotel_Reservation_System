@@ -1,0 +1,274 @@
+/* ================= PAGE ================= */
+
+.invoices-scroll,
+.invoices-scroll > .viewport,
+.invoices-root {
+    -fx-background-color: #FCF7F3;
+}
+
+.invoice-page-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+.invoice-page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #777777;
+}
+
+.invoice-header-icon {
+    -fx-font-size: 38px;
+    -fx-text-fill: #C49A50;
+}
+
+.invoice-separator .line {
+    -fx-border-color: #D9B56A;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ================= FILTERS ================= */
+
+.invoice-filters {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2D2B8;
+    -fx-border-radius: 10;
+    -fx-padding: 15;
+}
+
+.invoice-filters .label {
+    -fx-text-fill: #102344;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.invoice-filters .date-picker,
+.invoice-filters .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #DCCDB5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-pref-height: 36;
+}
+
+.invoice-filters .date-picker .text-field {
+    -fx-background-color: transparent;
+}
+
+.invoice-filters .date-picker .arrow-button {
+    -fx-background-color: #F5E8D2;
+}
+
+.invoice-search-button {
+    -fx-background-color: #102344;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.invoice-search-button:hover {
+    -fx-background-color: #263F62;
+}
+
+.invoice-count {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #777777;
+}
+
+/* ================= INVOICE CARD ================= */
+
+.invoice-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #DDC9A6;
+    -fx-border-radius: 12;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian,
+    rgba(16,35,68,0.08), 12, 0, 0, 3);
+}
+
+.invoice-room-image {
+    -fx-background-color: #F3E8D7;
+    -fx-background-radius: 8;
+}
+
+.invoice-id {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+.invoice-date {
+    -fx-font-size: 11px;
+    -fx-text-fill: #888888;
+}
+
+.invoice-room-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+.invoice-detail-title {
+    -fx-font-size: 11px;
+    -fx-text-fill: #888888;
+}
+
+.invoice-detail-value {
+    -fx-font-size: 12px;
+    -fx-text-fill: #102344;
+}
+
+.invoice-services {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666666;
+}
+
+/* ================= BILL SUMMARY ================= */
+
+.invoice-bill-summary {
+    -fx-background-color: #FFFCF7;
+    -fx-background-radius: 8;
+    -fx-padding: 12;
+}
+
+.invoice-price-title {
+    -fx-font-size: 12px;
+    -fx-text-fill: #555555;
+}
+
+.invoice-price-value {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+.invoice-discount {
+    -fx-text-fill: #39784A;
+}
+
+.invoice-total-row {
+    -fx-background-color: #F2E4CB;
+    -fx-background-radius: 5;
+    -fx-padding: 8;
+}
+
+.invoice-total-row .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+.invoice-balance-row {
+    -fx-background-color: #FBE9E6;
+    -fx-background-radius: 5;
+    -fx-padding: 8;
+}
+
+.invoice-balance-row .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #A52C2C;
+}
+
+.invoice-settled-row {
+    -fx-background-color: #E6F3E9;
+    -fx-background-radius: 5;
+    -fx-padding: 8;
+}
+
+.invoice-settled-row .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #39784A;
+}
+
+/* ================= PAYMENT STATUS ================= */
+
+.invoice-status {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-padding: 6 14;
+}
+
+.invoice-paid {
+    -fx-background-color: #E5F3E8;
+    -fx-text-fill: #39784A;
+}
+
+.invoice-unpaid {
+    -fx-background-color: #FBE7E3;
+    -fx-text-fill: #A52C2C;
+}
+
+.pay-invoice-button {
+    -fx-background-color: linear-gradient(#F8D992, #D69B39);
+    -fx-text-fill: #102344;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.pay-invoice-button:hover {
+    -fx-background-color: linear-gradient(#FFE5A9, #E6B75C);
+}
+
+.pay-invoice-button:disabled {
+    -fx-opacity: 0.6;
+}
+
+/* ================= EMPTY STATE ================= */
+
+.invoice-empty-container {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #E2D2B8;
+    -fx-border-radius: 12;
+    -fx-padding: 50;
+}
+
+.invoice-empty-icon {
+    -fx-font-size: 50px;
+    -fx-text-fill: #C49A50;
+}
+
+.invoice-empty-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+.invoice-empty-message {
+    -fx-font-size: 13px;
+    -fx-text-fill: #888888;
+}
+
+.invoice-error {
+    -fx-background-color: #FBE7E3;
+    -fx-background-radius: 8;
+    -fx-text-fill: #A52C2C;
+    -fx-padding: 12;
+}
+
+/* ================= SCROLLBAR ================= */
+
+.invoices-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 9;
+}
+
+.invoices-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #D6BD91;
+    -fx-background-radius: 10;
+}
+
+.invoices-scroll .increment-button,
+.invoices-scroll .decrement-button {
+    -fx-padding: 0;
+}

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controller.guest.MyInvoicesController"
+            fitToWidth="true"
+            fitToHeight="true"
+            hbarPolicy="NEVER"
+            stylesheets="@../../css/my-invoices.css"
+            styleClass="invoices-scroll">
+
+    <VBox spacing="22" styleClass="invoices-root">
+
+        <padding>
+            <Insets top="30" right="25" bottom="30" left="25"/>
+        </padding>
+
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" spacing="15">
+
+            <Label text="▤" styleClass="invoice-header-icon"/>
+
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+
+                <Label text="My Invoices"
+                       styleClass="invoice-page-title"/>
+
+                <Label text="View and pay your hotel invoices after checkout."
+                       styleClass="invoice-page-subtitle"/>
+
+            </VBox>
+
+        </HBox>
+
+        <Separator styleClass="invoice-separator"/>
+
+        <!-- Filters -->
+        <HBox spacing="12"
+              alignment="CENTER_LEFT"
+              styleClass="invoice-filters">
+
+            <Label text="From"/>
+
+            <DatePicker fx:id="fromDatePicker"
+                        promptText="From date"
+                        prefWidth="140"/>
+
+            <Label text="To"/>
+
+            <DatePicker fx:id="toDatePicker"
+                        promptText="To date"
+                        prefWidth="140"/>
+
+            <Label text="Status"/>
+
+            <ComboBox fx:id="statusCombo"
+                      prefWidth="135"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="searchButton"
+                    text="⌕ Search"
+                    styleClass="invoice-search-button"/>
+
+        </HBox>
+
+        <!-- Invoice Count -->
+        <Label fx:id="invoiceCountLabel"
+               text="My Invoices"
+               styleClass="invoice-count"/>
+
+        <!-- Loading -->
+        <VBox fx:id="loadingContainer"
+              alignment="CENTER"
+              spacing="12"
+              visible="false"
+              managed="false">
+
+            <ProgressIndicator prefWidth="40"
+                               prefHeight="40"/>
+
+            <Label text="Loading your invoices..."/>
+
+        </VBox>
+
+        <!-- Invoice Cards -->
+        <VBox fx:id="invoicesContainer"
+              spacing="15"
+              fillWidth="true"/>
+
+        <!-- Empty State -->
+        <VBox fx:id="emptyContainer"
+              alignment="CENTER"
+              spacing="15"
+              visible="false"
+              managed="false"
+              styleClass="invoice-empty-container">
+
+            <Label text="▤"
+                   styleClass="invoice-empty-icon"/>
+
+            <Label text="No Invoices Found"
+                   styleClass="invoice-empty-title"/>
+
+            <Label fx:id="emptyMessageLabel"
+                   text="Your invoices will appear here after checkout."
+                   wrapText="true"
+                   styleClass="invoice-empty-message"/>
+
+        </VBox>
+
+        <Label fx:id="errorLabel"
+               visible="false"
+               managed="false"
+               wrapText="true"
+               styleClass="invoice-error"/>
+
+    </VBox>
+
+</ScrollPane>
