@@ -49,7 +49,7 @@ public class AdminMainController {
 
         this.currentAdmin = admin;
 
-        openRooms();
+        openDashboard();
     }
 
     // ==================== DASHBOARD ====================
@@ -139,46 +139,45 @@ public class AdminMainController {
 
     // ==================== LOAD PAGE ====================
 
-    private void loadPage(
-            String path,
-            Button selectedButton) {
+    private void loadPage(String path, Button selectedButton) {
 
         try {
 
             URL location = getClass().getResource(path);
 
-            // Temporary placeholder for unfinished pages.
+            // Temporary placeholder for unfinished pages
 
             if (location == null) {
 
                 Label placeholder = new Label(
-                        selectedButton.getText()
-                                + " - Coming Soon"
+                        selectedButton.getText() + " - Coming Soon"
                 );
 
-                placeholder.getStyleClass().add(
-                        "admin-placeholder"
-                );
+                placeholder.getStyleClass().add("admin-placeholder");
 
-                contentArea.getChildren().setAll(
-                        placeholder
-                );
+                contentArea.getChildren().setAll(placeholder);
 
                 setActiveButton(selectedButton);
 
                 return;
             }
 
-            FXMLLoader loader =
-                    new FXMLLoader(location);
+            FXMLLoader loader = new FXMLLoader(location);
 
             Parent page = loader.load();
 
             Object controller = loader.getController();
 
-            // Shared Rooms
 
-            if (controller instanceof RoomsController roomsController) {
+            // Dashboard
+
+            if (controller instanceof DashboardController dashboardController) {
+
+                dashboardController.setAdmin(currentAdmin);
+
+                // Shared Rooms
+
+            } else if (controller instanceof RoomsController roomsController) {
 
                 roomsController.setAdmin(currentAdmin);
 
@@ -187,11 +186,14 @@ public class AdminMainController {
             } else if (controller instanceof ReservationsController reservationsController) {
 
                 reservationsController.setUser(currentAdmin);
-            }
-            else if (controller instanceof InvoicesController) {
 
-                ((InvoicesController) controller).setUser(currentAdmin);
+                // Shared Invoices
+
+            } else if (controller instanceof InvoicesController invoicesController) {
+
+                invoicesController.setUser(currentAdmin);
             }
+
 
             contentArea.getChildren().setAll(page);
 

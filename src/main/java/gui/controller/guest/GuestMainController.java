@@ -49,7 +49,6 @@ public class GuestMainController {
 
     public void setGuest(Guest guest) {
         currentGuest = guest;
-
         welcomeLabel.setText(guest == null ? "Welcome!" :
                 "Welcome, " + guest.getFirstName()
                         + " " + guest.getLastName() + "!");
@@ -59,10 +58,8 @@ public class GuestMainController {
     private void initialize() {
         bookingPage = guestRoot.getCenter();
 
-
         roomTypeCombo.getItems().addAll(
                 "All Types", "Single", "Double", "Suite", "VIP");
-
         roomTypeCombo.setValue("All Types");
 
         for (int i = 1; i <= 20; i++)
@@ -72,8 +69,11 @@ public class GuestMainController {
         checkInPicker.setValue(LocalDate.now().plusDays(1));
         checkOutPicker.setValue(LocalDate.now().plusDays(2));
 
+        highlightNavigation("Book a Room");
         loadRooms();
     }
+
+    // ==================== ROOMS ====================
 
     private void loadRooms() {
         statusLabel.setText("Loading rooms from database...");
@@ -189,20 +189,16 @@ public class GuestMainController {
 
         if (in == null || out == null
                 || in.isBefore(LocalDate.now()) || !out.isAfter(in)) {
-
             new Alert(Alert.AlertType.WARNING,
                     "Select valid check-in and check-out dates.")
                     .showAndWait();
-
             return false;
         }
-
         return true;
     }
 
     private Room findRoom(String type, LocalDate in,
                           LocalDate out, int guests) {
-
         RoomSearchFilter filter = new RoomSearchFilter(
                 typeClass(type), null,
                 BigDecimal.ZERO, MAX_PRICE, guests);
@@ -238,7 +234,6 @@ public class GuestMainController {
         }, matches -> {
             statusLabel.setText(matches.size()
                     + " matching room type(s) available.");
-
             displayRooms(matches);
         });
     }
@@ -266,10 +261,8 @@ public class GuestMainController {
         statusLabel.setText("Finding an available " + type + " room...");
 
         runTask(() -> findRoom(type, in, out, guests), matched -> {
-
             if (matched == null) {
                 statusLabel.setText("No matching " + type + " room available.");
-
                 new Alert(Alert.AlertType.INFORMATION,
                         "No " + type + " room is available.")
                         .showAndWait();
@@ -298,17 +291,19 @@ public class GuestMainController {
                     matched, in, out, guests, this::showBooking);
 
             guestRoot.setCenter(page);
+            highlightNavigation("Book a Room");
 
         } catch (Exception e) {
             showReservationError("Could not open reservation details.", e);
         }
     }
 
-    // Navigation
+    // ==================== NAVIGATION ====================
 
     @FXML
     private void showBooking() {
         guestRoot.setCenter(bookingPage);
+        highlightNavigation("Book a Room");
     }
 
     @FXML
@@ -322,15 +317,88 @@ public class GuestMainController {
 
             controller.setGuestData(currentGuest, this::showBooking);
             guestRoot.setCenter(page);
-
+            highlightNavigation("My Reservations");
 
         } catch (Exception e) {
             showReservationError("Could not open My Reservations.", e);
         }
     }
 
+    @FXML
+    private void showMyInvoices() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/fxml/guest/my-invoices.fxml"));
 
-    // Background Tasks
+            Node page = loader.load();
+            MyInvoicesController controller = loader.getController();
+
+            controller.setGuestData(currentGuest);
+            guestRoot.setCenter(page);
+            highlightNavigation("My Invoices");
+
+        } catch (Exception e) {
+            showReservationError("Could not open My Invoices.", e);
+        }
+    }
+
+    @FXML
+    private void showEventHalls() {
+        try {
+            EventHallGUI eventGUI = new EventHallGUI();
+            Node page = eventGUI.createPage(currentGuest);
+
+            guestRoot.setCenter(page);
+            highlightNavigation("Events");
+
+        } catch (Exception e) {
+            showReservationError("Could not open Event Halls.", e);
+        }
+    }
+
+    @FXML
+    private void showServices() {
+        try {
+            ServicesGUI servicesGUI = new ServicesGUI();
+            Node page = servicesGUI.createPage(currentGuest);
+
+            guestRoot.setCenter(page);
+            highlightNavigation("Services");
+
+        } catch (Exception e) {
+            showReservationError("Could not open Services.", e);
+        }
+    }
+
+    @FXML
+    private void showReviews() {
+        try {
+            ReviewsGUI reviewsGUI = new ReviewsGUI();
+            Node page = reviewsGUI.createPage(currentGuest);
+
+            guestRoot.setCenter(page);
+            highlightNavigation("Reviews");
+
+        } catch (Exception e) {
+            showReservationError("Could not open Reviews.", e);
+        }
+    }
+
+    @FXML
+    private void showMyProfile() {
+        try {
+            MyProfileGUI profileGUI = new MyProfileGUI();
+            Node page = profileGUI.createPage(currentGuest);
+
+            guestRoot.setCenter(page);
+            highlightNavigation("My Profile");
+
+        } catch (Exception e) {
+            showReservationError("Could not open My Profile.", e);
+        }
+    }
+
+    // ==================== BACKGROUND TASKS ====================
 
     private <T> void runTask(Callable<T> work, Consumer<T> success) {
         runTask(work, success, () -> {});
@@ -338,7 +406,6 @@ public class GuestMainController {
 
     private <T> void runTask(Callable<T> work, Consumer<T> success,
                              Runnable cleanup) {
-
         setBusy(true);
 
         Task<T> task = new Task<>() {
@@ -390,14 +457,14 @@ public class GuestMainController {
         CustomAlert.error(guestRoot.getScene().getWindow(),
                 "Something Went Wrong", message);
     }
+
     @FXML
     private void logout() {
         boolean confirmed = CustomAlert.confirm(
                 guestRoot.getScene().getWindow(),
                 "Confirm Logout",
                 "Are you sure you want to log out of your account?",
-                "Logout"
-        );
+                "Logout");
 
         if (confirmed) {
             sceneManager.logout();
@@ -405,99 +472,19 @@ public class GuestMainController {
         }
     }
 
-    @FXML
-    private void showMyInvoices() {
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/fxml/guest/my-invoices.fxml"));
-
-            Node page = loader.load();
-
-            MyInvoicesController controller = loader.getController();
-            controller.setGuestData(currentGuest);
-
-            guestRoot.setCenter(page);
-
-        } catch (Exception e) {
-            showReservationError("Could not open My Invoices.", e);
-        }
-    }
-    @FXML
-    private void showEventHalls() {
-        try {
-            EventHallGUI eventGUI = new EventHallGUI();
-
-            Node page = eventGUI.createPage(currentGuest);
-
-            guestRoot.setCenter(page);
-
-        } catch (Exception e) {
-            showReservationError(
-                    "Could not open Event Halls.", e);
-        }
-    }
-
-    @FXML
-    private void showServices() {
-        try {
-            ServicesGUI servicesGUI = new ServicesGUI();
-
-            Node page = servicesGUI.createPage(currentGuest);
-
-            guestRoot.setCenter(page);
-
-        } catch (Exception e) {
-            showReservationError(
-                    "Could not open Services.", e);
-        }
-    }
-
-    @FXML
-    private void showReviews() {
-        try {
-            ReviewsGUI reviewsGUI = new ReviewsGUI();
-
-            Node page = reviewsGUI.createPage(currentGuest);
-
-            guestRoot.setCenter(page);
-
-        } catch (Exception e) {
-            showReservationError(
-                    "Could not open Reviews.", e);
-        }
-    }
-
-    @FXML
-    private void showMyProfile() {
-        try {
-            MyProfileGUI profileGUI = new MyProfileGUI();
-
-            Node page = profileGUI.createPage(currentGuest);
-
-            guestRoot.setCenter(page);
-
-        } catch (Exception e) {
-            showReservationError(
-                    "Could not open My Profile.", e);
-        }
-    }
+    // ==================== SIDEBAR ====================
 
     private void highlightNavigation(String selectedPage) {
-
         for (Node node : guestRoot.getLeft()
                 .lookupAll(".elite-nav-button")) {
 
             if (node instanceof Button button) {
+                boolean active = button.getText().equals(selectedPage);
 
-                boolean active =
-                        button.getText().equals(selectedPage);
-
-                button.getStyleClass()
-                        .remove("elite-nav-active");
+                button.getStyleClass().remove("elite-nav-active");
 
                 if (active) {
-                    button.getStyleClass()
-                            .add("elite-nav-active");
+                    button.getStyleClass().add("elite-nav-active");
                 }
 
                 updateSidebarIcon(button, active);
@@ -505,60 +492,35 @@ public class GuestMainController {
         }
     }
 
-    private void updateSidebarIcon(
-            Button button, boolean active) {
-
+    private void updateSidebarIcon(Button button, boolean active) {
         String fileName = switch (button.getText()) {
-
             case "Book a Room" ->
-                    active ? "rooms-active.png"
-                            : "rooms1.png";
-
+                    active ? "rooms-active.png" : "rooms1.png";
             case "My Reservations" ->
-                    active ? "reservations-active.png"
-                            : "reservations.png";
-
+                    active ? "reservations-active.png" : "reservations.png";
             case "My Invoices" ->
-                    active ? "invoices-active.png"
-                            : "invoices1.png";
-
+                    active ? "invoices-active.png" : "invoices1.png";
             case "Services" ->
-                    active ? "services-active.png"
-                            : "services.png";
-
+                    active ? "services-active.png" : "services.png";
             case "Events" ->
-                    active ? "events-active.png"
-                            : "events.png";
-
+                    active ? "events-active.png" : "events.png";
             case "Reviews" ->
-                    active ? "reviews-active.png"
-                            : "reviews.png";
-
+                    active ? "reviews-active.png" : "reviews.png";
             case "My Profile" ->
-                    active ? "my-profile-active.png"
-                            : "my-profile.png";
-
+                    active ? "my-profile-active.png" : "my-profile.png";
             case "Logout" ->
-                    active ? "logout-active.png"
-                            : "logout.png";
-
+                    active ? "logout-active.png" : "logout.png";
             default -> null;
         };
 
-        if (fileName == null) {
-            return;
-        }
+        if (fileName == null) return;
 
         URL imageUrl = getClass().getResource(
-                "/images/icons/sidebar-icons/" + fileName
-        );
+                "/images/icons/sidebar-icons/" + fileName);
 
         if (imageUrl != null &&
                 button.getGraphic() instanceof ImageView icon) {
-
-            icon.setImage(
-                    new Image(imageUrl.toExternalForm())
-            );
+            icon.setImage(new Image(imageUrl.toExternalForm()));
         }
     }
 }

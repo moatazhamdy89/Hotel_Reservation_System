@@ -1,7 +1,7 @@
 package gui.controller.shared;
 
 import com.hotel.enums.ReservationStatus;
-import com.hotel.manager.DashboardManager;
+import com.hotel.manager.ReservationManager;
 import com.hotel.model.Reservation;
 import com.hotel.model.User;
 
@@ -20,8 +20,8 @@ import java.util.Locale;
 
 public class ReservationsController {
 
-    private final DashboardManager dashboardManager =
-            new DashboardManager();
+    private final ReservationManager reservationManager =
+            new ReservationManager();
 
     private List<Reservation> allReservations =
             new ArrayList<>();
@@ -355,7 +355,7 @@ public class ReservationsController {
         try {
 
             allReservations =
-                    dashboardManager.getSortedReservations();
+                    reservationManager.findAllReservations();
 
             applyFilters();
 
