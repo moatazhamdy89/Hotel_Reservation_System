@@ -52,7 +52,7 @@ public class AdminMainController {
 
         this.currentAdmin = admin;
 
-        openRooms();
+        openDashboard();
     }
 
 
@@ -184,17 +184,12 @@ public class AdminMainController {
             if (location == null) {
 
                 Label placeholder = new Label(
-                        selectedButton.getText()
-                                + " - Coming Soon"
+                        selectedButton.getText() + " - Coming Soon"
                 );
 
-                placeholder.getStyleClass().add(
-                        "admin-placeholder"
-                );
+                placeholder.getStyleClass().add("admin-placeholder");
 
-                contentArea.getChildren().setAll(
-                        placeholder
-                );
+                contentArea.getChildren().setAll(placeholder);
 
                 setActiveButton(selectedButton);
 
@@ -207,9 +202,16 @@ public class AdminMainController {
 
             Object controller = loader.getController();
 
-            // Shared Rooms
 
-            if (controller instanceof RoomsController roomsController) {
+            // Dashboard
+
+            if (controller instanceof DashboardController dashboardController) {
+
+                dashboardController.setAdmin(currentAdmin);
+
+                // Shared Rooms
+
+            } else if (controller instanceof RoomsController roomsController) {
 
                 roomsController.setAdmin(currentAdmin);
 
@@ -221,6 +223,9 @@ public class AdminMainController {
 
                 // Shared Invoices
 
+            } else if (controller instanceof InvoicesController invoicesController) {
+
+                invoicesController.setUser(currentAdmin);
             } else if (controller instanceof InvoicesController) {
 
                 ((InvoicesController) controller)
@@ -240,6 +245,7 @@ public class AdminMainController {
                 ((EventBookingsController) controller)
                         .setAdmin(currentAdmin);
             }
+
 
             contentArea.getChildren().setAll(page);
 
