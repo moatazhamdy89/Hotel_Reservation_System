@@ -153,6 +153,33 @@
                         </Button>
 
 
+                        <!-- EVENTS -->
+
+                        <Button fx:id="eventsButton"
+                                text="Events"
+                                onAction="#openEvents"
+                                maxWidth="Infinity"
+                                prefHeight="43"
+                                styleClass="admin-nav-button">
+
+                            <graphic>
+
+                                <ImageView fitWidth="22"
+                                           fitHeight="22"
+                                           preserveRatio="true"
+                                           smooth="true">
+
+                                    <image>
+                                        <Image url="@../../images/icons/sidebar-icons/events.png"/>
+                                    </image>
+
+                                </ImageView>
+
+                            </graphic>
+
+                        </Button>
+
+
                         <!-- INVOICES -->
 
                         <Button fx:id="invoicesButton"
