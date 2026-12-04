@@ -1,3 +1,5 @@
+@import "shared.css";
+
 /* =========================================
    ELITE HOTEL - ADMIN STYLESHEET
    ========================================= */
@@ -41,10 +43,14 @@
 
 .admin-nav-button:hover {
     -fx-background-color: #263C5D;
+    -fx-text-fill: white;
+    -fx-content-display: LEFT;
 }
 
 .admin-nav-button:pressed {
     -fx-background-color: #0B192F;
+    -fx-text-fill: white;
+    -fx-content-display: LEFT;
 }
 
 
@@ -77,10 +83,14 @@
 
 .admin-nav-active:hover {
     -fx-background-color: #E6B75C;
+    -fx-text-fill: #102344;
+    -fx-content-display: LEFT;
 }
 
 .admin-nav-active:pressed {
     -fx-background-color: #D69B39;
+    -fx-text-fill: #102344;
+    -fx-content-display: LEFT;
 }
 
 

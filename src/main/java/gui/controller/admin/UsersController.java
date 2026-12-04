@@ -1,7 +1,10 @@
 package gui.controller.admin;
 
 import com.hotel.manager.UserManager;
+import com.hotel.manager.ReservationManager;
+import com.hotel.manager.EventBookingManager;
 import com.hotel.model.*;
+import gui.utils.CustomAlert;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -13,7 +16,14 @@ import java.util.List;
 
 public class UsersController {
 
-    private final UserManager userManager = new UserManager();
+    private final UserManager userManager =
+            new UserManager();
+
+    private final ReservationManager reservationManager =
+            new ReservationManager();
+
+    private final EventBookingManager eventBookingManager =
+            new EventBookingManager();
 
     private List<User> allUsers = new ArrayList<>();
 
@@ -42,8 +52,8 @@ public class UsersController {
     @FXML private Label extraCaption;
     @FXML private Label extraValueLabel;
 
-    @FXML private Button editButton;
     @FXML private Button deleteButton;
+    @FXML private Label messageLabel;
 
     @FXML
     private void initialize() {
@@ -143,9 +153,12 @@ public class UsersController {
 
         if (!isAdmin()) {
 
-            allUsers.clear();
+            allUsers = new ArrayList<>();
+
             usersTable.getItems().clear();
+
             resultsLabel.setText("Access denied.");
+
             showUserDetails(null);
 
             return;
@@ -163,11 +176,13 @@ public class UsersController {
 
             usersTable.getItems().clear();
 
-            showUserDetails(null);
-
             resultsLabel.setText("Unable to load users.");
 
+            showUserDetails(null);
+
             e.printStackTrace();
+
+            showError(e.getMessage());
         }
     }
 
@@ -240,7 +255,6 @@ public class UsersController {
 
     private void showUserDetails(User user) {
 
-        editButton.setDisable(true);
         deleteButton.setDisable(true);
 
         extraCaption.setText("Additional Information");
@@ -257,10 +271,13 @@ public class UsersController {
             phoneLabel.setText("—");
             extraValueLabel.setText("—");
 
+            messageLabel.setText("Select a user.");
+
             return;
         }
 
-        userIdLabel.setText("#" + user.getUserID());
+        userIdLabel.setText(
+                "#" + user.getUserID());
 
         fullNameLabel.setText(
                 user.getFirstName() + " "
@@ -268,15 +285,18 @@ public class UsersController {
 
         roleLabel.setText(getRole(user));
 
-        nationalIdLabel.setText(user.getNationalID());
+        nationalIdLabel.setText(
+                user.getNationalID());
 
-        ageLabel.setText(String.valueOf(user.getAge()));
+        ageLabel.setText(
+                String.valueOf(user.getAge()));
 
         genderLabel.setText(user.getGender());
 
         emailLabel.setText(user.getEmail());
 
         phoneLabel.setText("—");
+
         extraValueLabel.setText("—");
 
         if (user instanceof Guest) {
@@ -295,13 +315,141 @@ public class UsersController {
             Receptionist receptionist =
                     (Receptionist) user;
 
-            phoneLabel.setText(receptionist.getPhone());
+            phoneLabel.setText(
+                    receptionist.getPhone());
 
             extraCaption.setText("Shift");
 
             extraValueLabel.setText(
                     receptionist.getShift());
         }
+
+        if (!isAdmin()) {
+            return;
+        }
+
+        if (user.getUserID() == currentAdmin.getUserID()) {
+
+            messageLabel.setText(
+                    "You cannot delete your own account.");
+
+        } else {
+
+            deleteButton.setDisable(false);
+
+            messageLabel.setText(
+                    "Manage the selected user.");
+        }
+    }
+
+    @FXML
+    private void handleDelete() {
+
+        if (!isAdmin()) {
+            return;
+        }
+
+        User selected = usersTable.getSelectionModel()
+                .getSelectedItem();
+
+        if (selected == null) {
+            return;
+        }
+
+        try {
+
+            User user = userManager.findUserById(
+                    selected.getUserID());
+
+            if (user == null) {
+
+                showError("User not found.");
+                loadUsers();
+                return;
+            }
+
+            if (user.getUserID() == currentAdmin.getUserID()) {
+
+                showError("You cannot delete your own account.");
+                return;
+            }
+
+            if (user instanceof Guest && hasBookings(user)) {
+
+                showError("This guest cannot be deleted because they have a booking history.");
+                return;
+            }
+
+            boolean confirmed = CustomAlert.confirm(
+                    usersTable.getScene().getWindow(),
+                    "Delete User",
+                    "Are you sure you want to delete "
+                            + user.getFirstName() + " "
+                            + user.getLastName() + "?",
+                    "Delete"
+            );
+
+            if (!confirmed || !isAdmin()) {
+                return;
+            }
+
+            if (user instanceof Guest && hasBookings(user)) {
+
+                showError("This guest cannot be deleted because they have a booking history.");
+                return;
+            }
+
+            boolean deleted = userManager.deleteUser(
+                    currentAdmin.getUserID(),
+                    user.getUserID()
+            );
+
+            if (!deleted) {
+
+                showError("Unable to delete user.");
+                return;
+            }
+
+            loadUsers();
+
+            CustomAlert.success(
+                    usersTable.getScene().getWindow(),
+                    "User Deleted",
+                    "User deleted successfully.",
+                    "OK"
+            );
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            showError("Unable to delete user. The user may have related records.");
+        }
+    }
+
+    private boolean hasBookings(User user) {
+
+        for (Reservation reservation :
+                reservationManager.findAllReservations()) {
+
+            if (reservation.getGuest().getUserID()
+                    == user.getUserID()) {
+
+                return true;
+            }
+        }
+
+        for (EventBooking booking :
+                eventBookingManager.findAllBookings()) {
+
+            if (booking.getGuest().getUserID()
+                    == user.getUserID()) {
+
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private String getRole(User user) {
@@ -319,5 +467,18 @@ public class UsersController {
         }
 
         return "Unknown";
+    }
+
+    private void showError(String message) {
+
+        CustomAlert.error(
+                usersTable.getScene() == null
+                        ? null
+                        : usersTable.getScene().getWindow(),
+                "Error",
+                message == null
+                        ? "An error occurred."
+                        : message
+        );
     }
 }
