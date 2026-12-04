@@ -4,9 +4,10 @@ import com.hotel.model.Admin;
 
 import gui.controller.shared.RoomsController;
 import gui.controller.shared.ReservationsController;
+import gui.controller.shared.InvoicesController;
 import gui.navigation.SceneManager;
 import gui.utils.CustomAlert;
-import gui.controller.shared.InvoicesController;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -32,11 +33,13 @@ public class AdminMainController {
     @FXML private Button dashboardButton;
     @FXML private Button roomsButton;
     @FXML private Button reservationsButton;
+    @FXML private Button eventsButton;
     @FXML private Button invoicesButton;
     @FXML private Button usersButton;
     @FXML private Button staffButton;
     @FXML private Button reviewsButton;
     @FXML private Button profileButton;
+
 
     // ==================== INITIALIZATION ====================
 
@@ -52,6 +55,7 @@ public class AdminMainController {
         openRooms();
     }
 
+
     // ==================== DASHBOARD ====================
 
     @FXML
@@ -62,6 +66,7 @@ public class AdminMainController {
                 dashboardButton
         );
     }
+
 
     // ==================== SHARED ROOMS ====================
 
@@ -74,6 +79,7 @@ public class AdminMainController {
         );
     }
 
+
     // ==================== SHARED RESERVATIONS ====================
 
     @FXML
@@ -85,13 +91,30 @@ public class AdminMainController {
         );
     }
 
+
+    // ==================== EVENTS ====================
+
+    @FXML
+    private void openEvents() {
+
+        loadPage(
+                "/fxml/admin/event-bookings.fxml",
+                eventsButton
+        );
+    }
+
+
     // ==================== INVOICES ====================
 
     @FXML
     private void openInvoices() {
 
-        loadPage("/fxml/shared/invoices.fxml", invoicesButton);
+        loadPage(
+                "/fxml/shared/invoices.fxml",
+                invoicesButton
+        );
     }
+
 
     // ==================== USERS ====================
 
@@ -104,6 +127,7 @@ public class AdminMainController {
         );
     }
 
+
     // ==================== STAFF REGISTRATION ====================
 
     @FXML
@@ -114,6 +138,7 @@ public class AdminMainController {
                 staffButton
         );
     }
+
 
     // ==================== HOTEL REVIEWS ====================
 
@@ -126,28 +151,35 @@ public class AdminMainController {
         );
     }
 
+
     // ==================== MY PROFILE ====================
 
     @FXML
     private void openProfile() {
 
-        loadPage(
-                "/fxml/admin/profile.fxml",
-                profileButton
+        if (currentAdmin == null || !currentAdmin.isLoggedIn()) {
+            return;
+        }
+
+        MyProfileGUI profile = new MyProfileGUI();
+
+        contentArea.getChildren().setAll(
+                profile.createPage(currentAdmin)
         );
+
+        setActiveButton(profileButton);
     }
+
 
     // ==================== LOAD PAGE ====================
 
-    private void loadPage(
-            String path,
-            Button selectedButton) {
+    private void loadPage(String path, Button selectedButton) {
 
         try {
 
             URL location = getClass().getResource(path);
 
-            // Temporary placeholder for unfinished pages.
+            // Temporary placeholder for unfinished pages
 
             if (location == null) {
 
@@ -169,8 +201,7 @@ public class AdminMainController {
                 return;
             }
 
-            FXMLLoader loader =
-                    new FXMLLoader(location);
+            FXMLLoader loader = new FXMLLoader(location);
 
             Parent page = loader.load();
 
@@ -187,10 +218,27 @@ public class AdminMainController {
             } else if (controller instanceof ReservationsController reservationsController) {
 
                 reservationsController.setUser(currentAdmin);
-            }
-            else if (controller instanceof InvoicesController) {
 
-                ((InvoicesController) controller).setUser(currentAdmin);
+                // Shared Invoices
+
+            } else if (controller instanceof InvoicesController) {
+
+                ((InvoicesController) controller)
+                        .setUser(currentAdmin);
+
+                // Users
+
+            } else if (controller instanceof UsersController) {
+
+                ((UsersController) controller)
+                        .setAdmin(currentAdmin);
+
+                // Event Bookings
+
+            } else if (controller instanceof EventBookingsController) {
+
+                ((EventBookingsController) controller)
+                        .setAdmin(currentAdmin);
             }
 
             contentArea.getChildren().setAll(page);
@@ -211,15 +259,16 @@ public class AdminMainController {
         }
     }
 
+
     // ==================== ACTIVE SIDEBAR BUTTON ====================
 
     private void setActiveButton(Button selectedButton) {
 
         Button[] buttons = {
-
                 dashboardButton,
                 roomsButton,
                 reservationsButton,
+                eventsButton,
                 invoicesButton,
                 usersButton,
                 staffButton,
@@ -227,23 +276,27 @@ public class AdminMainController {
                 profileButton
         };
 
-        String[] normalIcons = {
+        // Normal Icons
 
+        String[] normalIcons = {
                 "dashboard.png",
-                "room1.png",
+                "rooms1.png",
                 "reservations.png",
-                "invoice1.png",
+                "events.png",
+                "invoices1.png",
                 "guests.png",
                 "staff-registration.png",
                 "reviews.png",
                 "my-profile.png"
         };
 
-        String[] activeIcons = {
+        // Active Icons
 
+        String[] activeIcons = {
                 "dashboard-active.png",
                 "rooms-active.png",
                 "reservations-active.png",
+                "events-active.png",
                 "invoices-active.png",
                 "guests-active.png",
                 "staff-registration-active.png",
@@ -262,6 +315,8 @@ public class AdminMainController {
 
             boolean active = button == selectedButton;
 
+            // Change Button Style
+
             if (active) {
 
                 button.getStyleClass().add(
@@ -275,6 +330,8 @@ public class AdminMainController {
                 );
             }
 
+            // Select Icon
+
             String iconName;
 
             if (active) {
@@ -286,11 +343,21 @@ public class AdminMainController {
                 iconName = normalIcons[i];
             }
 
-            String iconPath =
-                    "/images/icons/" + iconName;
+            // Load Icon
 
-            URL iconURL =
-                    getClass().getResource(iconPath);
+            String iconPath =
+                    "/images/icons/sidebar-icons/" + iconName;
+
+            URL iconURL = getClass().getResource(iconPath);
+
+            // Check Old Icons Folder
+
+            if (iconURL == null) {
+
+                iconURL = getClass().getResource(
+                        "/images/icons/" + iconName
+                );
+            }
 
             if (iconURL != null) {
 
@@ -298,8 +365,7 @@ public class AdminMainController {
                         iconURL.toExternalForm()
                 );
 
-                ImageView imageView =
-                        new ImageView(image);
+                ImageView imageView = new ImageView(image);
 
                 imageView.setFitWidth(22);
                 imageView.setFitHeight(22);
@@ -311,14 +377,13 @@ public class AdminMainController {
 
             } else {
 
-                button.setGraphic(null);
-
                 System.err.println(
                         "Icon not found: " + iconPath
                 );
             }
         }
     }
+
 
     // ==================== LOGOUT ====================
 
