@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controller.admin.DashboardController"
+            fitToWidth="true"
+            fitToHeight="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            stylesheets="@../../css/admin.css"
+            styleClass="dashboard-scroll">
+
+    <content>
+
+        <VBox spacing="12"
+              styleClass="dashboard-page">
+
+            <padding>
+                <Insets top="18" right="25"
+                        bottom="18" left="25"/>
+            </padding>
+
+
+            <!-- PAGE HEADER -->
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+
+                    <Label fx:id="welcomeLabel"
+                           text="Welcome back!"
+                           styleClass="dashboard-title"/>
+
+                    <Label text="Here's an overview of your hotel's performance today."
+                           styleClass="dashboard-subtitle"/>
+
+                </VBox>
+
+                <Button text="Refresh"
+                        prefHeight="36"
+                        prefWidth="85"
+                        onAction="#refresh"
+                        styleClass="receptionist-gold-button"/>
+
+            </HBox>
+
+            <Label fx:id="dateLabel"
+                   styleClass="dashboard-subtitle"/>
+
+
+            <!-- MAIN KPIs -->
+
+            <GridPane hgap="12">
+
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="33.33"/>
+                    <ColumnConstraints percentWidth="33.33"/>
+                    <ColumnConstraints percentWidth="33.34"/>
+                </columnConstraints>
+
+
+                <!-- TOTAL REVENUE -->
+
+                <VBox spacing="8"
+                      prefHeight="115"
+                      styleClass="dashboard-main-card"
+                      GridPane.columnIndex="0">
+
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+
+                        <Label text="Total Revenue"
+                               styleClass="dashboard-main-caption"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <ImageView fitWidth="28"
+                                   fitHeight="28"
+                                   preserveRatio="true"
+                                   smooth="true">
+
+                            <image>
+                                <Image url="@../../images/icons/Dashboard_KPI_Icons/revenue.png"/>
+                            </image>
+
+                        </ImageView>
+
+                    </HBox>
+
+                    <Label fx:id="revenueLabel"
+                           text="—"
+                           styleClass="dashboard-main-value"/>
+
+                    <Label text="EGP | Paid invoices"
+                           styleClass="dashboard-main-note"/>
+
+                </VBox>
+
+
+                <!-- GUEST RATING -->
+
+                <VBox spacing="8"
+                      prefHeight="115"
+                      styleClass="dashboard-main-card"
+                      GridPane.columnIndex="1">
+
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+
+                        <Label text="Guest Rating"
+                               styleClass="dashboard-main-caption"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <ImageView fitWidth="28"
+                                   fitHeight="28"
+                                   preserveRatio="true"
+                                   smooth="true">
+
+                            <image>
+                                <Image url="@../../images/icons/Dashboard_KPI_Icons/rating.png"/>
+                            </image>
+
+                        </ImageView>
+
+                    </HBox>
+
+                    <Label fx:id="ratingLabel"
+                           text="—"
+                           styleClass="dashboard-main-value"/>
+
+                    <Label fx:id="reviewsLabel"
+                           text="No reviews yet"
+                           styleClass="dashboard-main-note"/>
+
+                </VBox>
+
+
+                <!-- OCCUPANCY RATE -->
+
+                <VBox spacing="8"
+                      prefHeight="115"
+                      styleClass="dashboard-main-card"
+                      GridPane.columnIndex="2">
+
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+
+                        <Label text="Occupancy Rate"
+                               styleClass="dashboard-main-caption"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <ImageView fitWidth="28"
+                                   fitHeight="28"
+                                   preserveRatio="true"
+                                   smooth="true">
+
+                            <image>
+                                <Image url="@../../images/icons/Dashboard_KPI_Icons/occupancy.png"/>
+                            </image>
+
+                        </ImageView>
+
+                    </HBox>
+
+                    <Label fx:id="occupancyLabel"
+                           text="—"
+                           styleClass="dashboard-main-value"/>
+
+                    <Label fx:id="occupiedRoomsLabel"
+                           text="Occupied rooms"
+                           styleClass="dashboard-main-note"/>
+
+                </VBox>
+
+            </GridPane>
+
+
+            <!-- DAILY KPIs -->
+
+            <GridPane hgap="12">
+
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                </columnConstraints>
+
+
+                <!-- CHECK-OUTS -->
+
+                <VBox spacing="5"
+                      styleClass="dashboard-daily-card"
+                      GridPane.columnIndex="0">
+
+                    <HBox alignment="CENTER_LEFT" spacing="6">
+
+                        <Label text="Scheduled Check-outs"
+                               styleClass="detail-caption"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <ImageView fitWidth="23"
+                                   fitHeight="23"
+                                   preserveRatio="true"
+                                   smooth="true">
+
+                            <image>
+                                <Image url="@../../images/icons/Dashboard_KPI_Icons/checkout.png"/>
+                            </image>
+
+                        </ImageView>
+
+                    </HBox>
+
+                    <Label fx:id="checkOutsLabel"
+                           text="—"
+                           styleClass="dashboard-daily-value"/>
+
+                    <Label text="Today"
+                           styleClass="detail-caption"/>
+
+                </VBox>
+
+
+                <!-- CHECK-INS -->
+
+                <VBox spacing="5"
+                      styleClass="dashboard-daily-card"
+                      GridPane.columnIndex="1">
+
+                    <HBox alignment="CENTER_LEFT" spacing="6">
+
+                        <Label text="Scheduled Check-ins"
+                               styleClass="detail-caption"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <ImageView fitWidth="23"
+                                   fitHeight="23"
+                                   preserveRatio="true"
+                                   smooth="true">
+
+                            <image>
+                                <Image url="@../../images/icons/Dashboard_KPI_Icons/checkin.png"/>
+                            </image>
+
+                        </ImageView>
+
+                    </HBox>
+
+                    <Label fx:id="checkInsLabel"
+                           text="—"
+                           styleClass="dashboard-daily-value"/>
+
+                    <Label text="Today"
+                           styleClass="detail-caption"/>
+
+                </VBox>
+
+
+                <!-- NEW BOOKINGS -->
+
+                <VBox spacing="5"
+                      styleClass="dashboard-daily-card"
+                      GridPane.columnIndex="2">
+
+                    <HBox alignment="CENTER_LEFT" spacing="6">
+
+                        <Label text="New Bookings"
+                               styleClass="detail-caption"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <ImageView fitWidth="23"
+                                   fitHeight="23"
+                                   preserveRatio="true"
+                                   smooth="true">
+
+                            <image>
+                                <Image url="@../../images/icons/Dashboard_KPI_Icons/new-booking.png"/>
+                            </image>
+
+                        </ImageView>
+
+                    </HBox>
+
+                    <Label fx:id="newBookingsLabel"
+                           text="—"
+                           styleClass="dashboard-daily-value"/>
+
+                    <Label text="Today"
+                           styleClass="detail-caption"/>
+
+                </VBox>
+
+
+                <!-- CANCELLATIONS -->
+
+                <VBox spacing="5"
+                      styleClass="dashboard-daily-card"
+                      GridPane.columnIndex="3">
+
+                    <HBox alignment="CENTER_LEFT" spacing="6">
+
+                        <Label text="Cancellations"
+                               styleClass="detail-caption"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <ImageView fitWidth="23"
+                                   fitHeight="23"
+                                   preserveRatio="true"
+                                   smooth="true">
+
+                            <image>
+                                <Image url="@../../images/icons/Dashboard_KPI_Icons/cancellation.png"/>
+                            </image>
+
+                        </ImageView>
+
+                    </HBox>
+
+                    <Label fx:id="cancellationsLabel"
+                           text="—"
+                           styleClass="dashboard-daily-value"/>
+
+                    <Label text="Today"
+                           styleClass="detail-caption"/>
+
+                </VBox>
+
+            </GridPane>
+
+
+            <!-- PIE AND BAR CHARTS -->
+
+            <GridPane hgap="12">
+
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="45"/>
+                    <ColumnConstraints percentWidth="55"/>
+                </columnConstraints>
+
+
+                <!-- ROOM STATUS -->
+
+                <VBox spacing="4"
+                      styleClass="receptionist-details-card"
+                      GridPane.columnIndex="0">
+
+                    <Label text="Room Status"
+                           styleClass="dashboard-section-title"/>
+
+                    <Label text="Current room distribution"
+                           styleClass="detail-caption"/>
+
+                    <PieChart fx:id="roomStatusChart"
+                              prefHeight="240"
+                              minWidth="0"
+                              animated="false"
+                              labelsVisible="false"
+                              legendVisible="true"
+                              legendSide="RIGHT"/>
+
+                </VBox>
+
+
+                <!-- BOOKINGS BY ROOM TYPE -->
+
+                <VBox spacing="4"
+                      styleClass="receptionist-details-card"
+                      GridPane.columnIndex="1">
+
+                    <Label text="Bookings by Room Type"
+                           styleClass="dashboard-section-title"/>
+
+                    <Label text="Bookings made this year, excluding cancellations"
+                           styleClass="detail-caption"/>
+
+                    <BarChart fx:id="roomTypeChart"
+                              prefHeight="240"
+                              minWidth="0"
+                              animated="false"
+                              legendVisible="false"
+                              categoryGap="35">
+
+                        <xAxis>
+                            <CategoryAxis/>
+                        </xAxis>
+
+                        <yAxis>
+                            <NumberAxis forceZeroInRange="true"/>
+                        </yAxis>
+
+                    </BarChart>
+
+                </VBox>
+
+            </GridPane>
+
+
+            <!-- ANNUAL REVENUE TREND -->
+
+            <VBox spacing="4"
+                  styleClass="receptionist-details-card">
+
+                <Label text="Annual Revenue Trend"
+                       styleClass="dashboard-section-title"/>
+
+                <Label text="Paid invoice totals this year by checkout or event date (EGP)"
+                       styleClass="detail-caption"/>
+
+                <LineChart fx:id="annualRevenueChart"
+                           prefHeight="220"
+                           animated="false"
+                           legendVisible="false"
+                           createSymbols="true">
+
+                    <xAxis>
+                        <CategoryAxis/>
+                    </xAxis>
+
+                    <yAxis>
+                        <NumberAxis forceZeroInRange="true"/>
+                    </yAxis>
+
+                </LineChart>
+
+            </VBox>
+
+        </VBox>
+
+    </content>
+
+</ScrollPane>

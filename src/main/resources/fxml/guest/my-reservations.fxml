@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controller.guest.MyReservationsController"
+            fitToWidth="true"
+            fitToHeight="true"
+            hbarPolicy="NEVER"
+            stylesheets="@../../css/my-reservations.css"
+            styleClass="reservations-scroll">
+
+    <content>
+
+        <VBox spacing="25"
+              styleClass="reservations-root">
+
+            <padding>
+                <Insets top="35"
+                        right="40"
+                        bottom="35"
+                        left="40"/>
+            </padding>
+
+            <!-- PAGE HEADER -->
+
+            <HBox alignment="CENTER_LEFT"
+                  spacing="20">
+
+                <VBox spacing="8">
+
+                    <Label text="My Reservations"
+                           styleClass="page-title"/>
+
+                    <Label text="View and manage your hotel reservations."
+                           styleClass="page-subtitle"/>
+
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="refreshButton"
+                        text="Refresh"
+                        styleClass="refresh-button"/>
+
+            </HBox>
+
+            <Separator styleClass="header-separator"/>
+
+
+            <!-- RESERVATION FILTERS -->
+
+            <fx:define>
+
+                <ToggleGroup fx:id="filterGroup"/>
+
+            </fx:define>
+
+            <HBox spacing="12"
+                  alignment="CENTER_LEFT"
+                  styleClass="filters-container">
+
+                <ToggleButton fx:id="allFilter"
+                              text="All Reservations"
+                              selected="true"
+                              toggleGroup="$filterGroup"
+                              styleClass="filter-button"/>
+
+                <ToggleButton fx:id="upcomingFilter"
+                              text="Upcoming"
+                              toggleGroup="$filterGroup"
+                              styleClass="filter-button"/>
+
+                <ToggleButton fx:id="completedFilter"
+                              text="Completed"
+                              toggleGroup="$filterGroup"
+                              styleClass="filter-button"/>
+
+                <ToggleButton fx:id="cancelledFilter"
+                              text="Cancelled"
+                              toggleGroup="$filterGroup"
+                              styleClass="filter-button"/>
+
+            </HBox>
+
+
+            <!-- RESERVATIONS COUNT -->
+
+            <HBox alignment="CENTER_LEFT">
+
+                <Label fx:id="reservationCountLabel"
+                       text="Your Reservations"
+                       styleClass="reservations-count"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="Latest reservations first"
+                       styleClass="sort-label"/>
+
+            </HBox>
+
+
+            <!-- LOADING STATE -->
+
+            <VBox fx:id="loadingContainer"
+                  alignment="CENTER"
+                  spacing="15"
+                  visible="false"
+                  managed="false"
+                  styleClass="loading-container">
+
+                <ProgressIndicator prefWidth="45"
+                                   prefHeight="45"/>
+
+                <Label text="Loading your reservations..."
+                       styleClass="loading-text"/>
+
+            </VBox>
+
+
+            <!-- RESERVATIONS CARDS -->
+
+            <VBox fx:id="reservationsContainer"
+                  spacing="20"
+                  fillWidth="true"/>
+
+
+            <!-- EMPTY STATE -->
+
+            <VBox fx:id="emptyContainer"
+                  alignment="CENTER"
+                  spacing="15"
+                  visible="false"
+                  managed="false"
+                  styleClass="empty-container">
+
+                <Label text="▤"
+                       styleClass="empty-icon"/>
+
+                <Label text="No Reservations Found"
+                       styleClass="empty-title"/>
+
+                <Label fx:id="emptyMessageLabel"
+                       text="You don't have any reservations yet."
+                       wrapText="true"
+                       styleClass="empty-message"/>
+
+                <Button fx:id="browseRoomsButton"
+                        text="Browse Rooms"
+                        styleClass="browse-button"/>
+
+            </VBox>
+
+
+            <!-- ERROR STATE -->
+
+            <Label fx:id="errorLabel"
+                   visible="false"
+                   managed="false"
+                   wrapText="true"
+                   styleClass="error-label"/>
+
+        </VBox>
+
+    </content>
+
+</ScrollPane>

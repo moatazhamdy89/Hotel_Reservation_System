@@ -1,0 +1,320 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controller.shared.RoomsController"
+            fitToWidth="true"
+            fitToHeight="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            stylesheets="@../../css/shared.css"
+            style="-fx-background: #FCF7F3;
+                   -fx-background-color: #FCF7F3;">
+
+    <content>
+
+        <VBox spacing="12"
+              style="-fx-background-color: #FCF7F3;">
+
+            <padding>
+                <Insets top="18" right="25"
+                        bottom="18" left="25"/>
+            </padding>
+
+            <!-- PAGE HEADER -->
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+
+                    <Label text="Rooms"
+                           style="-fx-font-size: 28;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #14243E;"/>
+
+                    <Label fx:id="subtitleLabel"
+                           text="Monitor hotel rooms and manage their current status."
+                           style="-fx-text-fill: #687180;
+                                  -fx-font-size: 13;"/>
+
+                </VBox>
+
+                <!-- ADMIN ADD ROOM BUTTON -->
+
+                <Button fx:id="addRoomButton"
+                        text="+ Add Room"
+                        prefHeight="38"
+                        prefWidth="125"
+                        visible="false"
+                        managed="false"
+                        onAction="#handleAddRoom"
+                        styleClass="receptionist-gold-button"/>
+
+            </HBox>
+
+            <!-- SEARCH AND FILTERS -->
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+
+                <TextField fx:id="searchField"
+                           promptText="Search by room number..."
+                           prefHeight="36"
+                           HBox.hgrow="ALWAYS"
+                           styleClass="receptionist-input"/>
+
+                <ComboBox fx:id="typeFilter"
+                          prefWidth="125"
+                          prefHeight="36"
+                          onAction="#applyFilters"
+                          styleClass="receptionist-input"/>
+
+                <ComboBox fx:id="statusFilter"
+                          prefWidth="155"
+                          prefHeight="36"
+                          onAction="#applyFilters"
+                          styleClass="receptionist-input"/>
+
+                <Button text="Clear"
+                        prefHeight="36"
+                        onAction="#clearFilters"
+                        styleClass="receptionist-secondary-button"/>
+
+                <Button text="Refresh"
+                        prefHeight="36"
+                        onAction="#refresh"
+                        styleClass="receptionist-gold-button"/>
+
+            </HBox>
+
+            <Label fx:id="resultsLabel"
+                   text="0 rooms found"
+                   style="-fx-text-fill: #687180;
+                          -fx-font-size: 12;"/>
+
+            <!-- ROOMS TABLE -->
+
+            <TableView fx:id="roomsTable"
+                       minHeight="180"
+                       prefHeight="360"
+                       maxHeight="Infinity"
+                       VBox.vgrow="ALWAYS">
+
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+
+                <columns>
+
+                    <TableColumn fx:id="numberColumn"
+                                 text="Room Number"
+                                 prefWidth="115"/>
+
+                    <TableColumn fx:id="typeColumn"
+                                 text="Type"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="capacityColumn"
+                                 text="Max Guests"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="viewColumn"
+                                 text="View"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="priceColumn"
+                                 text="Base Price (EGP)"
+                                 prefWidth="140"/>
+
+                    <TableColumn fx:id="statusColumn"
+                                 text="Status"
+                                 prefWidth="150"/>
+
+                </columns>
+
+                <placeholder>
+                    <Label text="No rooms found."/>
+                </placeholder>
+
+            </TableView>
+
+            <!-- SELECTED ROOM DETAILS -->
+
+            <VBox spacing="10"
+                  styleClass="receptionist-details-card">
+
+                <Label text="Selected Room Details"
+                       style="-fx-font-size: 17;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #14243E;"/>
+
+                <GridPane hgap="20" vgap="10">
+
+                    <columnConstraints>
+
+                        <ColumnConstraints percentWidth="33"/>
+
+                        <ColumnConstraints percentWidth="33"/>
+
+                        <ColumnConstraints percentWidth="34"/>
+
+                    </columnConstraints>
+
+                    <!-- ROOM NUMBER -->
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Room Number"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="roomNumberLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <!-- ROOM TYPE -->
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Room Type"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="roomTypeLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <!-- ROOM STATUS -->
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="2"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Room Status"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="roomStatusLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <!-- MAXIMUM GUESTS -->
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Maximum Guests"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="capacityLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <!-- VIEW TYPE -->
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="1">
+
+                        <Label text="View Type"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="viewLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                    <!-- BASE PRICE -->
+
+                    <VBox spacing="3"
+                          GridPane.columnIndex="2"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Base Price"
+                               styleClass="detail-caption"/>
+
+                        <Label fx:id="priceLabel"
+                               text="—"
+                               styleClass="detail-value"/>
+
+                    </VBox>
+
+                </GridPane>
+
+                <Separator/>
+
+                <!-- SHARED ROOM STATUS ACTIONS -->
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+
+                    <Button fx:id="markCleanedButton"
+                            text="Mark as Cleaned"
+                            prefHeight="36"
+                            prefWidth="180"
+                            disable="true"
+                            onAction="#handleMarkCleaned"
+                            styleClass="receptionist-gold-button"/>
+
+                    <Button fx:id="maintenanceButton"
+                            text="Mark as Maintenance"
+                            prefHeight="36"
+                            prefWidth="180"
+                            disable="true"
+                            onAction="#handleMaintenance"
+                            styleClass="receptionist-secondary-button"/>
+
+                </HBox>
+
+                <!-- ADMIN ROOM ACTIONS -->
+
+                <HBox fx:id="adminActions"
+                      spacing="12"
+                      alignment="CENTER_LEFT"
+                      visible="false"
+                      managed="false">
+
+                    <Button fx:id="editRoomButton"
+                            text="Edit Room"
+                            prefHeight="36"
+                            prefWidth="180"
+                            disable="true"
+                            onAction="#handleEditRoom"
+                            styleClass="receptionist-secondary-button"/>
+
+                    <Button fx:id="deleteRoomButton"
+                            text="Delete Room"
+                            prefHeight="36"
+                            prefWidth="180"
+                            disable="true"
+                            onAction="#handleDeleteRoom"
+                            styleClass="delete-button"/>
+
+                </HBox>
+
+                <!-- STATUS MESSAGE -->
+
+                <Label fx:id="messageLabel"
+                       text="Select a room."
+                       wrapText="true"
+                       style="-fx-text-fill: #687180;
+                              -fx-font-size: 12;"/>
+
+            </VBox>
+
+        </VBox>
+
+    </content>
+
+</ScrollPane>

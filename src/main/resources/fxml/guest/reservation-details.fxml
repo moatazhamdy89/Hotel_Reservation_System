@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controller.guest.ReservationDetailsController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            stylesheets="@/css/reservation-details.css"
+            styleClass="reservation-scroll">
+
+    <VBox spacing="20" styleClass="reservation-page">
+
+        <!-- PAGE HEADER -->
+        <VBox spacing="6">
+
+            <Label text="Review &amp; Pay Deposit"
+                   styleClass="reservation-title"/>
+
+            <Label text="Review your reservation details before confirming your stay."
+                   styleClass="reservation-subtitle"
+                   wrapText="true"/>
+
+            <Separator/>
+
+        </VBox>
+
+        <!-- MAIN CONTENT -->
+        <HBox spacing="18" alignment="TOP_CENTER">
+
+            <!-- LEFT SIDE: ROOM DETAILS -->
+            <VBox spacing="15"
+                  prefWidth="420"
+                  minWidth="280"
+                  HBox.hgrow="ALWAYS"
+                  styleClass="reservation-card">
+
+                <StackPane prefHeight="220"
+                           styleClass="reservation-image">
+
+                    <ImageView fx:id="roomImage"
+                               fitWidth="300"
+                               fitHeight="220"
+                               preserveRatio="true"/>
+
+                </StackPane>
+
+                <Label fx:id="roomTitle"
+                       text="Room Type"
+                       styleClass="room-heading"/>
+
+                <Label fx:id="roomInfo"
+                       wrapText="true"
+                       styleClass="reservation-subtitle"/>
+
+                <Label fx:id="roomDescription"
+                       wrapText="true"
+                       styleClass="reservation-description"/>
+
+                <Separator/>
+
+                <Label text="Room Amenities"
+                       styleClass="section-heading"/>
+
+                <FlowPane fx:id="amenitiesContainer"
+                          hgap="10"
+                          vgap="10"/>
+
+            </VBox>
+
+            <!-- RIGHT SIDE -->
+            <VBox spacing="16"
+                  prefWidth="350"
+                  minWidth="290"
+                  HBox.hgrow="ALWAYS">
+
+                <!-- RESERVATION DETAILS -->
+                <VBox spacing="12"
+                      styleClass="reservation-card">
+
+                    <Label text="Reservation Details"
+                           styleClass="section-heading"/>
+
+                    <HBox>
+                        <Label text="Check-in"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="checkInLabel"
+                               styleClass="detail-value"/>
+                    </HBox>
+
+                    <HBox>
+                        <Label text="Check-out"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="checkOutLabel"
+                               styleClass="detail-value"/>
+                    </HBox>
+
+                    <HBox>
+                        <Label text="Nights"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="nightsLabel"
+                               styleClass="detail-value"/>
+                    </HBox>
+
+                    <HBox>
+                        <Label text="Guests"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="guestsLabel"
+                               styleClass="detail-value"/>
+                    </HBox>
+
+                    <HBox>
+                        <Label text="Room Type"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="roomTypeLabel"
+                               styleClass="detail-value"/>
+                    </HBox>
+
+                </VBox>
+
+                <!-- ACCOMMODATION -->
+                <VBox spacing="10"
+                      styleClass="reservation-card">
+
+                    <Label text="Accommodation Type"
+                           styleClass="section-heading"/>
+
+                    <RadioButton fx:id="breakfastRadio"
+                                 text="Breakfast"/>
+
+                    <RadioButton fx:id="halfBoardRadio"
+                                 text="Half Board"/>
+
+                    <RadioButton fx:id="fullBoardRadio"
+                                 text="Full Board"/>
+
+                </VBox>
+
+                <!-- PRICE SUMMARY -->
+                <VBox spacing="12"
+                      styleClass="price-card">
+
+                    <Label text="Price Summary"
+                           styleClass="section-heading"/>
+
+                    <HBox>
+                        <Label text="Room / night"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="roomPriceLabel"/>
+                    </HBox>
+
+                    <HBox>
+                        <Label text="Accommodation / night"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="accommodationPriceLabel"/>
+                    </HBox>
+
+                    <HBox>
+                        <Label text="Nights"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="priceNightsLabel"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox>
+                        <Label text="Total Stay Cost"
+                               styleClass="detail-value"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="totalLabel"
+                               styleClass="detail-value"/>
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT"
+                          styleClass="deposit-box">
+
+                        <Label text="Required Deposit"
+                               styleClass="detail-value"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label fx:id="depositLabel"
+                               styleClass="deposit-value"/>
+
+                    </HBox>
+
+                    <HBox>
+                        <Label text="Remaining Balance"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="remainingLabel"/>
+                    </HBox>
+
+                </VBox>
+
+                <!-- ACTION BUTTONS -->
+                <HBox spacing="12">
+
+                    <Button text="Back"
+                            onAction="#goBack"
+                            prefHeight="45"
+                            prefWidth="90"
+                            styleClass="back-button"/>
+
+                    <Button fx:id="payDepositButton"
+                            text="Pay Deposit"
+                            onAction="#payDeposit"
+                            disable="true"
+                            prefHeight="45"
+                            maxWidth="Infinity"
+                            HBox.hgrow="ALWAYS"
+                            styleClass="deposit-button"/>
+
+                </HBox>
+
+            </VBox>
+
+        </HBox>
+
+    </VBox>
+
+</ScrollPane>

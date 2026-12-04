@@ -1,0 +1,487 @@
+/* ==================== TABLE ==================== */
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #DED5C5;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #102344;
+    -fx-background-radius: 9 9 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 40;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 38;
+}
+
+/*noinspection ALL*/
+.table-row-cell:odd {
+    -fx-background-color: #FAF8F4;
+}
+
+/*noinspection ALL*/
+.table-row-cell:filled:selected {
+    -fx-background-color: #F1E5CE;
+}
+
+.table-view .table-cell {
+    -fx-alignment: CENTER;
+    -fx-text-fill: #102344;
+    -fx-border-color: transparent;
+}
+
+
+/* ==================== INPUTS ==================== */
+
+.receptionist-input {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #DED5C5;
+    -fx-border-radius: 8;
+    -fx-font-size: 13px;
+}
+
+.receptionist-input:focus {
+    -fx-border-color: #B17B25;
+}
+
+
+/* ==================== BUTTONS ==================== */
+
+.receptionist-gold-button {
+    -fx-background-color: #102344;
+    -fx-background-radius: 8;
+    -fx-text-fill: #F8D992;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.receptionist-gold-button:hover {
+    -fx-background-color: #203A60;
+}
+
+.receptionist-secondary-button {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #D6B477;
+    -fx-border-radius: 8;
+    -fx-text-fill: #102344;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.receptionist-secondary-button:hover {
+    -fx-background-color: #F1E5CE;
+}
+
+.delete-button {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #B94A48;
+    -fx-border-radius: 8;
+    -fx-text-fill: #B94A48;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.delete-button:hover {
+    -fx-background-color: #F5E5E1;
+}
+
+
+/* ==================== DETAILS ==================== */
+
+.receptionist-details-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #DED5C5;
+    -fx-border-radius: 12;
+    -fx-padding: 15;
+}
+
+.detail-caption {
+    -fx-text-fill: #687180;
+    -fx-font-size: 12px;
+}
+
+.detail-value {
+    -fx-text-fill: #102344;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.receptionist-welcome {
+    -fx-text-fill: #B17B25;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==================== ROOM FORM ==================== */
+
+.room-form-scroll {
+    -fx-background-color: #FCF7F3;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+
+.room-form-scroll > .viewport {
+    -fx-background-color: #FCF7F3;
+}
+
+.room-form {
+    -fx-background-color: #FCF7F3;
+}
+
+.room-form-crown {
+    -fx-font-size: 36px;
+    -fx-text-fill: #B17B25;
+}
+
+.room-form-brand {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+    -fx-text-fill: #102344;
+}
+
+.room-form-divider .line {
+    -fx-border-color: #D6B477;
+    -fx-border-width: 1 0 0 0;
+}
+
+.room-form-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+.room-form-section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+.room-form-readonly {
+    -fx-background-color: #F1EEE7;
+    -fx-background-radius: 8;
+    -fx-border-color: #E4DDD0;
+    -fx-border-radius: 8;
+    -fx-text-fill: #9A8B75;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 12;
+}
+
+
+/* ==================== SELECTABLE CARDS ==================== */
+
+.room-choice {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+
+    -fx-border-color: #DED5C5;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.5;
+
+    -fx-text-fill: #102344;
+    -fx-font-size: 13px;
+    -fx-font-weight: normal;
+
+    -fx-alignment: CENTER;
+    -fx-graphic-text-gap: 8;
+    -fx-padding: 10 6;
+
+    -fx-cursor: hand;
+}
+
+.room-choice:hover {
+    -fx-background-color: #FCF4E3;
+    -fx-border-color: #D6B477;
+}
+
+/*noinspection ALL*/
+.room-choice:selected {
+    -fx-background-color: #F7E9C9;
+    -fx-border-color: #B17B25;
+    -fx-border-width: 1.5;
+    -fx-text-fill: #102344;
+    -fx-font-weight: bold;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(177, 123, 37, 0.12),
+            7, 0, 0, 2
+    );
+}
+
+/*noinspection ALL*/
+.room-choice:pressed {
+    -fx-background-color: #EEDBB3;
+}
+
+.room-choice:disabled {
+    -fx-opacity: 0.50;
+    -fx-cursor: default;
+}
+
+/*noinspection ALL*/
+.room-choice:selected:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: #F1E5CE;
+    -fx-border-color: #C49B52;
+    -fx-effect: null;
+}
+
+
+/* ==================== ROOM SUMMARY ==================== */
+
+.room-summary-bar {
+    -fx-background-color: #F5F2EB;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12;
+}
+
+.room-status-badge {
+    -fx-background-color: #E6F2E9;
+    -fx-background-radius: 20;
+    -fx-text-fill: #278050;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10;
+}
+
+
+/* ==================== FEATURE ROWS ==================== */
+
+.room-feature-row {
+    -fx-background-color: #FAF8F4;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12;
+    -fx-spacing: 10;
+}
+
+.room-feature-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #102344;
+    -fx-font-weight: normal;
+}
+
+
+/* ==================== TOGGLE SWITCHES ==================== */
+
+.room-switch {
+    -fx-cursor: hand;
+    -fx-padding: 0;
+}
+
+.room-switch .box {
+    -fx-background-color: #D7DBE0;
+    -fx-background-radius: 20;
+    -fx-background-insets: 0;
+
+    -fx-border-color: transparent;
+    -fx-border-radius: 20;
+
+    -fx-padding: 3 21 3 3;
+}
+
+.room-switch .mark {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-background-insets: 0;
+
+    -fx-shape: "M 7 0 A 7 7 0 1 0 7 14 A 7 7 0 1 0 7 0 Z";
+    -fx-padding: 7;
+}
+
+/*noinspection ALL*/
+.room-switch:selected .box {
+    -fx-background-color: #B17B25;
+    -fx-padding: 3 3 3 21;
+}
+
+/*noinspection ALL*/
+.room-switch:selected .mark {
+    -fx-background-color: white;
+}
+
+.room-switch:hover .box {
+    -fx-background-color: #BFC5CC;
+}
+
+/*noinspection ALL*/
+.room-switch:selected:hover .box {
+    -fx-background-color: #C4933D;
+}
+
+.room-switch:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+/* ==================== ROOM FORM BUTTONS ==================== */
+
+.room-form .room-form-save-button {
+    -fx-background-color: #102344;
+    -fx-background-radius: 10;
+    -fx-background-insets: 0;
+
+    -fx-border-color: transparent;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.5;
+
+    -fx-text-fill: #F8D992;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+
+    -fx-alignment: CENTER;
+    -fx-cursor: hand;
+    -fx-padding: 10 20;
+}
+
+.room-form .room-form-save-button:hover {
+    -fx-background-color: #203A60;
+}
+
+/*noinspection ALL*/
+.room-form .room-form-save-button:pressed {
+    -fx-background-color: #0B192F;
+}
+
+.room-form .room-form-save-button:focus {
+    -fx-border-color: #D6B477;
+}
+
+.room-form .room-form-save-button:disabled {
+    -fx-opacity: 0.5;
+    -fx-cursor: default;
+}
+
+
+/* CANCEL BUTTON */
+
+.room-form .room-form-cancel-button {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-background-insets: 0;
+
+    -fx-border-color: #102344;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.5;
+
+    -fx-text-fill: #102344;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+
+    -fx-alignment: CENTER;
+    -fx-cursor: hand;
+    -fx-padding: 10 20;
+}
+
+.room-form .room-form-cancel-button:hover {
+    -fx-background-color: #F1EDE5;
+}
+
+/*noinspection ALL*/
+.room-form .room-form-cancel-button:pressed {
+    -fx-background-color: #E6DFD2;
+}
+
+.room-form .room-form-cancel-button:focus {
+    -fx-border-color: #B17B25;
+}
+
+/* ==================== NOTES ==================== */
+
+.room-form-note {
+    -fx-font-size: 11px;
+    -fx-text-fill: #B17B25;
+    -fx-font-style: italic;
+}
+
+.room-form-footer {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 11px;
+    -fx-font-style: italic;
+    -fx-text-fill: #9A8B75;
+}
+
+
+/* ==================== SCROLLBAR ==================== */
+
+.room-form-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 7;
+}
+
+.room-form-scroll .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.room-form-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #D6B477;
+    -fx-background-radius: 10;
+}
+
+.room-form-scroll .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #B17B25;
+}
+
+.room-form-scroll .scroll-bar .increment-button,
+.room-form-scroll .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.room-form-scroll .scroll-bar .increment-arrow,
+.room-form-scroll .scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* ==================== DATE PICKER ==================== */
+
+.date-picker.receptionist-input .text-field {
+    -fx-background-color: white;
+    -fx-background-radius: 8 0 0 8;
+}
+
+.date-picker.receptionist-input .arrow-button {
+    -fx-background-color: #F1E5CE;
+    -fx-background-radius: 0 8 8 0;
+    -fx-cursor: hand;
+}
+
+.date-picker.receptionist-input .arrow {
+    -fx-background-color: #B17B25;
+}
