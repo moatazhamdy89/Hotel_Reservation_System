@@ -38,6 +38,10 @@ public class VIPRoom extends Room {
         this.hasVipLoungeAccess = hasVipLoungeAccess;
     }
 
+    public boolean isHasVipLoungeAccess() {
+        return hasVipLoungeAccess;
+    }
+
     public boolean hasButlerService() {
         return this.status == RoomStatus.AVAILABLE && hasButlerService;
     }

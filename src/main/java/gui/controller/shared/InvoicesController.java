@@ -1,18 +1,15 @@
-
-package gui.controller.receptionist;
+package gui.controller.shared;
 
 import com.hotel.enums.PaymentMethod;
 import com.hotel.manager.InvoiceManager;
-import com.hotel.model.Invoice;
-import com.hotel.model.RoomInvoice;
-import com.hotel.model.EventInvoice;
-import com.hotel.model.Guest;
+import com.hotel.model.*;
+import gui.utils.CustomAlert;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import gui.util.HotelAlert;
+import javafx.scene.layout.HBox;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +20,10 @@ public class InvoicesController {
             new InvoiceManager();
 
     private List<Invoice> allInvoices = new ArrayList<>();
+
+    private User currentUser;
+
+    @FXML private Label subtitleLabel;
 
     @FXML private TextField searchField;
     @FXML private ComboBox<String> typeFilter;
@@ -45,9 +46,11 @@ public class InvoicesController {
     @FXML private Label totalAmountLabel;
     @FXML private Label remainingAmountLabel;
     @FXML private Label paymentStatusLabel;
+    @FXML private Label paymentMethodLabel;
+
+    @FXML private HBox paymentActions;
 
     @FXML private ComboBox<PaymentMethod> paymentMethodBox;
-
     @FXML private Button payButton;
     @FXML private Label messageLabel;
 
@@ -60,6 +63,9 @@ public class InvoicesController {
         paymentMethodBox.getItems().addAll(
                 PaymentMethod.values());
 
+        paymentActions.setVisible(false);
+        paymentActions.setManaged(false);
+
         searchField.textProperty().addListener(
                 (obs, oldValue, newValue) -> applyFilters());
 
@@ -69,8 +75,35 @@ public class InvoicesController {
                                 showInvoiceDetails(newValue));
 
         showInvoiceDetails(null);
-
         loadInvoices();
+    }
+
+    public void setUser(User user) {
+
+        currentUser = user;
+
+        boolean allowed = canPay();
+
+        paymentActions.setVisible(allowed);
+        paymentActions.setManaged(allowed);
+
+        if (allowed) {
+            subtitleLabel.setText(
+                    "View hotel invoices and manage payments.");
+        } else {
+            subtitleLabel.setText(
+                    "View hotel invoices and payment records.");
+        }
+
+        showInvoiceDetails(
+                invoicesTable.getSelectionModel()
+                        .getSelectedItem());
+    }
+
+    private boolean canPay() {
+
+        return currentUser instanceof Receptionist
+                && currentUser.isLoggedIn();
     }
 
     private void setupTable() {
@@ -169,6 +202,8 @@ public class InvoicesController {
 
             showInvoiceDetails(null);
 
+            e.printStackTrace();
+
             showError(e.getMessage());
         }
     }
@@ -177,9 +212,7 @@ public class InvoicesController {
     private void applyFilters() {
 
         String search = searchField.getText().trim();
-
         String type = typeFilter.getValue();
-
         String status = statusFilter.getValue();
 
         List<Invoice> results = new ArrayList<>();
@@ -226,7 +259,6 @@ public class InvoicesController {
         searchField.clear();
 
         typeFilter.setValue("All Types");
-
         statusFilter.setValue("All Statuses");
 
         applyFilters();
@@ -243,7 +275,6 @@ public class InvoicesController {
         payButton.setDisable(true);
 
         paymentMethodBox.setDisable(true);
-
         paymentMethodBox.setValue(null);
 
         if (invoice == null) {
@@ -254,6 +285,7 @@ public class InvoicesController {
             totalAmountLabel.setText("—");
             remainingAmountLabel.setText("—");
             paymentStatusLabel.setText("—");
+            paymentMethodLabel.setText("—");
 
             messageLabel.setText("Select an invoice.");
 
@@ -274,6 +306,16 @@ public class InvoicesController {
 
         paymentStatusLabel.setText(
                 getPaymentStatus(invoice));
+
+        if (invoice.getPaymentMethod() != null) {
+
+            paymentMethodLabel.setText(
+                    invoice.getPaymentMethod().toString());
+
+        } else {
+
+            paymentMethodLabel.setText("—");
+        }
 
         if (invoice instanceof RoomInvoice) {
 
@@ -296,6 +338,13 @@ public class InvoicesController {
             bookingIdLabel.setText("—");
         }
 
+        if (!canPay()) {
+
+            messageLabel.setText("");
+
+            return;
+        }
+
         if (invoice.isPaid()) {
 
             paymentMethodBox.setValue(
@@ -307,7 +356,6 @@ public class InvoicesController {
         } else if (invoice instanceof RoomInvoice) {
 
             payButton.setDisable(false);
-
             paymentMethodBox.setDisable(false);
 
             messageLabel.setText(
@@ -320,9 +368,15 @@ public class InvoicesController {
         }
     }
 
-
     @FXML
     private void handlePayment() {
+
+        if (!canPay()) {
+
+            showError("You are not allowed to make payments.");
+
+            return;
+        }
 
         Invoice selected = invoicesTable
                 .getSelectionModel().getSelectedItem();
@@ -361,16 +415,18 @@ public class InvoicesController {
                 return;
             }
 
-            boolean confirmed = HotelAlert.confirm(
+            boolean confirmed = CustomAlert.confirm(
+                    invoicesTable.getScene().getWindow(),
                     "Confirm Payment",
                     "Invoice ID: " + invoice.getInvoiceId()
                             + "\nAmount: "
                             + invoice.getRemainingAmount()
                             + " EGP"
-                            + "\nPayment Method: " + method
+                            + "\nPayment Method: " + method,
+                    "Pay Invoice"
             );
 
-            if (!confirmed) {
+            if (!confirmed || !canPay()) {
                 return;
             }
 
@@ -382,10 +438,12 @@ public class InvoicesController {
             messageLabel.setText(
                     "Payment completed successfully.");
 
-            HotelAlert.success(
+            CustomAlert.success(
+                    invoicesTable.getScene().getWindow(),
                     "Payment Successful",
                     "Invoice #" + invoice.getInvoiceId()
-                            + " paid successfully."
+                            + " paid successfully.",
+                    "OK"
             );
 
         } catch (Exception e) {
@@ -393,7 +451,6 @@ public class InvoicesController {
             showError(e.getMessage());
         }
     }
-
 
     private String getInvoiceType(Invoice invoice) {
 
@@ -443,6 +500,12 @@ public class InvoicesController {
 
     private void showError(String message) {
 
-        HotelAlert.error("Error", message);
+        CustomAlert.error(
+                invoicesTable.getScene() == null
+                        ? null
+                        : invoicesTable.getScene().getWindow(),
+                "Error",
+                message == null ? "An error occurred." : message
+        );
     }
 }

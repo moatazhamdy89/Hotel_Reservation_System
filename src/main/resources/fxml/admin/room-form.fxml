@@ -1,0 +1,580 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controller.admin.RoomFormController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            prefWidth="570"
+            prefHeight="650"
+            stylesheets="@../../css/shared.css"
+            styleClass="room-form-scroll">
+
+    <fx:define>
+        <ToggleGroup fx:id="roomTypeGroup"/>
+        <ToggleGroup fx:id="viewTypeGroup"/>
+        <ToggleGroup fx:id="bedTypeGroup"/>
+    </fx:define>
+
+    <content>
+
+        <VBox spacing="16" styleClass="room-form">
+
+            <padding>
+                <Insets top="20" right="24"
+                        bottom="20" left="24"/>
+            </padding>
+
+            <!-- HOTEL HEADER -->
+
+            <VBox alignment="CENTER" spacing="5">
+
+                <Label text="♛"
+                       styleClass="room-form-crown"/>
+
+                <Label text="Elite Hotel"
+                       styleClass="room-form-brand"/>
+
+                <Separator styleClass="room-form-divider"/>
+
+                <Label fx:id="titleLabel"
+                       text="Add New Room"
+                       styleClass="room-form-title"/>
+
+                <Label text="Configure your hotel's room and amenities."
+                       styleClass="detail-caption"/>
+
+            </VBox>
+
+            <!-- ROOM INFORMATION -->
+
+            <VBox spacing="14"
+                  styleClass="receptionist-details-card">
+
+                <Label text="01 · Room Information"
+                       styleClass="room-form-section-title"/>
+
+                <GridPane hgap="14" vgap="12">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Room ID"
+                               styleClass="detail-caption"/>
+
+                        <TextField fx:id="roomIdField"
+                                   text="Auto Generated"
+                                   editable="false"
+                                   focusTraversable="false"
+                                   prefHeight="38"
+                                   styleClass="room-form-readonly"/>
+
+                    </VBox>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Room Number"
+                               styleClass="detail-caption"/>
+
+                        <TextField fx:id="roomNumberField"
+                                   promptText="e.g. 501"
+                                   prefHeight="38"
+                                   styleClass="receptionist-input"/>
+
+                    </VBox>
+
+                    <VBox fx:id="floorSection"
+                          spacing="5"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Floor Number"
+                               styleClass="detail-caption"/>
+
+                        <TextField fx:id="floorField"
+                                   promptText="e.g. 5"
+                                   prefHeight="38"
+                                   styleClass="receptionist-input"/>
+
+                    </VBox>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Price per Night (EGP)"
+                               styleClass="detail-caption"/>
+
+                        <TextField fx:id="priceField"
+                                   promptText="0.00"
+                                   prefHeight="38"
+                                   styleClass="receptionist-input"/>
+
+                    </VBox>
+
+                </GridPane>
+
+            </VBox>
+
+            <!-- ROOM TYPE -->
+
+            <VBox spacing="12"
+                  styleClass="receptionist-details-card">
+
+                <Label text="02 · Select Room Type"
+                       styleClass="room-form-section-title"/>
+
+                <HBox fx:id="roomTypeSection" spacing="8">
+
+                    <!-- SINGLE -->
+
+                    <ToggleButton fx:id="singleButton"
+                                  text="Single"
+                                  selected="true"
+                                  toggleGroup="$roomTypeGroup"
+                                  contentDisplay="TOP"
+                                  maxWidth="Infinity"
+                                  prefWidth="100"
+                                  prefHeight="86"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="room-choice">
+
+                        <graphic>
+                            <ImageView fitWidth="32"
+                                       fitHeight="32"
+                                       preserveRatio="true">
+                                <image>
+                                    <Image url="@../../images/icons/single-room.png"/>
+                                </image>
+                            </ImageView>
+                        </graphic>
+
+                    </ToggleButton>
+
+                    <!-- DOUBLE -->
+
+                    <ToggleButton fx:id="doubleButton"
+                                  text="Double"
+                                  toggleGroup="$roomTypeGroup"
+                                  contentDisplay="TOP"
+                                  maxWidth="Infinity"
+                                  prefWidth="100"
+                                  prefHeight="86"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="room-choice">
+
+                        <graphic>
+                            <ImageView fitWidth="32"
+                                       fitHeight="32"
+                                       preserveRatio="true">
+                                <image>
+                                    <Image url="@../../images/icons/double-room.png"/>
+                                </image>
+                            </ImageView>
+                        </graphic>
+
+                    </ToggleButton>
+
+                    <!-- SUITE -->
+
+                    <ToggleButton fx:id="suiteButton"
+                                  text="Suite"
+                                  toggleGroup="$roomTypeGroup"
+                                  contentDisplay="TOP"
+                                  maxWidth="Infinity"
+                                  prefWidth="100"
+                                  prefHeight="86"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="room-choice">
+
+                        <graphic>
+                            <ImageView fitWidth="32"
+                                       fitHeight="32"
+                                       preserveRatio="true">
+                                <image>
+                                    <Image url="@../../images/icons/suite-room.png"/>
+                                </image>
+                            </ImageView>
+                        </graphic>
+
+                    </ToggleButton>
+
+                    <!-- VIP -->
+
+                    <ToggleButton fx:id="vipButton"
+                                  text="VIP"
+                                  toggleGroup="$roomTypeGroup"
+                                  contentDisplay="TOP"
+                                  maxWidth="Infinity"
+                                  prefWidth="100"
+                                  prefHeight="86"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="room-choice">
+
+                        <graphic>
+                            <ImageView fitWidth="32"
+                                       fitHeight="32"
+                                       preserveRatio="true">
+                                <image>
+                                    <Image url="@../../images/icons/vip-room.png"/>
+                                </image>
+                            </ImageView>
+                        </graphic>
+
+                    </ToggleButton>
+
+                </HBox>
+
+                <!-- CAPACITY AND STATUS -->
+
+                <HBox alignment="CENTER_LEFT"
+                      spacing="10"
+                      styleClass="room-summary-bar">
+
+                    <Label text="Capacity:"
+                           styleClass="detail-caption"/>
+
+                    <Label fx:id="capacityLabel"
+                           text="1 Guest"
+                           styleClass="detail-value"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Label fx:id="statusLabel"
+                           text="Available"
+                           styleClass="room-status-badge"/>
+
+                </HBox>
+
+            </VBox>
+
+            <!-- ROOM VIEW -->
+
+            <VBox spacing="12"
+                  styleClass="receptionist-details-card">
+
+                <Label text="03 · Room View"
+                       styleClass="room-form-section-title"/>
+
+                <HBox fx:id="viewTypeSection" spacing="10">
+
+                    <!-- SEA VIEW -->
+
+                    <ToggleButton fx:id="seaViewButton"
+                                  text="Sea View"
+                                  toggleGroup="$viewTypeGroup"
+                                  contentDisplay="TOP"
+                                  prefWidth="130"
+                                  prefHeight="82"
+                                  maxWidth="Infinity"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="room-choice">
+
+                        <graphic>
+                            <ImageView fitWidth="32"
+                                       fitHeight="32"
+                                       preserveRatio="true">
+                                <image>
+                                    <Image url="@../../images/icons/sea-view.png"/>
+                                </image>
+                            </ImageView>
+                        </graphic>
+
+                    </ToggleButton>
+
+                    <!-- GARDEN VIEW -->
+
+                    <ToggleButton fx:id="gardenViewButton"
+                                  text="Garden View"
+                                  selected="true"
+                                  toggleGroup="$viewTypeGroup"
+                                  contentDisplay="TOP"
+                                  prefWidth="130"
+                                  prefHeight="82"
+                                  maxWidth="Infinity"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="room-choice">
+
+                        <graphic>
+                            <ImageView fitWidth="32"
+                                       fitHeight="32"
+                                       preserveRatio="true">
+                                <image>
+                                    <Image url="@../../images/icons/garden-view.png"/>
+                                </image>
+                            </ImageView>
+                        </graphic>
+
+                    </ToggleButton>
+
+                    <!-- POOL VIEW -->
+
+                    <ToggleButton fx:id="poolViewButton"
+                                  text="Pool View"
+                                  toggleGroup="$viewTypeGroup"
+                                  contentDisplay="TOP"
+                                  prefWidth="130"
+                                  prefHeight="82"
+                                  maxWidth="Infinity"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="room-choice">
+
+                        <graphic>
+                            <ImageView fitWidth="32"
+                                       fitHeight="32"
+                                       preserveRatio="true">
+                                <image>
+                                    <Image url="@../../images/icons/pool-view.png"/>
+                                </image>
+                            </ImageView>
+                        </graphic>
+
+                    </ToggleButton>
+
+                </HBox>
+
+            </VBox>
+
+            <!-- ROOM FEATURES -->
+
+            <VBox spacing="12"
+                  styleClass="receptionist-details-card">
+
+                <Label fx:id="featuresTitleLabel"
+                       text="04 · Single Room Features"
+                       styleClass="room-form-section-title"/>
+
+                <!-- SINGLE FEATURES -->
+
+                <VBox fx:id="singleFeatures" spacing="10">
+
+                    <Label text="Bed Type"
+                           styleClass="detail-caption"/>
+
+                    <HBox spacing="10">
+
+                        <ToggleButton fx:id="singleBedButton"
+                                      text="Single Bed"
+                                      selected="true"
+                                      toggleGroup="$bedTypeGroup"
+                                      prefHeight="40"
+                                      maxWidth="Infinity"
+                                      HBox.hgrow="ALWAYS"
+                                      styleClass="room-choice"/>
+
+                        <ToggleButton fx:id="kingBedButton"
+                                      text="King Bed"
+                                      toggleGroup="$bedTypeGroup"
+                                      prefHeight="40"
+                                      maxWidth="Infinity"
+                                      HBox.hgrow="ALWAYS"
+                                      styleClass="room-choice"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- DOUBLE FEATURES -->
+
+                <VBox fx:id="doubleFeatures"
+                      visible="false"
+                      managed="false"
+                      spacing="10">
+
+                    <HBox alignment="CENTER_LEFT"
+                          styleClass="room-feature-row">
+
+                        <Label text="Double Bed Available"
+                               styleClass="room-feature-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <CheckBox fx:id="doubleBedBox"
+                                  styleClass="room-switch"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- SUITE FEATURES -->
+
+                <VBox fx:id="suiteFeatures"
+                      visible="false"
+                      managed="false"
+                      spacing="10">
+
+                    <HBox alignment="CENTER_LEFT"
+                          styleClass="room-feature-row">
+
+                        <Label text="Number of Rooms"
+                               styleClass="room-feature-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <ComboBox fx:id="numberOfRoomsBox"
+                                  prefWidth="100"
+                                  prefHeight="34"
+                                  styleClass="receptionist-input"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT"
+                          styleClass="room-feature-row">
+
+                        <Label text="Living Room"
+                               styleClass="room-feature-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <CheckBox fx:id="livingRoomBox"
+                                  styleClass="room-switch"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT"
+                          styleClass="room-feature-row">
+
+                        <Label text="Dining Area"
+                               styleClass="room-feature-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <CheckBox fx:id="diningAreaBox"
+                                  styleClass="room-switch"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- VIP FEATURES -->
+
+                <VBox fx:id="vipFeatures"
+                      visible="false"
+                      managed="false"
+                      spacing="10">
+
+                    <HBox alignment="CENTER_LEFT"
+                          styleClass="room-feature-row">
+
+                        <Label text="Private Pool / Jacuzzi"
+                               styleClass="room-feature-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <CheckBox fx:id="privatePoolBox"
+                                  styleClass="room-switch"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT"
+                          styleClass="room-feature-row">
+
+                        <Label text="Butler Service"
+                               styleClass="room-feature-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <CheckBox fx:id="butlerServiceBox"
+                                  styleClass="room-switch"/>
+
+                    </HBox>
+
+                    <Label fx:id="butlerNoteLabel"
+                           text=""
+                           wrapText="true"
+                           visible="false"
+                           managed="false"
+                           styleClass="room-form-note"/>
+
+                    <HBox alignment="CENTER_LEFT"
+                          styleClass="room-feature-row">
+
+                        <Label text="VIP Lounge Access"
+                               styleClass="room-feature-label"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <CheckBox fx:id="vipLoungeBox"
+                                  styleClass="room-switch"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </VBox>
+
+            <!-- DESCRIPTION -->
+
+            <VBox fx:id="descriptionSection"
+                  spacing="10"
+                  styleClass="receptionist-details-card">
+
+                <Label text="05 · Description"
+                       styleClass="room-form-section-title"/>
+
+                <TextArea fx:id="descriptionField"
+                          promptText="Describe the room and its amenities..."
+                          prefRowCount="3"
+                          wrapText="true"
+                          styleClass="receptionist-input"/>
+
+            </VBox>
+
+            <!-- VALIDATION MESSAGE -->
+
+            <Label fx:id="messageLabel"
+                   wrapText="true"
+                   style="-fx-text-fill:#B94A48;"/>
+
+            <!-- ACTIONS -->
+
+            <!-- ACTIONS -->
+
+            <HBox spacing="12" alignment="CENTER">
+
+                <Button text="Cancel"
+                        onAction="#handleCancel"
+                        cancelButton="true"
+                        prefHeight="46"
+                        minHeight="46"
+                        prefWidth="200"
+                        maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS"
+                        styleClass="room-form-cancel-button"/>
+
+                <Button fx:id="saveButton"
+                        text="+ Add Room"
+                        onAction="#handleSave"
+                        defaultButton="true"
+                        prefHeight="46"
+                        minHeight="46"
+                        prefWidth="200"
+                        maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS"
+                        styleClass="room-form-save-button"/>
+
+            </HBox>
+
+            <Label text="Exceptional stays. Unforgettable experiences."
+                   maxWidth="Infinity"
+                   alignment="CENTER"
+                   styleClass="room-form-footer"/>
+
+        </VBox>
+
+    </content>
+
+</ScrollPane>
