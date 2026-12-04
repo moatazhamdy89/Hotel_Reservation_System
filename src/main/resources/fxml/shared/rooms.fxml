@@ -1,17 +1,15 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <ScrollPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="gui.controller.receptionist.RoomsController"
+            fx:controller="gui.controller.shared.RoomsController"
             fitToWidth="true"
             fitToHeight="true"
             hbarPolicy="NEVER"
             vbarPolicy="AS_NEEDED"
-            stylesheets="@../../css/receptionist.css"
+            stylesheets="@../../css/shared.css"
             style="-fx-background: #FCF7F3;
                    -fx-background-color: #FCF7F3;">
 
@@ -27,18 +25,34 @@
 
             <!-- PAGE HEADER -->
 
-            <VBox spacing="4">
+            <HBox spacing="12" alignment="CENTER_LEFT">
 
-                <Label text="Rooms"
-                       style="-fx-font-size: 28;
-                              -fx-font-weight: bold;
-                              -fx-text-fill: #14243E;"/>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
 
-                <Label text="Monitor hotel rooms and manage their current status."
-                       style="-fx-text-fill: #687180;
-                              -fx-font-size: 13;"/>
+                    <Label text="Rooms"
+                           style="-fx-font-size: 28;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #14243E;"/>
 
-            </VBox>
+                    <Label fx:id="subtitleLabel"
+                           text="Monitor hotel rooms and manage their current status."
+                           style="-fx-text-fill: #687180;
+                                  -fx-font-size: 13;"/>
+
+                </VBox>
+
+                <!-- ADMIN ADD ROOM BUTTON -->
+
+                <Button fx:id="addRoomButton"
+                        text="+ Add Room"
+                        prefHeight="38"
+                        prefWidth="125"
+                        visible="false"
+                        managed="false"
+                        onAction="#handleAddRoom"
+                        styleClass="receptionist-gold-button"/>
+
+            </HBox>
 
             <!-- SEARCH AND FILTERS -->
 
@@ -138,10 +152,16 @@
                 <GridPane hgap="20" vgap="10">
 
                     <columnConstraints>
+
                         <ColumnConstraints percentWidth="33"/>
+
                         <ColumnConstraints percentWidth="33"/>
+
                         <ColumnConstraints percentWidth="34"/>
+
                     </columnConstraints>
+
+                    <!-- ROOM NUMBER -->
 
                     <VBox spacing="3"
                           GridPane.columnIndex="0"
@@ -156,6 +176,8 @@
 
                     </VBox>
 
+                    <!-- ROOM TYPE -->
+
                     <VBox spacing="3"
                           GridPane.columnIndex="1"
                           GridPane.rowIndex="0">
@@ -168,6 +190,8 @@
                                styleClass="detail-value"/>
 
                     </VBox>
+
+                    <!-- ROOM STATUS -->
 
                     <VBox spacing="3"
                           GridPane.columnIndex="2"
@@ -182,6 +206,8 @@
 
                     </VBox>
 
+                    <!-- MAXIMUM GUESTS -->
+
                     <VBox spacing="3"
                           GridPane.columnIndex="0"
                           GridPane.rowIndex="1">
@@ -195,6 +221,8 @@
 
                     </VBox>
 
+                    <!-- VIEW TYPE -->
+
                     <VBox spacing="3"
                           GridPane.columnIndex="1"
                           GridPane.rowIndex="1">
@@ -207,6 +235,8 @@
                                styleClass="detail-value"/>
 
                     </VBox>
+
+                    <!-- BASE PRICE -->
 
                     <VBox spacing="3"
                           GridPane.columnIndex="2"
@@ -225,7 +255,7 @@
 
                 <Separator/>
 
-                <!-- ROOM STATUS ACTIONS -->
+                <!-- SHARED ROOM STATUS ACTIONS -->
 
                 <HBox spacing="12" alignment="CENTER_LEFT">
 
@@ -246,6 +276,34 @@
                             styleClass="receptionist-secondary-button"/>
 
                 </HBox>
+
+                <!-- ADMIN ROOM ACTIONS -->
+
+                <HBox fx:id="adminActions"
+                      spacing="12"
+                      alignment="CENTER_LEFT"
+                      visible="false"
+                      managed="false">
+
+                    <Button fx:id="editRoomButton"
+                            text="Edit Room"
+                            prefHeight="36"
+                            prefWidth="180"
+                            disable="true"
+                            onAction="#handleEditRoom"
+                            styleClass="receptionist-secondary-button"/>
+
+                    <Button fx:id="deleteRoomButton"
+                            text="Delete Room"
+                            prefHeight="36"
+                            prefWidth="180"
+                            disable="true"
+                            onAction="#handleDeleteRoom"
+                            styleClass="delete-button"/>
+
+                </HBox>
+
+                <!-- STATUS MESSAGE -->
 
                 <Label fx:id="messageLabel"
                        text="Select a room."

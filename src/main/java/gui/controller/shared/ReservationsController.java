@@ -1,10 +1,11 @@
-
-package gui.controller.receptionist;
+package gui.controller.shared;
 
 import com.hotel.enums.ReservationStatus;
-import com.hotel.model.Receptionist;
 import com.hotel.manager.DashboardManager;
 import com.hotel.model.Reservation;
+import com.hotel.model.User;
+
+import gui.utils.CustomAlert;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -16,16 +17,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import gui.util.HotelAlert;
 
 public class ReservationsController {
-
-    public void setReceptionist(Receptionist receptionist) {
-        if (receptionist != null) {
-            welcomeLabel.setText("Welcome, " + receptionist.getFirstName()
-                    + " " + receptionist.getLastName());
-        }
-    }
 
     private final DashboardManager dashboardManager =
             new DashboardManager();
@@ -38,8 +31,22 @@ public class ReservationsController {
                     "dd MMM yyyy", Locale.ENGLISH
             );
 
-
     @FXML private Label welcomeLabel;
+
+    // ==================== USER ====================
+
+    public void setUser(User user) {
+
+        if (user != null) {
+
+            welcomeLabel.setText(
+                    "Welcome, "
+                            + user.getFirstName()
+                            + " "
+                            + user.getLastName()
+            );
+        }
+    }
 
     // ==================== SEARCH AND FILTERS ====================
 
@@ -48,7 +55,6 @@ public class ReservationsController {
     @FXML private DatePicker dateFilter;
     @FXML private Button refreshButton;
     @FXML private Label resultsLabel;
-
 
     // ==================== TABLE ====================
 
@@ -61,7 +67,6 @@ public class ReservationsController {
     @FXML private TableColumn<Reservation, String> checkOutColumn;
     @FXML private TableColumn<Reservation, String> statusColumn;
 
-
     // ==================== DETAILS ====================
 
     @FXML private Label guestNameLabel;
@@ -70,7 +75,6 @@ public class ReservationsController {
     @FXML private Label nightsLabel;
     @FXML private Label depositAmountLabel;
     @FXML private Label depositStatusLabel;
-
 
     // ==================== INITIALIZE ====================
 
@@ -91,7 +95,6 @@ public class ReservationsController {
 
         loadReservations();
     }
-
 
     // ==================== TABLE SETUP ====================
 
@@ -140,7 +143,6 @@ public class ReservationsController {
                 )
         );
 
-
         // Numeric sorting for reservation IDs
 
         idColumn.setComparator((first, second) -> {
@@ -154,7 +156,6 @@ public class ReservationsController {
             return Integer.compare(firstId, secondId);
         });
 
-
         // Chronological sorting for dates
 
         checkInColumn.setComparator(
@@ -164,7 +165,6 @@ public class ReservationsController {
         checkOutColumn.setComparator(
                 (first, second) -> compareDates(first, second)
         );
-
 
         // Reservation status colors
 
@@ -215,14 +215,13 @@ public class ReservationsController {
                         }
 
                         setStyle(
-                                "-fx-text-fill:" + color + ";" +
-                                        "-fx-font-weight:bold;"
+                                "-fx-text-fill:" + color + ";"
+                                        + "-fx-font-weight:bold;"
                         );
                     }
                 }
         );
     }
-
 
     // ==================== FILTERS ====================
 
@@ -256,7 +255,6 @@ public class ReservationsController {
         );
     }
 
-
     private void applyFilters() {
 
         String search = searchField.getText();
@@ -273,7 +271,6 @@ public class ReservationsController {
 
         List<Reservation> filteredReservations =
                 new ArrayList<>();
-
 
         for (Reservation reservation : allReservations) {
 
@@ -293,7 +290,6 @@ public class ReservationsController {
                     reservation.getStatus()
                             .name().replace("_", " ");
 
-
             // Search by reservation ID, guest or room
 
             boolean matchesSearch =
@@ -302,14 +298,12 @@ public class ReservationsController {
                             || guest.contains(search)
                             || room.contains(search);
 
-
             // Filter by reservation status
 
             boolean matchesStatus =
                     selectedStatus == null
                             || selectedStatus.equals("All Statuses")
                             || status.equals(selectedStatus);
-
 
             // Filter by check-in date
 
@@ -319,13 +313,11 @@ public class ReservationsController {
                             reservation.getCheckInDate()
                     );
 
-
             if (matchesSearch && matchesStatus && matchesDate) {
 
                 filteredReservations.add(reservation);
             }
         }
-
 
         reservationsTable.getSelectionModel().clearSelection();
 
@@ -344,7 +336,6 @@ public class ReservationsController {
         showReservationDetails(null);
     }
 
-
     @FXML
     private void clearFilters() {
 
@@ -357,7 +348,6 @@ public class ReservationsController {
         applyFilters();
     }
 
-
     // ==================== LOAD RESERVATIONS ====================
 
     private void loadReservations() {
@@ -366,7 +356,6 @@ public class ReservationsController {
 
             allReservations =
                     dashboardManager.getSortedReservations();
-
 
             applyFilters();
 
@@ -393,18 +382,22 @@ public class ReservationsController {
 
             e.printStackTrace();
 
-            HotelAlert.error("Database Error",
-                    "Could not load reservations. Please check your database connection.");
+            CustomAlert.error(
+                    reservationsTable.getScene() == null
+                            ? null
+                            : reservationsTable.getScene().getWindow(),
+                    "Database Error",
+                    "Could not load reservations. "
+                            + "Please check your database connection."
+            );
         }
     }
-
 
     @FXML
     private void refresh() {
 
         loadReservations();
     }
-
 
     // ==================== RESERVATION DETAILS ====================
 
@@ -442,7 +435,6 @@ public class ReservationsController {
                 reservation.calculateNights() + " Nights"
         );
 
-
         // Display deposit amount
 
         if (reservation.getDepositAmount() == null) {
@@ -459,7 +451,6 @@ public class ReservationsController {
                     )
             );
         }
-
 
         // Display deposit status
 
@@ -481,7 +472,6 @@ public class ReservationsController {
         }
     }
 
-
     // ==================== HELPERS ====================
 
     private String getGuestName(Reservation reservation) {
@@ -491,7 +481,6 @@ public class ReservationsController {
                 + reservation.getGuest().getLastName();
     }
 
-
     private String formatDate(LocalDate date) {
 
         if (date == null) {
@@ -500,7 +489,6 @@ public class ReservationsController {
 
         return date.format(dateFormatter);
     }
-
 
     private int compareDates(String first, String second) {
 
