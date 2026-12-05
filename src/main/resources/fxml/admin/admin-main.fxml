@@ -1,20 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="gui.controller.admin.AdminMainController"
             prefWidth="1050"
             prefHeight="650"
             stylesheets="@../../css/admin.css"
             style="-fx-background-color:#FCF7F3;">
 
-    <!-- ==================== SIDEBAR ==================== -->
+    <!-- SIDEBAR -->
 
     <left>
-
         <VBox prefWidth="210"
               minWidth="210"
               maxWidth="210"
@@ -22,17 +24,12 @@
               styleClass="admin-sidebar">
 
             <padding>
-                <Insets top="15"
-                        bottom="20"
-                        left="8"
-                        right="8"/>
+                <Insets top="15" bottom="20" left="8" right="8"/>
             </padding>
-
 
             <!-- HOTEL LOGO -->
 
-            <VBox alignment="CENTER"
-                  spacing="2">
+            <VBox alignment="CENTER" spacing="2">
 
                 <ImageView fitWidth="220"
                            fitHeight="200"
@@ -54,8 +51,7 @@
 
             </VBox>
 
-
-            <!-- ==================== NAVIGATION ==================== -->
+            <!-- NAVIGATION -->
 
             <ScrollPane fitToWidth="true"
                         hbarPolicy="NEVER"
@@ -65,9 +61,7 @@
                         styleClass="admin-nav-scroll">
 
                 <content>
-
                     <VBox spacing="8">
-
 
                         <!-- DASHBOARD -->
 
@@ -80,22 +74,15 @@
                                 styleClass="admin-nav-button">
 
                             <graphic>
-
                                 <ImageView fitWidth="22"
                                            fitHeight="22"
-                                           preserveRatio="true"
-                                           smooth="true">
-
+                                           preserveRatio="true">
                                     <image>
                                         <Image url="@../../images/icons/dashboard.png"/>
                                     </image>
-
                                 </ImageView>
-
                             </graphic>
-
                         </Button>
-
 
                         <!-- ROOMS -->
 
@@ -108,22 +95,15 @@
                                 styleClass="admin-nav-active">
 
                             <graphic>
-
                                 <ImageView fitWidth="22"
                                            fitHeight="22"
-                                           preserveRatio="true"
-                                           smooth="true">
-
+                                           preserveRatio="true">
                                     <image>
                                         <Image url="@../../images/icons/room1-active.png"/>
                                     </image>
-
                                 </ImageView>
-
                             </graphic>
-
                         </Button>
-
 
                         <!-- RESERVATIONS -->
 
@@ -133,25 +113,19 @@
                                 prefHeight="43"
                                 minHeight="43"
                                 maxWidth="Infinity"
+
                                 styleClass="admin-nav-button">
 
                             <graphic>
-
                                 <ImageView fitWidth="22"
                                            fitHeight="22"
-                                           preserveRatio="true"
-                                           smooth="true">
-
+                                           preserveRatio="true">
                                     <image>
                                         <Image url="@../../images/icons/reservations.png"/>
                                     </image>
-
                                 </ImageView>
-
                             </graphic>
-
                         </Button>
-
 
                         <!-- INVOICES -->
 
@@ -164,22 +138,25 @@
                                 styleClass="admin-nav-button">
 
                             <graphic>
-
                                 <ImageView fitWidth="22"
                                            fitHeight="22"
-                                           preserveRatio="true"
-                                           smooth="true">
-
+                                           preserveRatio="true">
                                     <image>
                                         <Image url="@../../images/icons/invoice1.png"/>
                                     </image>
-
                                 </ImageView>
-
                             </graphic>
-
                         </Button>
 
+                        <!-- SERVICES -->
+
+                        <Button fx:id="servicesButton"
+                                text="Services"
+                                onAction="#openServices"
+                                prefHeight="43"
+                                minHeight="43"
+                                maxWidth="Infinity"
+                                styleClass="admin-nav-button"/>
 
                         <!-- USERS -->
 
@@ -192,22 +169,15 @@
                                 styleClass="admin-nav-button">
 
                             <graphic>
-
                                 <ImageView fitWidth="22"
                                            fitHeight="22"
-                                           preserveRatio="true"
-                                           smooth="true">
-
+                                           preserveRatio="true">
                                     <image>
                                         <Image url="@../../images/icons/guests.png"/>
                                     </image>
-
                                 </ImageView>
-
                             </graphic>
-
                         </Button>
-
 
                         <!-- STAFF REGISTRATION -->
 
@@ -220,22 +190,15 @@
                                 styleClass="admin-nav-button">
 
                             <graphic>
-
                                 <ImageView fitWidth="22"
                                            fitHeight="22"
-                                           preserveRatio="true"
-                                           smooth="true">
-
+                                           preserveRatio="true">
                                     <image>
                                         <Image url="@../../images/icons/staff-registration.png"/>
                                     </image>
-
                                 </ImageView>
-
                             </graphic>
-
                         </Button>
-
 
                         <!-- HOTEL REVIEWS -->
 
@@ -244,26 +207,20 @@
                                 onAction="#openReviews"
                                 prefHeight="43"
                                 minHeight="43"
+
                                 maxWidth="Infinity"
                                 styleClass="admin-nav-button">
 
                             <graphic>
-
                                 <ImageView fitWidth="22"
                                            fitHeight="22"
-                                           preserveRatio="true"
-                                           smooth="true">
-
+                                           preserveRatio="true">
                                     <image>
                                         <Image url="@../../images/icons/reviews.png"/>
                                     </image>
-
                                 </ImageView>
-
                             </graphic>
-
                         </Button>
-
 
                         <!-- MY PROFILE -->
 
@@ -276,33 +233,23 @@
                                 styleClass="admin-nav-button">
 
                             <graphic>
-
                                 <ImageView fitWidth="22"
                                            fitHeight="22"
-                                           preserveRatio="true"
-                                           smooth="true">
-
+                                           preserveRatio="true">
                                     <image>
                                         <Image url="@../../images/icons/my-profile.png"/>
                                     </image>
-
                                 </ImageView>
-
                             </graphic>
-
                         </Button>
 
                     </VBox>
-
                 </content>
-
             </ScrollPane>
-
 
             <Separator/>
 
-
-            <!-- ==================== LOGOUT ==================== -->
+            <!-- LOGOUT -->
 
             <Button text="Logout"
                     onAction="#logout"
@@ -312,34 +259,24 @@
                     styleClass="admin-nav-button">
 
                 <graphic>
-
                     <ImageView fitWidth="22"
                                fitHeight="22"
-                               preserveRatio="true"
-                               smooth="true">
-
+                               preserveRatio="true">
                         <image>
                             <Image url="@../../images/icons/logout.png"/>
                         </image>
-
                     </ImageView>
-
                 </graphic>
-
             </Button>
 
         </VBox>
-
     </left>
 
-
-    <!-- ==================== MAIN CONTENT ==================== -->
+    <!-- MAIN CONTENT -->
 
     <center>
-
         <StackPane fx:id="contentArea"
                    styleClass="admin-content-area"/>
-
     </center>
 
 </BorderPane>

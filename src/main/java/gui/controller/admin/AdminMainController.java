@@ -4,9 +4,10 @@ import com.hotel.model.Admin;
 
 import gui.controller.shared.RoomsController;
 import gui.controller.shared.ReservationsController;
+import gui.controller.shared.InvoicesController;
 import gui.navigation.SceneManager;
 import gui.utils.CustomAlert;
-import gui.controller.shared.InvoicesController;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -22,179 +23,133 @@ import java.net.URL;
 public class AdminMainController {
 
     private SceneManager sceneManager;
-
     private Admin currentAdmin;
 
     @FXML private StackPane contentArea;
 
-    // ==================== SIDEBAR BUTTONS ====================
-
+    // SIDEBAR BUTTONS
     @FXML private Button dashboardButton;
     @FXML private Button roomsButton;
     @FXML private Button reservationsButton;
     @FXML private Button invoicesButton;
+    @FXML private Button servicesButton;
     @FXML private Button usersButton;
     @FXML private Button staffButton;
     @FXML private Button reviewsButton;
     @FXML private Button profileButton;
 
-    // ==================== INITIALIZATION ====================
+    // INITIALIZATION
 
     public void setSceneManager(SceneManager sceneManager) {
-
         this.sceneManager = sceneManager;
     }
 
     public void setAdmin(Admin admin) {
-
         this.currentAdmin = admin;
-
         openRooms();
     }
 
-    // ==================== DASHBOARD ====================
+    // DASHBOARD
 
     @FXML
     private void openDashboard() {
-
-        loadPage(
-                "/fxml/admin/dashboard.fxml",
-                dashboardButton
-        );
+        loadPage("/fxml/admin/dashboard.fxml", dashboardButton);
     }
 
-    // ==================== SHARED ROOMS ====================
+    // ROOMS
 
     @FXML
     private void openRooms() {
-
-        loadPage(
-                "/fxml/shared/rooms.fxml",
-                roomsButton
-        );
+        loadPage("/fxml/shared/rooms.fxml", roomsButton);
     }
 
-    // ==================== SHARED RESERVATIONS ====================
+    // RESERVATIONS
 
     @FXML
     private void openReservations() {
-
-        loadPage(
-                "/fxml/shared/reservations.fxml",
-                reservationsButton
-        );
+        loadPage("/fxml/shared/reservations.fxml", reservationsButton);
     }
 
-    // ==================== INVOICES ====================
+    // INVOICES
 
     @FXML
     private void openInvoices() {
-
         loadPage("/fxml/shared/invoices.fxml", invoicesButton);
     }
 
-    // ==================== USERS ====================
+    // SERVICES
+
+    @FXML
+    private void openServices() {
+        loadPage("/fxml/admin/services.fxml", servicesButton);
+    }
+
+    // USERS
 
     @FXML
     private void openUsers() {
-
-        loadPage(
-                "/fxml/admin/users.fxml",
-                usersButton
-        );
+        loadPage("/fxml/admin/users.fxml", usersButton);
     }
 
-    // ==================== STAFF REGISTRATION ====================
+    // STAFF REGISTRATION
 
     @FXML
     private void openStaffRegistration() {
-
-        loadPage(
-                "/fxml/admin/staff-registration.fxml",
-                staffButton
-        );
+        loadPage("/fxml/admin/register-admin.fxml", staffButton);
     }
 
-    // ==================== HOTEL REVIEWS ====================
+    // HOTEL REVIEWS
 
     @FXML
     private void openReviews() {
-
-        loadPage(
-                "/fxml/admin/reviews.fxml",
-                reviewsButton
-        );
+        loadPage("/fxml/admin/reviews.fxml", reviewsButton);
     }
 
-    // ==================== MY PROFILE ====================
+    // MY PROFILE
 
     @FXML
     private void openProfile() {
-
-        loadPage(
-                "/fxml/admin/profile.fxml",
-                profileButton
-        );
+        loadPage("/fxml/admin/profile.fxml", profileButton);
     }
 
-    // ==================== LOAD PAGE ====================
+    // LOAD PAGE
 
-    private void loadPage(
-            String path,
-            Button selectedButton) {
+    private void loadPage(String path, Button selectedButton) {
 
         try {
-
             URL location = getClass().getResource(path);
 
-            // Temporary placeholder for unfinished pages.
-
             if (location == null) {
-
                 Label placeholder = new Label(
-                        selectedButton.getText()
-                                + " - Coming Soon"
+                        selectedButton.getText() + " - Coming Soon"
                 );
 
-                placeholder.getStyleClass().add(
-                        "admin-placeholder"
-                );
-
-                contentArea.getChildren().setAll(
-                        placeholder
-                );
+                placeholder.getStyleClass().add("admin-placeholder");
+                contentArea.getChildren().setAll(placeholder);
 
                 setActiveButton(selectedButton);
-
                 return;
             }
 
-            FXMLLoader loader =
-                    new FXMLLoader(location);
-
+            FXMLLoader loader = new FXMLLoader(location);
             Parent page = loader.load();
 
             Object controller = loader.getController();
 
-            // Shared Rooms
-
             if (controller instanceof RoomsController roomsController) {
-
                 roomsController.setAdmin(currentAdmin);
 
-                // Shared Reservations
-
             } else if (controller instanceof ReservationsController reservationsController) {
-
                 reservationsController.setUser(currentAdmin);
-            }
-            else if (controller instanceof InvoicesController) {
 
-                ((InvoicesController) controller).setUser(currentAdmin);
+            } else if (controller instanceof InvoicesController invoicesController) {
+                invoicesController.setUser(currentAdmin);
+
+            } else if (controller instanceof RegisterAdminController registerController) {
+                registerController.setCurrentAdmin(currentAdmin);
             }
 
             contentArea.getChildren().setAll(page);
-
             setActiveButton(selectedButton);
 
         } catch (IOException e) {
@@ -202,6 +157,7 @@ public class AdminMainController {
             e.printStackTrace();
 
             CustomAlert.error(
+
                     contentArea.getScene() == null
                             ? null
                             : contentArea.getScene().getWindow(),
@@ -211,16 +167,16 @@ public class AdminMainController {
         }
     }
 
-    // ==================== ACTIVE SIDEBAR BUTTON ====================
+    // ACTIVE SIDEBAR BUTTON
 
     private void setActiveButton(Button selectedButton) {
 
         Button[] buttons = {
-
                 dashboardButton,
                 roomsButton,
                 reservationsButton,
                 invoicesButton,
+                servicesButton,
                 usersButton,
                 staffButton,
                 reviewsButton,
@@ -228,11 +184,11 @@ public class AdminMainController {
         };
 
         String[] normalIcons = {
-
                 "dashboard.png",
                 "room1.png",
                 "reservations.png",
                 "invoice1.png",
+                "",
                 "guests.png",
                 "staff-registration.png",
                 "reviews.png",
@@ -240,11 +196,11 @@ public class AdminMainController {
         };
 
         String[] activeIcons = {
-
                 "dashboard-active.png",
                 "rooms-active.png",
                 "reservations-active.png",
                 "invoices-active.png",
+                "",
                 "guests-active.png",
                 "staff-registration-active.png",
                 "reviews-active.png",
@@ -263,47 +219,31 @@ public class AdminMainController {
             boolean active = button == selectedButton;
 
             if (active) {
-
-                button.getStyleClass().add(
-                        "admin-nav-active"
-                );
-
+                button.getStyleClass().add("admin-nav-active");
             } else {
-
-                button.getStyleClass().add(
-                        "admin-nav-button"
-                );
+                button.getStyleClass().add("admin-nav-button");
             }
 
-            String iconName;
+            String iconName = active
+                    ? activeIcons[i]
+                    : normalIcons[i];
 
-            if (active) {
-
-                iconName = activeIcons[i];
-
-            } else {
-
-                iconName = normalIcons[i];
+            // Services has no icon yet
+            if (iconName.isEmpty()) {
+                button.setGraphic(null);
+                continue;
             }
 
-            String iconPath =
-                    "/images/icons/" + iconName;
-
-            URL iconURL =
-                    getClass().getResource(iconPath);
+            String iconPath = "/images/icons/" + iconName;
+            URL iconURL = getClass().getResource(iconPath);
 
             if (iconURL != null) {
 
-                Image image = new Image(
-                        iconURL.toExternalForm()
-                );
-
-                ImageView imageView =
-                        new ImageView(image);
+                Image image = new Image(iconURL.toExternalForm());
+                ImageView imageView = new ImageView(image);
 
                 imageView.setFitWidth(22);
                 imageView.setFitHeight(22);
-
                 imageView.setPreserveRatio(true);
                 imageView.setSmooth(true);
 
@@ -313,14 +253,12 @@ public class AdminMainController {
 
                 button.setGraphic(null);
 
-                System.err.println(
-                        "Icon not found: " + iconPath
-                );
+                System.err.println("Icon not found: " + iconPath);
             }
         }
     }
 
-    // ==================== LOGOUT ====================
+    // LOGOUT
 
     @FXML
     private void logout() {
@@ -339,12 +277,10 @@ public class AdminMainController {
         if (confirmed) {
 
             if (currentAdmin != null) {
-
                 currentAdmin.logout();
             }
 
             sceneManager.logout();
-
             currentAdmin = null;
         }
     }

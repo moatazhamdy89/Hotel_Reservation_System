@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="gui.controller.admin.ReviewsController"
+      spacing="20"
+      style="-fx-background-color: #faf5e9;">
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <!-- Page Title -->
+
+    <VBox spacing="5">
+
+        <Label text="Guest Reviews"
+               style="-fx-font-size: 28px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #14263b;"/>
+
+        <Label text="View and manage guest feedback"
+               style="-fx-font-size: 13px;
+                      -fx-text-fill: #777777;"/>
+
+    </VBox>
+
+    <!-- Search and Filter -->
+
+    <HBox spacing="15" alignment="CENTER_LEFT">
+
+        <TextField fx:id="searchField"
+                   promptText="Search guest..."
+                   prefHeight="40"
+                   HBox.hgrow="ALWAYS"
+                   style="-fx-background-color: white;
+                          -fx-background-radius: 8;
+                          -fx-border-color: #ddd5c5;
+                          -fx-border-radius: 8;"/>
+
+        <ComboBox fx:id="ratingFilter"
+                  promptText="All Ratings"
+                  prefWidth="160"
+                  prefHeight="40"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 8;
+                         -fx-border-color: #ddd5c5;
+                         -fx-border-radius: 8;"/>
+
+    </HBox>
+
+    <!-- Reviews Table -->
+
+    <TableView fx:id="reviewsTable"
+               VBox.vgrow="ALWAYS"
+               style="-fx-background-color: white;
+                      -fx-background-radius: 10;
+                      -fx-border-color: #ddd5c5;
+                      -fx-border-radius: 10;">
+
+        <columns>
+
+            <TableColumn fx:id="guestNameColumn"
+                         text="Guest Name"
+                         prefWidth="180"/>
+
+            <TableColumn fx:id="ratingColumn"
+                         text="Rating"
+                         prefWidth="100"/>
+
+            <TableColumn fx:id="commentColumn"
+                         text="Comment"
+                         prefWidth="350"/>
+
+            <TableColumn fx:id="dateColumn"
+                         text="Date"
+                         prefWidth="150"/>
+
+        </columns>
+
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+
+        <placeholder>
+            <Label text="No reviews available"/>
+        </placeholder>
+
+    </TableView>
+
+</VBox>
