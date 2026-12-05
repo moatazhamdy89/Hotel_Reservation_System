@@ -9,6 +9,7 @@ public class ProfileController {
 
     // Profile Header
 
+    @FXML private Label initialsLabel;
     @FXML private Label headerName;
     @FXML private Label headerRole;
     @FXML private Label headerId;
@@ -42,11 +43,17 @@ public class ProfileController {
             return;
         }
 
-        String name = receptionist.getFirstName()
-                + " " + receptionist.getLastName();
+        String firstName = receptionist.getFirstName();
+        String lastName = receptionist.getLastName();
+
+        String name = firstName + " " + lastName;
 
 
         // Profile Header
+
+        initialsLabel.setText(
+                getInitials(firstName, lastName)
+        );
 
         headerName.setText(name);
 
@@ -100,5 +107,19 @@ public class ProfileController {
         shift.setText(
                 receptionist.getShift()
         );
+    }
+
+
+    private String getInitials(String firstName, String lastName) {
+
+        String first = firstName.trim();
+        String last = lastName.trim();
+
+        if (first.isEmpty() || last.isEmpty()) {
+            return "";
+        }
+
+        return (first.substring(0, 1)
+                + last.substring(0, 1)).toUpperCase();
     }
 }
