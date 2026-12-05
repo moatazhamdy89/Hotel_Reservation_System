@@ -24,20 +24,20 @@ public class MyProfileGUI {
             throw new IllegalArgumentException("Please log in first.");
         }
 
-        VBox page = new VBox(22);
+        VBox page = new VBox(13);
 
-        page.setPadding(new Insets(28));
+        page.setPadding(new Insets(18, 25, 18, 25));
         page.setStyle("-fx-background-color: " + CREAM + ";");
 
-        // Page Header
+        // PAGE HEADER
 
         page.getChildren().addAll(
-                label("My Profile", 30, NAVY, true),
+                label("My Profile", 27, NAVY, true),
                 label("Manage your guest experience at Elite Hotel.",
-                        14, "#666666", false)
+                        13, "#666666", false)
         );
 
-        // Guest Identity
+        // GUEST IDENTITY
 
         String name = guest.getFirstName() + " "
                 + guest.getLastName();
@@ -46,37 +46,37 @@ public class MyProfileGUI {
                 + initial(guest.getLastName());
 
         StackPane avatar = new StackPane(
-                label(initials, 28, NAVY, true)
+                label(initials, 25, NAVY, true)
         );
 
-        avatar.setMinSize(78, 78);
-        avatar.setMaxSize(78, 78);
+        avatar.setMinSize(68, 68);
+        avatar.setMaxSize(68, 68);
 
         avatar.setStyle(
                 "-fx-background-color: " + GOLD + ";"
                         + "-fx-background-radius: 50;"
         );
 
-        VBox identity = new VBox(6,
-                label("ELITE HOTEL • GUEST", 12, GOLD, true),
-                label(name, 25, "white", true),
+        VBox identity = new VBox(4,
+                label("ELITE HOTEL • GUEST", 11, GOLD, true),
+                label(name, 22, "white", true),
                 label("Guest #" + guest.getUserID(),
-                        14, "#D8DFEB", false)
+                        13, "#D8DFEB", false)
         );
 
-        HBox hero = new HBox(20, avatar, identity);
+        HBox hero = new HBox(17, avatar, identity);
 
         hero.setAlignment(Pos.CENTER_LEFT);
-        hero.setPadding(new Insets(25));
+        hero.setPadding(new Insets(17, 22, 17, 22));
 
         hero.setStyle(
                 "-fx-background-color: " + NAVY + ";"
-                        + "-fx-background-radius: 16;"
+                        + "-fx-background-radius: 14;"
         );
 
         page.getChildren().add(hero);
 
-        // Personal Information
+        // PERSONAL INFORMATION
 
         VBox personal = card("Personal Information");
 
@@ -88,7 +88,7 @@ public class MyProfileGUI {
                 field("Nationality", guest.getNationality())
         );
 
-        // Contact Information
+        // CONTACT INFORMATION
 
         VBox contact = card("Contact Information");
 
@@ -98,27 +98,26 @@ public class MyProfileGUI {
                 field("Account type", guest.getRole())
         );
 
-        HBox details = new HBox(18, personal, contact);
+        // DETAILS
 
-        for (VBox box : new VBox[]{personal, contact}) {
+        HBox details = new HBox(15, personal, contact);
 
-            box.setMinWidth(0);
-            box.setPrefWidth(0);
-            box.setMaxWidth(Double.MAX_VALUE);
+        details.setAlignment(Pos.TOP_LEFT);
+        details.setFillHeight(false);
 
-            HBox.setHgrow(box, Priority.ALWAYS);
-        }
+        personal.setMinWidth(0);
+        contact.setMinWidth(0);
+
+        HBox.setHgrow(personal, Priority.ALWAYS);
+        HBox.setHgrow(contact, Priority.ALWAYS);
 
         page.getChildren().add(details);
 
-        // Loyalty Program
+        // LOYALTY PROGRAM
 
         VBox loyalty = card("Elite Loyalty Program");
 
         try {
-
-            // Shared primary key: guest_id.
-            // Avoid accessing a detached lazy association.
 
             LoyaltyProgram program = new HibernateRepository()
                     .findById(LoyaltyProgram.class, guest.getUserID());
@@ -153,12 +152,13 @@ public class MyProfileGUI {
 
                 loyalty.getChildren().add(stats);
 
-                // Membership Progress
+                // MEMBERSHIP PROGRESS
 
                 int target = points < 100 ? 100 : 300;
 
                 ProgressBar progress = new ProgressBar(
-                        Math.max(0, Math.min(1, (double) points / target))
+                        Math.max(0, Math.min(1,
+                                (double) points / target))
                 );
 
                 progress.setMaxWidth(Double.MAX_VALUE);
@@ -188,22 +188,24 @@ public class MyProfileGUI {
 
         page.getChildren().add(loyalty);
 
-        // Scroll Pane
+        // SCROLL PANE
 
         ScrollPane scroll = new ScrollPane(page);
 
         scroll.setFitToWidth(true);
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
 
         scroll.setStyle(
                 "-fx-background: " + CREAM + ";"
                         + "-fx-background-color: " + CREAM + ";"
+                        + "-fx-background-insets: 0;"
         );
 
         return scroll;
     }
 
-    // Get Name Initial
+    // GET NAME INITIAL
 
     private String initial(String value) {
 
@@ -213,7 +215,7 @@ public class MyProfileGUI {
                 .toUpperCase(java.util.Locale.ROOT);
     }
 
-    // Create Label
+    // CREATE LABEL
 
     private Label label(String value, int size,
                         String color, boolean bold) {
@@ -225,7 +227,8 @@ public class MyProfileGUI {
         label.setWrapText(true);
 
         label.setStyle(
-                "-fx-font-size: " + size + "px;"
+                "-fx-font-family: 'Segoe UI';"
+                        + "-fx-font-size: " + size + "px;"
                         + "-fx-text-fill: " + color + ";"
                         + "-fx-font-weight: "
                         + (bold ? "bold" : "normal") + ";"
@@ -234,15 +237,15 @@ public class MyProfileGUI {
         return label;
     }
 
-    // Create Information Card
+    // CREATE INFORMATION CARD
 
     private VBox card(String title) {
 
-        VBox box = new VBox(15,
-                label(title, 20, NAVY, true)
+        VBox box = new VBox(10,
+                label(title, 18, NAVY, true)
         );
 
-        box.setPadding(new Insets(22));
+        box.setPadding(new Insets(17));
 
         box.setStyle(
                 "-fx-background-color: white;"
@@ -254,16 +257,16 @@ public class MyProfileGUI {
         return box;
     }
 
-    // Create Information Field
+    // CREATE INFORMATION FIELD
 
     private VBox field(String title, String value) {
 
-        VBox box = new VBox(5,
-                label(title, 12, "#777777", false),
-                label(value, 15, NAVY, true)
+        VBox box = new VBox(3,
+                label(title, 11, "#777777", false),
+                label(value, 14, NAVY, true)
         );
 
-        box.setPadding(new Insets(0, 0, 9, 0));
+        box.setPadding(new Insets(0, 0, 6, 0));
 
         box.setStyle(
                 "-fx-border-color: transparent transparent #EFEAE2 transparent;"
@@ -272,16 +275,16 @@ public class MyProfileGUI {
         return box;
     }
 
-    // Create Loyalty Statistics Card
+    // CREATE LOYALTY STATISTICS CARD
 
     private VBox stat(String title, String value) {
 
-        VBox box = new VBox(8,
-                label(title, 13, "#D8DFEB", false),
-                label(value, 22, GOLD, true)
+        VBox box = new VBox(6,
+                label(title, 12, "#D8DFEB", false),
+                label(value, 20, GOLD, true)
         );
 
-        box.setPadding(new Insets(16));
+        box.setPadding(new Insets(13));
 
         box.setMinWidth(0);
         box.setPrefWidth(0);
