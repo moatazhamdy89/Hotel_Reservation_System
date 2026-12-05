@@ -1,0 +1,467 @@
+@import "shared.css";
+
+/* =========================================
+   ELITE HOTEL - ADMIN STYLESHEET
+   ========================================= */
+
+@import "shared.css";
+
+
+/* ==================== SIDEBAR ==================== */
+
+.admin-sidebar {
+    -fx-background-color: #102344;
+}
+
+.admin-role-label {
+    -fx-text-fill: #E6B75C;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+
+/* ==================== NAVIGATION BUTTONS ==================== */
+
+.admin-nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-font-weight: normal;
+
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 12px 0 14px;
+
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+
+    -fx-cursor: hand;
+
+    -fx-content-display: LEFT;
+    -fx-graphic-text-gap: 12px;
+}
+
+.admin-nav-button:hover {
+    -fx-background-color: #263C5D;
+    -fx-text-fill: white;
+    -fx-content-display: LEFT;
+}
+
+.admin-nav-button:pressed {
+    -fx-background-color: #0B192F;
+    -fx-text-fill: white;
+    -fx-content-display: LEFT;
+}
+
+
+/* ==================== ACTIVE BUTTON ==================== */
+
+.admin-nav-active {
+
+    -fx-background-color: linear-gradient(
+            to bottom,
+            #F8D992,
+            #D69B39
+    );
+
+    -fx-text-fill: #102344;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 12px 0 14px;
+
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+
+    -fx-cursor: hand;
+
+    -fx-content-display: LEFT;
+    -fx-graphic-text-gap: 12px;
+}
+
+.admin-nav-active:hover {
+    -fx-background-color: #E6B75C;
+    -fx-text-fill: #102344;
+    -fx-content-display: LEFT;
+}
+
+.admin-nav-active:pressed {
+    -fx-background-color: #D69B39;
+    -fx-text-fill: #102344;
+    -fx-content-display: LEFT;
+}
+
+
+/* ==================== SIDEBAR SCROLL PANE ==================== */
+
+.admin-nav-scroll {
+    -fx-background-color: transparent;
+    -fx-background: #102344;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+
+.admin-nav-scroll > .viewport {
+    -fx-background-color: #102344;
+}
+
+.admin-nav-scroll > .corner {
+    -fx-background-color: transparent;
+}
+
+
+/* ==================== SIDEBAR SCROLL BAR ==================== */
+
+.admin-nav-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 5px;
+    -fx-padding: 0;
+}
+
+.admin-nav-scroll .scroll-bar .track {
+    -fx-background-color: transparent;
+}
+
+.admin-nav-scroll .scroll-bar .thumb {
+    -fx-background-color: #B68A35;
+    -fx-background-radius: 10px;
+}
+
+.admin-nav-scroll .scroll-bar .thumb:hover {
+    -fx-background-color: #E6B75C;
+}
+
+.admin-nav-scroll .increment-button,
+.admin-nav-scroll .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.admin-nav-scroll .increment-arrow,
+.admin-nav-scroll .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+
+/* ==================== SIDEBAR SEPARATOR ==================== */
+
+.admin-sidebar .separator .line {
+    -fx-border-color: #46536B;
+    -fx-border-width: 1px 0 0 0;
+}
+
+
+/* ==================== MAIN CONTENT ==================== */
+
+.admin-content-area {
+    -fx-background-color: #FCF7F3;
+}
+
+
+/* ==================== TEMPORARY PLACEHOLDER ==================== */
+
+.admin-placeholder {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+
+/* ==================== DASHBOARD ==================== */
+
+.dashboard-scroll {
+    -fx-background-color: #FCF7F3;
+    -fx-background: #FCF7F3;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.dashboard-scroll > .viewport {
+    -fx-background-color: #FCF7F3;
+}
+
+.dashboard-page {
+    -fx-background-color: #FCF7F3;
+    -fx-font-family: "Segoe UI";
+}
+
+
+/* ==================== DASHBOARD HEADER ==================== */
+
+.dashboard-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #14243E;
+}
+
+.dashboard-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #687180;
+}
+
+.dashboard-section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #14243E;
+}
+
+
+/* ==================== MAIN KPI CARDS ==================== */
+
+.dashboard-main-card {
+    -fx-background-color: #102344;
+    -fx-background-radius: 12px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 12px 20px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.dashboard-main-card:hover {
+    -fx-background-color: #182F50;
+    -fx-border-color: #E6B75C;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(16,35,68,0.18),
+            10, 0.1, 0, 3
+    );
+}
+
+.dashboard-main-caption {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.dashboard-main-value {
+    -fx-text-fill: #F8D992;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.dashboard-main-note {
+    -fx-text-fill: #D5DCE6;
+    -fx-font-size: 12px;
+}
+
+
+/* ==================== DAILY KPI CARDS ==================== */
+
+.dashboard-daily-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+
+    -fx-border-color: #DED5C5;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+
+    -fx-padding: 12px 15px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.dashboard-daily-card:hover {
+    -fx-background-color: #FFFCF6;
+    -fx-border-color: #E6B75C;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(16,35,68,0.10),
+            10, 0.1, 0, 3
+    );
+}
+
+.dashboard-daily-value {
+    -fx-text-fill: #102344;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+
+/* ==================== CHARTS ==================== */
+
+.dashboard-page .chart {
+    -fx-background-color: transparent;
+    -fx-padding: 5;
+}
+
+.dashboard-page .chart-content {
+    -fx-padding: 5;
+}
+
+.dashboard-page .chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.dashboard-page .chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 8;
+}
+
+.dashboard-page .chart-legend-item {
+    -fx-text-fill: #102344;
+    -fx-font-size: 11px;
+}
+
+.dashboard-page .axis {
+    -fx-tick-label-fill: #687180;
+    -fx-tick-label-font-size: 11px;
+}
+
+.dashboard-page .axis-label {
+    -fx-text-fill: #102344;
+}
+
+.dashboard-page .chart-horizontal-grid-lines {
+    -fx-stroke: #E7E0D6;
+    -fx-stroke-dash-array: 4 4;
+}
+
+.dashboard-page .chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+
+/* ==================== PIE CHART ==================== */
+
+/* Occupied */
+
+.dashboard-page .default-color0.chart-pie,
+.dashboard-page .default-color0.chart-pie-symbol {
+    -fx-pie-color: #2878B5;
+    -fx-background-color: #2878B5;
+}
+
+/* Available */
+
+.dashboard-page .default-color1.chart-pie,
+.dashboard-page .default-color1.chart-pie-symbol {
+    -fx-pie-color: #278050;
+    -fx-background-color: #278050;
+}
+
+/* Under Cleaning */
+
+.dashboard-page .default-color2.chart-pie,
+.dashboard-page .default-color2.chart-pie-symbol {
+    -fx-pie-color: #E6B75C;
+    -fx-background-color: #E6B75C;
+}
+
+/* Maintenance */
+
+.dashboard-page .default-color3.chart-pie,
+.dashboard-page .default-color3.chart-pie-symbol {
+    -fx-pie-color: #B94A48;
+    -fx-background-color: #B94A48;
+}
+
+.dashboard-page .chart-pie {
+    -fx-border-color: white;
+    -fx-border-width: 1.5;
+}
+
+
+/* ==================== BAR CHART ==================== */
+
+/* Total Rooms */
+
+.dashboard-page .default-color0.chart-bar {
+    -fx-bar-fill: #102344;
+}
+
+/* Occupied Rooms */
+
+.dashboard-page .default-color1.chart-bar {
+    -fx-bar-fill: #E6B75C;
+}
+
+.dashboard-page .chart-bar {
+    -fx-background-radius: 4 4 0 0;
+}
+
+.dashboard-page .default-color0.bar-legend-symbol {
+    -fx-background-color: #102344;
+}
+
+.dashboard-page .default-color1.bar-legend-symbol {
+    -fx-background-color: #E6B75C;
+}
+
+
+/* ==================== LINE CHART ==================== */
+
+.dashboard-page .default-color0.chart-series-line {
+    -fx-stroke: #B17B25;
+    -fx-stroke-width: 2.5px;
+}
+
+.dashboard-page .default-color0.chart-line-symbol {
+    -fx-background-color: #102344, white;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 6px;
+    -fx-padding: 5px;
+}
+
+
+/* ==================== DASHBOARD SCROLLBAR ==================== */
+
+.dashboard-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 7;
+}
+
+.dashboard-scroll .scroll-bar .track {
+    -fx-background-color: transparent;
+}
+
+.dashboard-scroll .scroll-bar .thumb {
+    -fx-background-color: #D6B477;
+    -fx-background-radius: 10;
+}
+
+.dashboard-scroll .scroll-bar .thumb:hover {
+    -fx-background-color: #B17B25;
+}
+
+.dashboard-scroll .increment-button,
+.dashboard-scroll .decrement-button,
+.dashboard-scroll .increment-arrow,
+.dashboard-scroll .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+
+/* ==================== CHART INTERACTION ==================== */
+
+.dashboard-interactive-chart-item {
+    -fx-cursor: hand;
+}
+
+.dashboard-interactive-chart-item:hover {
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(16,35,68,0.28),
+            9, 0.2, 0, 1
+    );
+
+    -fx-opacity: 0.85;
+}
+
+.tooltip.dashboard-chart-tooltip {
+    -fx-background-color: #102344;
+    -fx-text-fill: #F8D992;
+    -fx-font-size: 12px;
+    -fx-padding: 10px 14px;
+    -fx-background-radius: 8px;
+    -fx-border-color: #E6B75C;
+    -fx-border-radius: 8px;
+}

@@ -1,0 +1,566 @@
+/* ============================= */
+/* SIDEBAR NAVIGATION            */
+/* ============================= */
+@import "shared.css";
+.guest-nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+
+    -fx-alignment: CENTER_LEFT;
+    -fx-content-display: LEFT;
+    -fx-graphic-text-gap: 12px;
+
+    -fx-padding: 0 12px 0 14px;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.guest-nav-button:hover {
+    -fx-background-color: #263C5D;
+}
+
+
+/* ACTIVE NAVIGATION BUTTON */
+
+.receptionist-nav-active {
+    -fx-background-color: linear-gradient(
+            to bottom,
+            #F8D992,
+            #D69B39
+    );
+
+    -fx-text-fill: #102344;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+
+    -fx-alignment: CENTER_LEFT;
+    -fx-content-display: LEFT;
+    -fx-graphic-text-gap: 12px;
+
+    -fx-padding: 0 12px 0 14px;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.receptionist-nav-active:hover {
+    -fx-background-color: #E6B75C;
+}
+
+
+/* ============================= */
+/* TABLE VIEW                    */
+/* ============================= */
+
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E7E2D8;
+    -fx-border-radius: 10;
+}
+
+.table-view .column-header {
+    -fx-background-color: #F1EEE7;
+    -fx-size: 42px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #102344;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-cell-size: 45px;
+}
+
+
+/* ============================= */
+/* INPUTS AND FILTERS            */
+/* ============================= */
+
+.receptionist-input {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #E7E2D8;
+    -fx-border-radius: 8;
+    -fx-font-size: 13px;
+    -fx-text-fill: #102344;
+}
+
+.receptionist-input:focus {
+    -fx-border-color: #D6AB55;
+}
+
+
+/* ============================= */
+/* RESERVATION DETAILS           */
+/* ============================= */
+
+.receptionist-details-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #E7E2D8;
+    -fx-border-radius: 12;
+    -fx-padding: 16;
+}
+
+.detail-caption {
+    -fx-text-fill: #687180;
+    -fx-font-size: 12px;
+}
+
+.detail-value {
+    -fx-text-fill: #102344;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+
+/* ============================= */
+/* GOLD ACTION BUTTONS           */
+/* ============================= */
+
+.receptionist-gold-button {
+    -fx-background-color: linear-gradient(
+            to bottom,
+            #F8D992,
+            #D69B39
+    );
+
+    -fx-text-fill: #102344;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+/* Enabled button hover */
+
+.receptionist-gold-button:hover {
+    -fx-background-color: #E6B75C;
+}
+
+/* Disabled button */
+
+/*noinspection ALL*/
+.receptionist-gold-button:disabled,
+.receptionist-gold-button:disabled:hover,
+.receptionist-gold-button:disabled:pressed {
+    -fx-background-color: #E8E8E8;
+    -fx-text-fill: #999999;
+    -fx-opacity: 1;
+    -fx-cursor: default;
+    -fx-effect: null;
+}
+
+
+/* ============================= */
+/* SECONDARY BUTTONS             */
+/* ============================= */
+
+.receptionist-secondary-button {
+    -fx-background-color: white;
+    -fx-border-color: #D6AB55;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: #102344;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.receptionist-secondary-button:hover {
+    -fx-background-color: #F4E6C9;
+}
+
+.receptionist-secondary-button:disabled,
+.receptionist-secondary-button:disabled:hover {
+    -fx-background-color: #E8E8E8;
+    -fx-border-color: #D5D5D5;
+    -fx-text-fill: #999999;
+    -fx-opacity: 1;
+    -fx-cursor: default;
+}
+
+
+/* =========================================
+   ELITE HOTEL CUSTOM POPUPS
+   ========================================= */
+
+.hotel-popup {
+    -fx-background-color: #F8F6F0;
+    -fx-background-radius: 22px;
+
+    -fx-border-color: #BDA05C;
+    -fx-border-width: 1px;
+    -fx-border-radius: 22px;
+
+    -fx-padding: 22px 18px 18px 18px;
+}
+
+
+/* Hotel Crown */
+
+.hotel-popup-crown {
+    -fx-text-fill: #B68A35;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+
+/* Hotel Brand */
+
+.hotel-popup-brand {
+    -fx-text-fill: #102344;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+}
+
+
+/* Gold Divider */
+
+.hotel-popup-divider .line {
+    -fx-border-color: #BDA05C;
+    -fx-border-width: 1px 0 0 0;
+}
+
+
+/* Circular Alert Icon */
+
+.hotel-popup-icon {
+    -fx-alignment: center;
+
+    -fx-min-width: 60px;
+    -fx-min-height: 60px;
+
+    -fx-pref-width: 60px;
+    -fx-pref-height: 60px;
+
+    -fx-max-width: 60px;
+    -fx-max-height: 60px;
+
+    -fx-background-radius: 100px;
+    -fx-border-radius: 100px;
+    -fx-border-width: 1px;
+
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+
+/* Success */
+
+.hotel-popup-success {
+    -fx-text-fill: #32805B;
+    -fx-border-color: #32805B;
+    -fx-background-color: #E5F3E9;
+}
+
+
+/* Error */
+
+.hotel-popup-error {
+    -fx-text-fill: #B54B4B;
+    -fx-border-color: #B54B4B;
+    -fx-background-color: #FCE9E9;
+}
+
+
+/* Warning and Confirmation */
+
+.hotel-popup-warning,
+.hotel-popup-confirmation {
+    -fx-text-fill: #B68A35;
+    -fx-border-color: #B68A35;
+    -fx-background-color: #FCF0D0;
+}
+
+
+/* Information */
+
+.hotel-popup-information {
+    -fx-text-fill: #426B9C;
+    -fx-border-color: #426B9C;
+    -fx-background-color: #E8EFF8;
+}
+
+
+/* Alert Title */
+
+.hotel-popup-title {
+    -fx-text-fill: #102344;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
+
+
+/* Alert Message */
+
+.hotel-popup-message {
+    -fx-text-fill: #687180;
+    -fx-font-size: 14px;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
+
+
+/* Main Action Button */
+
+.hotel-popup-action {
+    -fx-background-color: #102344;
+    -fx-background-radius: 8px;
+
+    -fx-text-fill: #E6C47E;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+
+    -fx-cursor: hand;
+}
+
+.hotel-popup-action:hover {
+    -fx-background-color: #263C58;
+}
+
+/*noinspection ALL*/
+.hotel-popup-action:pressed {
+    -fx-background-color: #09182E;
+}
+
+
+/* Cancel Button */
+
+.hotel-popup-cancel {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8px;
+
+    -fx-border-color: #102344;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+
+    -fx-text-fill: #102344;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+
+    -fx-cursor: hand;
+}
+
+.hotel-popup-cancel:hover {
+    -fx-background-color: #F4E6C9;
+}
+
+/*noinspection ALL*/
+.hotel-popup-cancel:pressed {
+    -fx-background-color: #E8D7B1;
+}
+
+
+/* Footer */
+
+.hotel-popup-footer {
+    -fx-text-fill: #948877;
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.receptionist-welcome { -fx-text-fill: #B88929; -fx-font-size: 16px; -fx-font-weight: bold; }
+.profile-page { -fx-padding: 25; -fx-background-color: #FCF7F3; }
+.profile-header { -fx-background-color: #102344; -fx-background-radius: 14; -fx-padding: 24; }
+.profile-icon { -fx-text-fill: #E6B75C; -fx-font-size: 32px; }
+.profile-title { -fx-text-fill: #E6B75C; -fx-font-size: 26px; -fx-font-weight: bold; }
+.profile-name { -fx-text-fill: white; -fx-font-size: 18px; }
+.profile-section { -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #E6D8B8; -fx-border-radius: 12; -fx-padding: 20; }
+.profile-section-title { -fx-text-fill: #102344; -fx-font-size: 17px; -fx-font-weight: bold; }
+.profile-value { -fx-text-fill: #102344; -fx-font-size: 14px; }
+
+/* Today's Date Card */
+
+.date-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E7E2D8;
+    -fx-border-radius: 10;
+    -fx-padding: 12 15;
+}
+
+.date-icon {
+    -fx-font-size: 28px;
+    -fx-text-fill: #B68A35;
+}
+
+.date-value {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+
+
+
+
+/* =========================================
+   RECEPTIONIST PROFILE
+   ========================================= */
+
+
+/* Page Title */
+
+.profile-page-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+.profile-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #687180;
+}
+
+
+/* Profile Header */
+
+.profile-header {
+    -fx-background-color: linear-gradient(
+            to right, #102344, #1D3557
+    );
+    -fx-background-radius: 14px;
+    -fx-padding: 20px 25px;
+}
+
+
+/* Circular Profile Icon */
+
+.profile-avatar {
+    -fx-background-color: #263C58;
+    -fx-background-radius: 100px;
+
+    -fx-border-color: #D6AD59;
+    -fx-border-radius: 100px;
+    -fx-border-width: 2px;
+}
+
+
+/* Header Information */
+
+.profile-header-name {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.profile-header-role {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E6C47E;
+}
+
+.profile-header-id {
+    -fx-font-size: 12px;
+    -fx-text-fill: #C5CFDC;
+}
+
+
+/* Shift Card */
+
+.profile-shift-card {
+    -fx-background-color: #263C58;
+    -fx-background-radius: 10px;
+
+    -fx-border-color: #B68A35;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+
+    -fx-padding: 12px 18px;
+}
+
+.profile-shift-text {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+
+/* Information Cards */
+
+.profile-info-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+
+    -fx-border-color: #E7DCC5;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+
+    -fx-padding: 16px 22px;
+}
+
+
+/* Section Titles */
+
+.profile-section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+
+/* Separator */
+
+.profile-separator .line {
+    -fx-border-color: #E7DCC5;
+    -fx-border-width: 1px 0 0 0;
+}
+
+
+/* Field Icon */
+
+.profile-field-icon {
+    -fx-background-color: #F8F3E7;
+    -fx-background-radius: 9px;
+
+    -fx-min-width: 42px;
+    -fx-min-height: 42px;
+
+    -fx-pref-width: 42px;
+    -fx-pref-height: 42px;
+
+    -fx-max-width: 42px;
+    -fx-max-height: 42px;
+
+    -fx-alignment: center;
+}
+
+
+/* Field Labels */
+
+.profile-field-caption {
+    -fx-font-size: 12px;
+    -fx-text-fill: #687180;
+}
+
+.profile-field-value {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+
+/* Footer */
+
+.profile-footer {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 13px;
+    -fx-font-style: italic;
+    -fx-text-fill: #B68A35;
+    -fx-padding: 5px;
+}
+

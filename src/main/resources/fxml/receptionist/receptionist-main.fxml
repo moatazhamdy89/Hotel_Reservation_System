@@ -1,0 +1,221 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controller.receptionist.ReceptionistMainController"
+            prefWidth="1050"
+            prefHeight="650"
+            stylesheets="@../../css/receptionist.css"
+            style="-fx-background-color:#FCF7F3;">
+
+    <!-- SIDEBAR -->
+
+    <left>
+        <VBox prefWidth="210"
+              spacing="12"
+              style="-fx-background-color:#102344;
+                     -fx-padding:15 8 20 8;">
+
+            <!-- HOTEL LOGO -->
+
+            <VBox alignment="CENTER"
+                  spacing="2"
+                  style="-fx-padding:0 0 15 0;">
+
+                <ImageView fitWidth="220"
+                           fitHeight="200"
+                           preserveRatio="true"
+                           smooth="true">
+                    <image>
+                        <Image url="@../../images/hotel-logo-white.png"/>
+                    </image>
+                </ImageView>
+
+                <Label text="Receptionist"
+                       style="-fx-text-fill:#E6B75C;
+                              -fx-font-size:14px;
+                              -fx-font-weight:bold;"/>
+
+            </VBox>
+
+
+            <!-- RESERVATIONS -->
+
+            <Button fx:id="reservationsButton"
+                    text="Reservations"
+                    onAction="#openReservations"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="receptionist-nav-active">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+                        <image>
+                            <Image url="@../../images/icons/reservations-active.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+
+            <!-- CHECK-IN / CHECK-OUT -->
+
+            <Button fx:id="checkInOutButton"
+                    text="Check-in / Check-out"
+                    onAction="#openCheckInOut"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="guest-nav-button">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+                        <image>
+                            <Image url="@../../images/icons/check-in-out.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+
+            <!-- INVOICES -->
+
+            <Button fx:id="invoicesButton"
+                    text="Invoices"
+                    onAction="#openInvoices"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="guest-nav-button">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+                        <image>
+                            <Image url="@../../images/icons/invoice1.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+
+            <!-- GUESTS -->
+
+            <Button fx:id="guestsButton"
+                    text="Guests"
+                    onAction="#openGuests"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="guest-nav-button">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+                        <image>
+                            <Image url="@../../images/icons/guests.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+
+            <!-- ROOMS -->
+
+            <Button fx:id="roomsButton"
+                    text="Rooms"
+                    onAction="#openRooms"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="guest-nav-button">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+                        <image>
+                            <Image url="@../../images/icons/room1.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+
+            <!-- MY PROFILE -->
+
+            <Button fx:id="profileButton"
+                    text="My Profile"
+                    onAction="#openProfile"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="guest-nav-button">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+                        <image>
+                            <Image url="@../../images/icons/my-profile.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+
+            <!-- EMPTY SPACE -->
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Separator/>
+
+
+            <!-- LOGOUT -->
+
+            <Button text="Logout"
+                    onAction="#logout"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="guest-nav-button">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+                        <image>
+                            <Image url="@../../images/icons/logout.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+        </VBox>
+    </left>
+
+
+    <!-- DYNAMIC CONTENT -->
+
+    <center>
+        <StackPane fx:id="contentArea"
+                   style="-fx-background-color:#FCF7F3;"/>
+    </center>
+
+</BorderPane>
