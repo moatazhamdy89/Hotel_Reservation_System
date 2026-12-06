@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="gui.controller.admin.RegisterAdminController"
+           prefWidth="900" prefHeight="650"
+           style="-fx-background-color: #faf5e9;">
+
+    <padding>
+        <Insets top="30" bottom="30" left="30" right="30"/>
+    </padding>
+
+    <VBox alignment="CENTER"
+          spacing="18"
+          maxWidth="650"
+          maxHeight="-Infinity"
+          style="-fx-background-color: #fffefa;
+                 -fx-background-radius: 18;
+                 -fx-border-radius: 18;
+                 -fx-border-color: #e6dfd0;
+                 -fx-effect: dropshadow(gaussian, #00000018, 18, 0, 0, 5);">
+
+        <padding>
+            <Insets top="35" bottom="35" left="35" right="35"/>
+        </padding>
+
+        <Label text="Register New Staff"
+               style="-fx-font-family: 'Georgia';
+                      -fx-font-size: 28px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #14263b;"/>
+
+        <Label text="Create a new staff account"
+               style="-fx-font-size: 13px;
+                      -fx-text-fill: #777777;"/>
+
+        <VBox spacing="6">
+
+            <Label text="Role"
+                   style="-fx-text-fill: #14263b;
+                          -fx-font-size: 13px;
+                          -fx-font-weight: bold;"/>
+
+            <ComboBox fx:id="roleComboBox"
+                      promptText="Select Role"
+                      prefHeight="44"
+                      maxWidth="Infinity"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 8;
+                             -fx-border-color: #dedbd4;
+                             -fx-border-radius: 8;
+                             -fx-cursor: hand;"/>
+
+        </VBox>
+
+        <GridPane hgap="14" vgap="14">
+
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <TextField fx:id="firstNameField"
+                       promptText="First Name"
+                       prefHeight="44"
+                       style="-fx-background-color: white;
+                              -fx-background-radius: 8;
+                              -fx-border-color: #dedbd4;
+                              -fx-border-radius: 8;"
+                       GridPane.columnIndex="0"
+                       GridPane.rowIndex="0"/>
+
+            <TextField fx:id="lastNameField"
+                       promptText="Last Name"
+                       prefHeight="44"
+                       style="-fx-background-color: white;
+                              -fx-background-radius: 8;
+                              -fx-border-color: #dedbd4;
+                              -fx-border-radius: 8;"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="0"/>
+
+            <TextField fx:id="nationalIdField"
+                       promptText="National ID (14 digits)"
+                       prefHeight="44"
+                       style="-fx-background-color: white;
+                              -fx-background-radius: 8;
+                              -fx-border-color: #dedbd4;
+                              -fx-border-radius: 8;"
+                       GridPane.columnIndex="0"
+                       GridPane.rowIndex="1"/>
+
+            <TextField fx:id="ageField"
+                       promptText="Age"
+                       prefHeight="44"
+                       style="-fx-background-color: white;
+                              -fx-background-radius: 8;
+                              -fx-border-color: #dedbd4;
+                              -fx-border-radius: 8;"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="1"/>
+
+            <TextField fx:id="emailField"
+                       promptText="Email
+
+Address"
+                       prefHeight="44"
+                       style="-fx-background-color: white;
+                              -fx-background-radius: 8;
+                              -fx-border-color: #dedbd4;
+                              -fx-border-radius: 8;"
+                       GridPane.columnIndex="0"
+                       GridPane.rowIndex="2"/>
+
+            <ComboBox fx:id="genderComboBox"
+                      promptText="Gender"
+                      prefHeight="44"
+                      maxWidth="Infinity"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 8;
+                             -fx-border-color: #dedbd4;
+                             -fx-border-radius: 8;"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="2"/>
+
+            <PasswordField fx:id="passwordField"
+                           promptText="Password"
+                           prefHeight="44"
+                           style="-fx-background-color: white;
+                                  -fx-background-radius: 8;
+                                  -fx-border-color: #dedbd4;
+                                  -fx-border-radius: 8;"
+                           GridPane.columnIndex="0"
+                           GridPane.rowIndex="3"/>
+
+            <PasswordField fx:id="confirmPasswordField"
+                           promptText="Confirm Password"
+                           prefHeight="44"
+                           style="-fx-background-color: white;
+                                  -fx-background-radius: 8;
+                                  -fx-border-color: #dedbd4;
+                                  -fx-border-radius: 8;"
+                           GridPane.columnIndex="1"
+                           GridPane.rowIndex="3"/>
+
+        </GridPane>
+
+        <GridPane fx:id="receptionistFields"
+                  hgap="14"
+                  vgap="14"
+                  visible="false"
+                  managed="false">
+
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <TextField fx:id="phoneField"
+                       promptText="Phone Number"
+                       prefHeight="44"
+                       style="-fx-background-color: white;
+                              -fx-background-radius: 8;
+                              -fx-border-color: #dedbd4;
+                              -fx-border-radius: 8;"
+                       GridPane.columnIndex="0"
+                       GridPane.rowIndex="0"/>
+
+            <ComboBox fx:id="shiftComboBox"
+                      promptText="Select Shift"
+                      prefHeight="44"
+                      maxWidth="Infinity"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 8;
+                             -fx-border-color: #dedbd4;
+                             -fx-border-radius: 8;"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="0"/>
+
+        </GridPane>
+
+        <Label fx:id="messageLabel"
+               wrapText="true"
+               style="-fx-text-fill: #c0392b;
+                      -fx-font-size: 12px;"/>
+
+        <Button fx:id="registerButton"
+                text="Register"
+                onAction="#handleRegister"
+                prefHeight="46"
+                maxWidth="Infinity"
+                style="-fx-background-color: linear-gradient(to bottom, #f5d78c, #c9932d);
+                       -fx-background-radius: 9;
+                       -fx-border-radius: 9;
+                       -fx-border-color: #c69b45;
+                       -fx-text-fill: #14263b;
+                       -fx-font-size: 15px;
+                       -fx-font-weight: bold;
+                       -fx-cursor: hand;"/>
+
+
+
+    </VBox>
+
+</StackPane>
