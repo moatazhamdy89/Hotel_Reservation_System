@@ -1,3 +1,4 @@
+
 package gui.controller.admin;
 
 import com.hotel.model.Admin;
@@ -28,15 +29,18 @@ public class AdminMainController {
     @FXML private StackPane contentArea;
 
     // SIDEBAR BUTTONS
+
     @FXML private Button dashboardButton;
     @FXML private Button roomsButton;
     @FXML private Button reservationsButton;
+    @FXML private Button eventsButton;
     @FXML private Button invoicesButton;
     @FXML private Button servicesButton;
     @FXML private Button usersButton;
     @FXML private Button staffButton;
     @FXML private Button reviewsButton;
     @FXML private Button profileButton;
+
 
     // INITIALIZATION
 
@@ -46,8 +50,9 @@ public class AdminMainController {
 
     public void setAdmin(Admin admin) {
         this.currentAdmin = admin;
-        openRooms();
+        openDashboard();
     }
+
 
     // DASHBOARD
 
@@ -56,12 +61,14 @@ public class AdminMainController {
         loadPage("/fxml/admin/dashboard.fxml", dashboardButton);
     }
 
+
     // ROOMS
 
     @FXML
     private void openRooms() {
         loadPage("/fxml/shared/rooms.fxml", roomsButton);
     }
+
 
     // RESERVATIONS
 
@@ -70,12 +77,22 @@ public class AdminMainController {
         loadPage("/fxml/shared/reservations.fxml", reservationsButton);
     }
 
+
+    // EVENTS
+
+    @FXML
+    private void openEvents() {
+        loadPage("/fxml/admin/event-bookings.fxml", eventsButton);
+    }
+
+
     // INVOICES
 
     @FXML
     private void openInvoices() {
         loadPage("/fxml/shared/invoices.fxml", invoicesButton);
     }
+
 
     // SERVICES
 
@@ -84,12 +101,14 @@ public class AdminMainController {
         loadPage("/fxml/admin/services.fxml", servicesButton);
     }
 
+
     // USERS
 
     @FXML
     private void openUsers() {
         loadPage("/fxml/admin/users.fxml", usersButton);
     }
+
 
     // STAFF REGISTRATION
 
@@ -98,12 +117,14 @@ public class AdminMainController {
         loadPage("/fxml/admin/register-admin.fxml", staffButton);
     }
 
+
     // HOTEL REVIEWS
 
     @FXML
     private void openReviews() {
         loadPage("/fxml/admin/reviews.fxml", reviewsButton);
     }
+
 
     // MY PROFILE
 
@@ -112,14 +133,17 @@ public class AdminMainController {
         loadPage("/fxml/admin/profile.fxml", profileButton);
     }
 
+
     // LOAD PAGE
 
     private void loadPage(String path, Button selectedButton) {
 
         try {
+
             URL location = getClass().getResource(path);
 
             if (location == null) {
+
                 Label placeholder = new Label(
                         selectedButton.getText() + " - Coming Soon"
                 );
@@ -136,17 +160,33 @@ public class AdminMainController {
 
             Object controller = loader.getController();
 
-            if (controller instanceof RoomsController roomsController) {
+            if (controller instanceof DashboardController dashboardController) {
+
+                dashboardController.setAdmin(currentAdmin);
+
+            } else if (controller instanceof RoomsController roomsController) {
+
                 roomsController.setAdmin(currentAdmin);
 
             } else if (controller instanceof ReservationsController reservationsController) {
+
                 reservationsController.setUser(currentAdmin);
 
             } else if (controller instanceof InvoicesController invoicesController) {
+
                 invoicesController.setUser(currentAdmin);
 
             } else if (controller instanceof RegisterAdminController registerController) {
+
                 registerController.setCurrentAdmin(currentAdmin);
+
+            } else if (controller instanceof UsersController usersController) {
+
+                usersController.setAdmin(currentAdmin);
+
+            } else if (controller instanceof EventBookingsController eventController) {
+
+                eventController.setAdmin(currentAdmin);
             }
 
             contentArea.getChildren().setAll(page);
@@ -157,7 +197,6 @@ public class AdminMainController {
             e.printStackTrace();
 
             CustomAlert.error(
-
                     contentArea.getScene() == null
                             ? null
                             : contentArea.getScene().getWindow(),
@@ -167,6 +206,7 @@ public class AdminMainController {
         }
     }
 
+
     // ACTIVE SIDEBAR BUTTON
 
     private void setActiveButton(Button selectedButton) {
@@ -175,6 +215,7 @@ public class AdminMainController {
                 dashboardButton,
                 roomsButton,
                 reservationsButton,
+                eventsButton,
                 invoicesButton,
                 servicesButton,
                 usersButton,
@@ -185,9 +226,10 @@ public class AdminMainController {
 
         String[] normalIcons = {
                 "dashboard.png",
-                "room1.png",
+                "rooms1.png",
                 "reservations.png",
-                "invoice1.png",
+                "events.png",
+                "invoices1.png",
                 "",
                 "guests.png",
                 "staff-registration.png",
@@ -199,6 +241,7 @@ public class AdminMainController {
                 "dashboard-active.png",
                 "rooms-active.png",
                 "reservations-active.png",
+                "events-active.png",
                 "invoices-active.png",
                 "",
                 "guests-active.png",
@@ -211,6 +254,10 @@ public class AdminMainController {
 
             Button button = buttons[i];
 
+            if (button == null) {
+                continue;
+            }
+
             button.getStyleClass().removeAll(
                     "admin-nav-active",
                     "admin-nav-button"
@@ -218,24 +265,29 @@ public class AdminMainController {
 
             boolean active = button == selectedButton;
 
-            if (active) {
-                button.getStyleClass().add("admin-nav-active");
-            } else {
-                button.getStyleClass().add("admin-nav-button");
-            }
+            button.getStyleClass().add(
+                    active ? "admin-nav-active" : "admin-nav-button"
+            );
 
             String iconName = active
                     ? activeIcons[i]
                     : normalIcons[i];
 
-            // Services has no icon yet
             if (iconName.isEmpty()) {
                 button.setGraphic(null);
                 continue;
             }
 
-            String iconPath = "/images/icons/" + iconName;
+            String iconPath =
+                    "/images/icons/sidebar-icons/" + iconName;
+
             URL iconURL = getClass().getResource(iconPath);
+
+            if (iconURL == null) {
+                iconURL = getClass().getResource(
+                        "/images/icons/" + iconName
+                );
+            }
 
             if (iconURL != null) {
 
@@ -252,11 +304,11 @@ public class AdminMainController {
             } else {
 
                 button.setGraphic(null);
-
                 System.err.println("Icon not found: " + iconPath);
             }
         }
     }
+
 
     // LOGOUT
 
