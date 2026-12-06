@@ -25,22 +25,18 @@ import java.util.Locale;
 public class PaymentController {
 
     @FXML private ImageView roomImage, instapayLogo;
-
     @FXML private Label guestNameLabel, roomTypeLabel, roomNumberLabel;
     @FXML private Label checkInLabel, checkOutLabel, nightsLabel;
     @FXML private Label totalPriceLabel, depositLabel, remainingLabel;
-    @FXML private Label paymentMessage;
-
+    @FXML private Label paymentMessage, remainingNoteLabel;
     @FXML private Label pageTitle, summaryTitle, totalTitle, depositTitle;
     @FXML private Label invoiceIdLabel, reservationIdLabel;
     @FXML private Label accommodationCostLabel, servicesCostLabel, discountLabel;
-    @FXML private Label remainingNoteLabel;
 
     @FXML private ToggleGroup paymentMethodGroup;
     @FXML private RadioButton cardRadio, instapayRadio, cashRadio;
     @FXML private VBox cardForm, instapayForm, cashForm;
     @FXML private VBox invoiceInfo, invoiceCharges;
-
     @FXML private TextField cardNumberField, expiryField, instapayAccountField;
     @FXML private PasswordField cvvField;
     @FXML private CheckBox cashConfirmation;
@@ -53,10 +49,8 @@ public class PaymentController {
     private Accommodation accommodation;
     private Guest guest;
     private RoomInvoice invoice;
-
     private LocalDate checkIn, checkOut;
     private BigDecimal total, deposit, remaining;
-
     private boolean processingPayment, paymentCompleted;
     private Runnable backAction, onPaymentSuccess;
 
@@ -66,13 +60,13 @@ public class PaymentController {
     @FXML
     public void initialize() {
         var logo = getClass().getResource("/images/instapay-logo.png");
-
         if (logo != null)
             instapayLogo.setImage(new Image(logo.toExternalForm()));
         else
             showNode(instapayLogo, false);
 
         cardRadio.setSelected(true);
+        showNode(cashRadio, false);
         updatePaymentForm();
 
         paymentMethodGroup.selectedToggleProperty().addListener((obs, old, next) -> {
@@ -87,14 +81,13 @@ public class PaymentController {
 
         payDepositButton.setDisable(true);
         payDepositButton.setOnAction(e -> handlePayment());
-
         backButton.setOnAction(e -> {
             clearFields();
             if (backAction != null) backAction.run();
         });
     }
 
-    // ================= DEPOSIT MODE =================
+    // Deposit
 
     public void setPaymentData(
             Room room, Accommodation accommodation,
@@ -108,13 +101,12 @@ public class PaymentController {
         this.accommodation = accommodation;
         this.backAction = backAction;
 
-        setSummary(room, guest, checkIn, checkOut,
-                roomType, selectedRoomImage, total, deposit, remaining);
-
+        setSummary(room, guest, checkIn, checkOut, roomType,
+                selectedRoomImage, total, deposit, remaining);
         updatePaymentMode();
     }
 
-    // ================= INVOICE MODE =================
+    // Invoice
 
     public void setInvoiceData(RoomInvoice invoice, Runnable backAction) {
         this.invoice = invoice;
@@ -123,9 +115,7 @@ public class PaymentController {
         Reservation reservation = invoice.getReservation();
         Room reservedRoom = reservation.getRoom();
 
-        String type = reservedRoom.getClass().getSimpleName()
-                .replace("Room", "");
-
+        String type = reservedRoom.getClass().getSimpleName().replace("Room", "");
         var url = getClass().getResource("/images/rooms/"
                 + type.toLowerCase(Locale.ROOT) + ".jpg");
 
@@ -138,15 +128,12 @@ public class PaymentController {
 
         invoiceIdLabel.setText("Invoice #" + invoice.getInvoiceId());
         reservationIdLabel.setText("Reservation #" + reservation.getReservationId());
-
         accommodationCostLabel.setText(money(reservation.calculateAccommodationCost()));
         servicesCostLabel.setText(money(invoice.calculateServicesCost()));
         discountLabel.setText(money(invoice.getDiscountAmount().negate()));
 
         updatePaymentMode();
     }
-
-    // ================= SHARED SUMMARY =================
 
     private void setSummary(Room room, Guest guest,
                             LocalDate checkIn, LocalDate checkOut,
@@ -166,38 +153,38 @@ public class PaymentController {
         guestNameLabel.setText(guest.getFirstName() + " " + guest.getLastName());
         roomTypeLabel.setText(roomType);
         roomNumberLabel.setText(String.valueOf(room.getRoomNumber()));
-
         checkInLabel.setText(checkIn.format(formatter));
         checkOutLabel.setText(checkOut.format(formatter));
         nightsLabel.setText(ChronoUnit.DAYS.between(checkIn, checkOut) + " Nights");
-
         totalPriceLabel.setText(money(total));
         depositLabel.setText(money(deposit));
         remainingLabel.setText(money(remaining));
     }
 
     private void updatePaymentMode() {
-        boolean invoiceMode = invoice != null;
+        boolean isInvoice = invoice != null;
 
-        pageTitle.setText(invoiceMode ? "Pay Invoice" : "Pay Deposit");
-        summaryTitle.setText(invoiceMode ? "Invoice Summary" : "Booking Summary");
+        pageTitle.setText(isInvoice ? "Pay Invoice" : "Pay Deposit");
+        summaryTitle.setText(isInvoice ? "Invoice Summary" : "Booking Summary");
+        totalTitle.setText(isInvoice ? "Total Bill" : "Total Reservation Price");
+        depositTitle.setText(isInvoice ? "Deposit Paid" : "Deposit Amount (Now)");
 
-        totalTitle.setText(invoiceMode ? "Total Bill" : "Total Reservation Price");
-        depositTitle.setText(invoiceMode ? "Deposit Paid" : "Deposit Amount (Now)");
-
-        remainingNoteLabel.setText(invoiceMode
+        remainingNoteLabel.setText(isInvoice
                 ? "Pay the remaining balance to settle your invoice."
                 : "The remaining balance will be paid after check-out.");
 
-        backButton.setText(invoiceMode
+        backButton.setText(isInvoice
                 ? "← Back to My Invoices"
                 : "← Back to Reservation Details");
 
-        showNode(invoiceInfo, invoiceMode);
-        showNode(invoiceCharges, invoiceMode);
+        showNode(invoiceInfo, isInvoice);
+        showNode(invoiceCharges, isInvoice);
+        showNode(cashRadio, isInvoice);
 
+        cardRadio.setSelected(true);
+        updatePaymentForm();
         updatePayButton();
-        payDepositButton.setDisable(invoiceMode && invoice.isPaid());
+        payDepositButton.setDisable(isInvoice && invoice.isPaid());
     }
 
     private void updatePayButton() {
@@ -206,38 +193,39 @@ public class PaymentController {
                 : "Pay Deposit (" + money(deposit) + ")");
     }
 
-    public void setOnPaymentSuccess(Runnable onPaymentSuccess) {
-        this.onPaymentSuccess = onPaymentSuccess;
+    public void setOnPaymentSuccess(Runnable action) {
+        onPaymentSuccess = action;
     }
 
-    // ================= PAYMENT =================
+    // Payment
 
     private void handlePayment() {
         if (processingPayment || paymentCompleted) return;
 
         paymentMessage.setText("");
 
-        PaymentMethod method;
-        boolean valid;
-
         if (cardRadio.isSelected()) {
-            method = PaymentMethod.VISA;
-            valid = validateCard();
-        } else if (instapayRadio.isSelected()) {
-            method = PaymentMethod.INSTAPAY;
-            valid = validateInstaPay();
-        } else {
-            method = PaymentMethod.CASH;
-            valid = cashRadio.isSelected() && validateCash();
-        }
+            if (validateCard())
+                processPayment(PaymentMethod.VISA);
 
-        if (valid) processPayment(method);
+        } else if (instapayRadio.isSelected()) {
+            if (validateInstaPay())
+                processPayment(PaymentMethod.INSTAPAY);
+
+        } else if (invoice != null && cashRadio.isSelected()) {
+            if (cashConfirmation.isSelected())
+                processPayment(PaymentMethod.CASH);
+            else
+                showError("Please confirm the cash payment.");
+
+        } else {
+            showError("Please select a valid payment method.");
+        }
     }
 
     private void processPayment(PaymentMethod method) {
         processingPayment = true;
         setPaymentControlsDisabled(true);
-
         payDepositButton.setText("Processing...");
         paymentMessage.setText("");
         clearFields();
@@ -245,9 +233,7 @@ public class PaymentController {
         Task<String> task = new Task<>() {
             @Override
             protected String call() {
-                return invoice != null
-                        ? settleInvoice(method)
-                        : saveReservation();
+                return invoice == null ? saveReservation() : settleInvoice(method);
             }
         };
 
@@ -255,8 +241,10 @@ public class PaymentController {
             processingPayment = false;
             paymentCompleted = true;
 
-            payDepositButton.setText(invoice != null
-                    ? "Invoice Paid" : "Reservation Confirmed");
+            String title = invoice == null
+                    ? "Reservation Confirmed" : "Invoice Paid";
+
+            payDepositButton.setText(title);
 
             if (invoice != null)
                 remainingLabel.setText(money(BigDecimal.ZERO));
@@ -264,9 +252,8 @@ public class PaymentController {
             paymentMessage.setStyle("-fx-text-fill: #287A45;");
             paymentMessage.setText("Payment completed successfully.");
 
-            CustomAlert.success(
-                    payDepositButton.getScene().getWindow(),
-                    invoice != null ? "Invoice Paid!" : "Reservation Confirmed!",
+            CustomAlert.success(payDepositButton.getScene().getWindow(),
+                    title + "!",
                     task.getValue()
                             + "\nPayment Method: " + paymentMethodName(method)
                             + "\n\nThank you for choosing Elite Hotel!",
@@ -288,9 +275,7 @@ public class PaymentController {
                     : "Could not complete the payment. Please try again.";
 
             showError(message);
-
-            CustomAlert.error(
-                    payDepositButton.getScene().getWindow(),
+            CustomAlert.error(payDepositButton.getScene().getWindow(),
                     "Payment Failed", message);
         });
 
@@ -299,31 +284,25 @@ public class PaymentController {
         thread.start();
     }
 
-    // ================= SAVE RESERVATION =================
-
     private String saveReservation() {
         Reservation reservation = new Reservation(
                 checkIn, checkOut, accommodation, guest, room);
 
         if (reservation.calculateAccommodationCost().compareTo(total) != 0
-                || reservation.getDepositAmount().compareTo(deposit) != 0) {
+                || reservation.getDepositAmount().compareTo(deposit) != 0)
             throw new IllegalStateException("Reservation prices have changed.");
-        }
 
         reservation.payDeposit();
 
-        if (!reservationManager.addReservation(reservation)) {
+        if (!reservationManager.addReservation(reservation))
             throw new IllegalStateException(
                     "This room is no longer available for the selected dates.");
-        }
 
         return "Your demo deposit payment was successful."
                 + "\n\nReservation ID: #" + reservation.getReservationId()
                 + "\nDeposit Paid: " + money(reservation.getDepositAmount())
                 + "\nStatus: " + reservation.getStatus();
     }
-
-    // ================= PAY EXISTING INVOICE =================
 
     private String settleInvoice(PaymentMethod method) {
         Invoice latest = invoiceManager.findInvoiceById(invoice.getInvoiceId());
@@ -340,46 +319,34 @@ public class PaymentController {
         if (savedInvoice.getRemainingAmount().compareTo(remaining) != 0)
             throw new IllegalStateException("Invoice balance has changed. Please reopen it.");
 
-        Invoice paidInvoice = invoiceManager.payInvoice(
-                savedInvoice.getInvoiceId(), method);
+        Invoice paid = invoiceManager.payInvoice(savedInvoice.getInvoiceId(), method);
 
         return "Your demo invoice payment was successful."
-                + "\n\nInvoice ID: #" + paidInvoice.getInvoiceId()
+                + "\n\nInvoice ID: #" + paid.getInvoiceId()
                 + "\nAmount Paid: " + money(remaining)
-                + "\nRemaining Balance: " + money(paidInvoice.getRemainingAmount())
+                + "\nRemaining Balance: " + money(paid.getRemainingAmount())
                 + "\nStatus: PAID";
     }
 
-    // ================= VALIDATION =================
+    // Validation
 
     private boolean validateCard() {
-        if (!cardNumberField.getText().matches("[0-9]{16}")) {
-            showError("Card number must contain exactly 16 digits.");
-            cardNumberField.requestFocus();
-            return false;
-        }
+        if (!cardNumberField.getText().matches("[0-9]{16}"))
+            return invalid(cardNumberField, "Card number must contain exactly 16 digits.");
 
-        if (!isValidExpiry(expiryField.getText())) {
-            showError("Enter a valid expiration date (MM/YY).");
-            expiryField.requestFocus();
-            return false;
-        }
+        if (!isValidExpiry(expiryField.getText()))
+            return invalid(expiryField, "Enter a valid expiration date (MM/YY).");
 
-        if (!cvvField.getText().matches("[0-9]{3}")) {
-            showError("CVV must contain exactly 3 digits.");
-            cvvField.requestFocus();
-            return false;
-        }
+        if (!cvvField.getText().matches("[0-9]{3}"))
+            return invalid(cvvField, "CVV must contain exactly 3 digits.");
 
         return true;
     }
 
     private boolean isValidExpiry(String expiry) {
-        if (!expiry.matches("(0[1-9]|1[0-2])/[0-9]{2}"))
-            return false;
+        if (!expiry.matches("(0[1-9]|1[0-2])/[0-9]{2}")) return false;
 
         String[] parts = expiry.split("/");
-
         YearMonth date = YearMonth.of(
                 2000 + Integer.parseInt(parts[1]),
                 Integer.parseInt(parts[0]));
@@ -390,39 +357,33 @@ public class PaymentController {
     private boolean validateInstaPay() {
         String account = instapayAccountField.getText().trim();
 
-        boolean valid = account.matches("01[0125][0-9]{8}")
-                || account.matches("[a-zA-Z0-9._-]+@instapay");
+        if (account.matches("01[0125][0-9]{8}")
+                || account.matches("[a-zA-Z0-9._-]+@instapay"))
+            return true;
 
-        if (!valid) {
-            showError("Enter a valid mobile number or InstaPay address.");
-            instapayAccountField.requestFocus();
-        }
-
-        return valid;
+        return invalid(instapayAccountField,
+                "Enter a valid mobile number or InstaPay address.");
     }
 
-    private boolean validateCash() {
-        if (!cashConfirmation.isSelected()) {
-            showError("Please confirm the cash payment.");
-            return false;
-        }
-
-        return true;
+    private boolean invalid(TextField field, String message) {
+        showError(message);
+        field.requestFocus();
+        return false;
     }
 
-    // ================= SHARED HELPERS =================
+    // Helpers
 
     private String paymentMethodName(PaymentMethod method) {
-        return switch (method) {
-            case VISA -> "Credit / Debit Card";
-            case INSTAPAY -> "InstaPay";
-            case CASH -> "Cash";
-        };
+        switch (method) {
+            case VISA: return "Credit / Debit Card";
+            case INSTAPAY: return "InstaPay";
+            case CASH: return "Cash";
+            default: return method.name();
+        }
     }
 
     private String money(BigDecimal amount) {
-        return amount.setScale(2, RoundingMode.HALF_UP)
-                .toPlainString() + " EGP";
+        return amount.setScale(2, RoundingMode.HALF_UP).toPlainString() + " EGP";
     }
 
     private void restrict(TextField field, String pattern) {
@@ -433,7 +394,7 @@ public class PaymentController {
     private void updatePaymentForm() {
         showNode(cardForm, cardRadio.isSelected());
         showNode(instapayForm, instapayRadio.isSelected());
-        showNode(cashForm, cashRadio.isSelected());
+        showNode(cashForm, invoice != null && cashRadio.isSelected());
     }
 
     private void showNode(Node node, boolean visible) {
@@ -442,14 +403,14 @@ public class PaymentController {
     }
 
     private void setPaymentControlsDisabled(boolean disabled) {
-        payDepositButton.setDisable(disabled);
-        backButton.setDisable(disabled);
-        cardRadio.setDisable(disabled);
-        instapayRadio.setDisable(disabled);
-        cashRadio.setDisable(disabled);
-        cardForm.setDisable(disabled);
-        instapayForm.setDisable(disabled);
-        cashForm.setDisable(disabled);
+        Node[] controls = {
+                payDepositButton, backButton,
+                cardRadio, instapayRadio, cashRadio,
+                cardForm, instapayForm, cashForm
+        };
+
+        for (Node control : controls)
+            control.setDisable(disabled);
     }
 
     private void showError(String message) {

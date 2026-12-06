@@ -465,3 +465,60 @@
     -fx-border-color: #E6B75C;
     -fx-border-radius: 8px;
 }
+
+
+/* ================= SERVICES TABS ================= */
+
+.services-tabs {
+    -fx-background-color: transparent;
+    -fx-tab-min-width: 150px;
+    -fx-tab-min-height: 36px;
+}
+
+.services-tabs .tab-header-area {
+    -fx-padding: 0 0 5 0;
+}
+
+.services-tabs .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.services-tabs .tab {
+    -fx-background-color: #102344;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-padding: 5 18;
+    -fx-cursor: hand;
+}
+
+.services-tabs .tab .tab-label {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.services-tabs .tab:hover {
+    -fx-background-color: #263C5D;
+}
+
+.services-tabs .tab:selected {
+    -fx-background-color: linear-gradient(
+            to bottom, #F8D992, #D69B39
+    );
+}
+
+.services-tabs .tab:selected .tab-label {
+    -fx-text-fill: #102344;
+}
+
+.services-tabs .tab .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+.services-tabs .headers-region {
+    -fx-spacing: 8;
+}
+
+.services-tabs .tab-content-area {
+    -fx-background-color: transparent;
+}

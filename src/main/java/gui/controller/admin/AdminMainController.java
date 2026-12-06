@@ -1,4 +1,3 @@
-
 package gui.controller.admin;
 
 import com.hotel.model.Admin;
@@ -230,7 +229,7 @@ public class AdminMainController {
                 "reservations.png",
                 "events.png",
                 "invoices1.png",
-                "",
+                "services.png",
                 "guests.png",
                 "staff-registration.png",
                 "reviews.png",
@@ -243,7 +242,7 @@ public class AdminMainController {
                 "reservations-active.png",
                 "events-active.png",
                 "invoices-active.png",
-                "",
+                "services-active.png",
                 "guests-active.png",
                 "staff-registration-active.png",
                 "reviews-active.png",
@@ -272,11 +271,6 @@ public class AdminMainController {
             String iconName = active
                     ? activeIcons[i]
                     : normalIcons[i];
-
-            if (iconName.isEmpty()) {
-                button.setGraphic(null);
-                continue;
-            }
 
             String iconPath =
                     "/images/icons/sidebar-icons/" + iconName;

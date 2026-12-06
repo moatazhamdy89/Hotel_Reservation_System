@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
@@ -123,7 +122,16 @@
                         <Button fx:id="servicesButton" text="Services"
                                 onAction="#openServices"
                                 prefHeight="43" minHeight="43"
-                                maxWidth="Infinity" styleClass="admin-nav-button"/>
+                                maxWidth="Infinity" styleClass="admin-nav-button">
+                            <graphic>
+                                <ImageView fitWidth="22" fitHeight="22"
+                                           preserveRatio="true" smooth="true">
+                                    <image>
+                                        <Image url="@../../images/icons/sidebar-icons/services.png"/>
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </Button>
 
                         <!-- USERS -->
                         <Button fx:id="usersButton" text="Users"
