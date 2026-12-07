@@ -96,6 +96,46 @@ public class RegisterController {
 
         confirmPassword.setVisible(true);
         confirmPassword.setManaged(true);
+
+        // Enter Keyboard Navigation
+        firstName.setOnAction(e -> lastName.requestFocus());
+
+        lastName.setOnAction(e -> email.requestFocus());
+
+        email.setOnAction(e -> phone.requestFocus());
+
+        phone.setOnAction(e -> nationalId.requestFocus());
+
+        nationalId.setOnAction(e -> birthDate.requestFocus());
+
+        birthDate.setOnAction(e -> nationality.requestFocus());
+
+        nationality.setOnAction(e -> gender.requestFocus());
+
+        gender.setOnAction(e -> {
+            if (visiblePassword.isVisible()) {
+                visiblePassword.requestFocus();
+            } else {
+                password.requestFocus();
+            }
+        });
+
+        password.setOnAction(e -> focusConfirmPassword());
+
+        visiblePassword.setOnAction(e -> focusConfirmPassword());
+
+        confirmPassword.setOnAction(e -> registerButton.fire());
+
+        visibleConfirmPassword.setOnAction(e -> registerButton.fire());
+    }
+    // Focus the active confirm password field
+    private void focusConfirmPassword() {
+
+        if (visibleConfirmPassword.isVisible()) {
+            visibleConfirmPassword.requestFocus();
+        } else {
+            confirmPassword.requestFocus();
+        }
     }
 
     // Show or hide password
