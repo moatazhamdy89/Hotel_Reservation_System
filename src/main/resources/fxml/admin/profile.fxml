@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="gui.controller.admin.MyProfileController"
+            stylesheets="@../../css/admin.css"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            styleClass="admin-profile-scroll">
+
+    <content>
+
+        <VBox spacing="13"
+              styleClass="admin-profile-page">
+
+            <padding>
+                <Insets top="18" right="25"
+                        bottom="18" left="25"/>
+            </padding>
+
+            <!-- PAGE HEADER -->
+
+            <Label text="My Profile"
+                   styleClass="profile-title"/>
+
+            <Label text="Manage your administrator account at Elite Hotel."
+                   styleClass="profile-subtitle"
+                   wrapText="true"/>
+
+            <!-- PROFILE HEADER -->
+
+            <HBox spacing="17"
+                  alignment="CENTER_LEFT"
+                  styleClass="profile-hero">
+
+                <StackPane minWidth="68"
+                           minHeight="68"
+                           maxWidth="68"
+                           maxHeight="68"
+                           styleClass="profile-avatar">
+
+                    <Label fx:id="initials"
+                           styleClass="profile-initials"/>
+
+                </StackPane>
+
+                <VBox spacing="4">
+
+                    <Label text="ELITE HOTEL • ADMINISTRATOR"
+                           styleClass="profile-badge"/>
+
+                    <Label fx:id="fullName"
+                           styleClass="profile-name"
+                           wrapText="true"/>
+
+                    <Label fx:id="adminId"
+                           styleClass="profile-id"/>
+
+                </VBox>
+
+            </HBox>
+
+            <!-- DETAILS -->
+
+            <HBox spacing="15"
+                  alignment="TOP_LEFT"
+                  fillHeight="false">
+
+                <!-- PERSONAL INFORMATION -->
+
+                <VBox spacing="10"
+                      minWidth="0"
+                      prefWidth="400"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="profile-card">
+
+                    <Label text="Personal Information"
+                           styleClass="profile-card-title"/>
+
+                    <VBox spacing="3"
+                          styleClass="profile-field">
+
+                        <Label text="First name"
+                               styleClass="profile-field-title"/>
+
+                        <Label fx:id="firstName"
+                               styleClass="profile-field-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          styleClass="profile-field">
+
+                        <Label text="Last name"
+                               styleClass="profile-field-title"/>
+
+                        <Label fx:id="lastName"
+                               styleClass="profile-field-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          styleClass="profile-field">
+
+                        <Label text="Gender"
+                               styleClass="profile-field-title"/>
+
+                        <Label fx:id="gender"
+                               styleClass="profile-field-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          styleClass="profile-field">
+
+                        <Label text="Age"
+                               styleClass="profile-field-title"/>
+
+                        <Label fx:id="age"
+                               styleClass="profile-field-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          styleClass="profile-field">
+
+                        <Label text="National ID"
+                               styleClass="profile-field-title"/>
+
+                        <Label fx:id="nationalId"
+                               styleClass="profile-field-value"
+                               wrapText="true"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <!-- ACCOUNT INFORMATION -->
+
+                <VBox spacing="10"
+                      minWidth="0"
+                      prefWidth="400"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="profile-card">
+
+                    <Label text="Account Information"
+                           styleClass="profile-card-title"/>
+
+                    <VBox spacing="3"
+                          styleClass="profile-field">
+
+                        <Label text="Email address"
+                               styleClass="profile-field-title"/>
+
+                        <Label fx:id="email"
+                               styleClass="profile-field-value"
+                               wrapText="true"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          styleClass="profile-field">
+
+                        <Label text="User ID"
+                               styleClass="profile-field-title"/>
+
+                        <Label fx:id="userId"
+                               styleClass="profile-field-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="3"
+                          styleClass="profile-field">
+
+                        <Label text="Account type"
+                               styleClass="profile-field-title"/>
+
+                        <Label fx:id="role"
+                               styleClass="profile-field-value"/>
+
+                    </VBox>
+
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+
+    </content>
+
+</ScrollPane>

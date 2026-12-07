@@ -1,30 +1,31 @@
+
 package gui.controller.guest;
 
 import com.hotel.manager.EventBookingManager;
 import com.hotel.model.EventBooking;
 import com.hotel.model.EventHall;
 import com.hotel.model.Guest;
+import gui.utils.CustomAlert;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 
-import java.io.IOException;
 import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
+import java.net.URL;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 public class EventHallController {
+
     private final EventBookingManager manager = new EventBookingManager();
+
     private BorderPane guestRoot;
     private Guest guest;
     private EventHall hall;
@@ -37,39 +38,50 @@ public class EventHallController {
     @FXML private DatePicker eventDate;
     @FXML private TextField startTime, endTime;
 
-    public void setPageContext(BorderPane root, Guest currentGuest) {
+    public void setPageContext(BorderPane root, Guest guest) {
         guestRoot = root;
-        guest = currentGuest;
+        this.guest = guest;
+
         try {
             var halls = manager.findAllHalls();
+            hallsContainer.getChildren().clear();
             hallCount.setText(halls.size() + " event halls available");
-            for (EventHall item : halls) hallsContainer.getChildren().add(card(item));
-        } catch (Exception ex) {
+
+            for (EventHall item : halls)
+                hallsContainer.getChildren().add(createCard(item));
+
+        } catch (Exception e) {
             hallCount.setText("Could not load event halls.");
-            ex.printStackTrace();
         }
     }
 
-    private VBox card(EventHall item) {
-        StackPane picture = picture(item, 300, 150);
+    private VBox createCard(EventHall item) {
         Label name = new Label(item.getHallName());
         name.getStyleClass().add("hall-name");
         name.setWrapText(true);
-        Label location = new Label("Location: " + item.getLocation());
-        Label capacity = new Label("Capacity: " + item.getMaxCapacity() + " guests");
+
         Label price = new Label("Rental Price: " + money(item.getRentalPrice()));
         price.getStyleClass().add("hall-price");
-        Label deposit = new Label("Deposit (20%): " + money(EventBooking.calculateDeposit(item)));
+
         Button book = new Button("Book Now");
         book.getStyleClass().add("hall-button");
         book.setMaxWidth(Double.MAX_VALUE);
         book.setOnAction(e -> openBookingForm(item));
-        VBox details = new VBox(9, name, location, capacity, price, deposit, book);
+
+        VBox details = new VBox(9, name,
+                new Label("Location: " + item.getLocation()),
+                new Label("Capacity: " + item.getMaxCapacity() + " guests"),
+                price,
+                new Label("Deposit (20%): " + money(EventBooking.calculateDeposit(item))),
+                book);
+
         details.getStyleClass().add("hall-details");
-        VBox card = new VBox(picture, details);
+
+        VBox card = new VBox(picture(item, 300, 150), details);
         card.getStyleClass().add("hall-card");
         card.setPrefWidth(300);
         card.setMaxWidth(300);
+
         return card;
     }
 
@@ -79,118 +91,137 @@ public class EventHallController {
         pane.setMinSize(width, height);
         pane.setPrefSize(width, height);
         pane.setMaxSize(width, height);
-        var url = getClass().getResource("/images/events/hall_" + item.getHallId() + ".jpg");
-        if (url == null) url = getClass().getResource("/images/events/default.jpg");
+
+        URL url = getClass().getResource("/images/events/hall_" + item.getHallId() + ".jpg");
+
+        if (url == null)
+            url = getClass().getResource("/images/events/default.jpg");
+
         if (url != null) {
-            Image image = new Image(url.toExternalForm());
-            if (!image.isError() && image.getWidth() > 0 && image.getHeight() > 0) {
-                double w = Math.min(image.getWidth(), image.getHeight() * width / height);
-                double h = Math.min(image.getHeight(), image.getWidth() * height / width);
-                ImageView view = new ImageView(image);
-                view.setViewport(new Rectangle2D((image.getWidth()-w)/2, (image.getHeight()-h)/2, w, h));
-                view.setFitWidth(width);
-                view.setFitHeight(height);
-                pane.getChildren().add(view);
+            ImageView image = new ImageView(new Image(url.toExternalForm()));
+
+            if (!image.getImage().isError()) {
+                image.setFitWidth(width);
+                image.setFitHeight(height);
+                image.setPreserveRatio(true);
+                pane.getChildren().add(image);
                 return pane;
             }
         }
+
         pane.getChildren().add(new Label(item.getHallName()));
         return pane;
     }
 
     private void openBookingForm(EventHall item) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/guest/event-booking.fxml"));
-            Node form = loader.load();
+            FXMLLoader loader = loader("event-booking");
+            Node page = loader.load();
+
             EventHallController controller = loader.getController();
-            controller.setBookingContext(guestRoot, guest, item);
-            guestRoot.setCenter(form);
-        } catch (IOException ex) {
-            new Alert(Alert.AlertType.ERROR, "Could not open event booking form.").showAndWait();
-            ex.printStackTrace();
+            controller.guestRoot = guestRoot;
+            controller.guest = guest;
+            controller.hall = item;
+            controller.showHallDetails();
+
+            guestRoot.setCenter(page);
+
+        } catch (Exception e) {
+            showError("Could not open booking form.");
         }
     }
 
-    private void setBookingContext(BorderPane root, Guest currentGuest, EventHall selectedHall) {
-        guestRoot = root;
-        guest = currentGuest;
-        hall = selectedHall;
+    private void showHallDetails() {
         selectedImage.getChildren().setAll(picture(hall, 360, 200));
+
         hallName.setText(hall.getHallName());
         hallLocation.setText("Location: " + hall.getLocation());
         hallCapacity.setText("Capacity: " + hall.getMaxCapacity() + " guests");
-        rentalPrice.setText(money(hall.getRentalPrice()));
+
+        BigDecimal price = hall.getRentalPrice();
         BigDecimal deposit = EventBooking.calculateDeposit(hall);
-        summaryRental.setText(money(hall.getRentalPrice()));
+
+        rentalPrice.setText(money(price));
+        summaryRental.setText(money(price));
         summaryDeposit.setText(money(deposit));
-        summaryRemaining.setText(money(hall.getRentalPrice().subtract(deposit)));
+        summaryRemaining.setText(money(price.subtract(deposit)));
     }
 
     @FXML
     private void continueToPayment() {
         try {
-            if (guest == null) throw new IllegalArgumentException("Please log in first.");
-            if (eventDate.getValue() == null) throw new IllegalArgumentException("Please select an event date.");
-            LocalTime from = readTime(startTime);
-            LocalTime to = readTime(endTime);
-            LocalDateTime start = LocalDateTime.of(eventDate.getValue(), from);
-            LocalDateTime end = LocalDateTime.of(eventDate.getValue(), to);
-            if (!start.isAfter(LocalDateTime.now()))
-                throw new IllegalArgumentException("Start date and time must be in the future.");
-            if (!end.isAfter(start))
-                throw new IllegalArgumentException("End time must be after start time on the same event date.");
-            if (!manager.isHallAvailable(hall, start, end))
-                throw new IllegalArgumentException("The selected hall is unavailable during this period.");
+            if (guest == null)
+                throw new IllegalArgumentException("Please log in first.");
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/guest/payment.fxml"));
-            Node paymentPage = loader.load();
+            if (eventDate.getValue() == null)
+                throw new IllegalArgumentException("Select an event date.");
+
+            LocalDateTime start = LocalDateTime.of(eventDate.getValue(), readTime(startTime));
+            LocalDateTime end = LocalDateTime.of(eventDate.getValue(), readTime(endTime));
+
+            if (!start.isAfter(LocalDateTime.now()))
+                throw new IllegalArgumentException("Start time must be in the future.");
+
+            if (!end.isAfter(start))
+                throw new IllegalArgumentException("End time must be after start time.");
+
+            if (!manager.isHallAvailable(hall, start, end))
+                throw new IllegalArgumentException("Hall is unavailable.");
+
+            FXMLLoader loader = loader("payment");
+            Node page = loader.load();
+
             EventBooking booking = new EventBooking(hall, guest, start, end);
-            if (!manager.addBooking(booking)) {
-                message.setText("Booking could not be saved. Check availability.");
-                return;
-            }
+
+            if (!manager.addBooking(booking))
+                throw new IllegalArgumentException("Booking could not be saved.");
+
             PaymentController payment = loader.getController();
-            payment.setEventPaymentData(booking, this::returnToHalls);
-            payment.setOnPaymentSuccess(this::returnToHalls);
-            guestRoot.setCenter(paymentPage);
-        } catch (Exception ex) {
-            message.setText(ex.getMessage() == null ? "Something went wrong." : ex.getMessage());
-            ex.printStackTrace();
+            payment.setEventPaymentData(booking, this::backToHalls);
+            payment.setOnPaymentSuccess(this::backToHalls);
+
+            guestRoot.setCenter(page);
+
+        } catch (Exception e) {
+            message.setText(e.getMessage() == null ? "Something went wrong." : e.getMessage());
+        }
+    }
+
+    private LocalTime readTime(TextField field) {
+        try {
+            return LocalTime.parse(field.getText().trim(),
+                    DateTimeFormatter.ofPattern("H:mm"));
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Enter time in HH:mm format.");
         }
     }
 
     @FXML
     private void backToHalls() {
-        returnToHalls();
-    }
-
-    private LocalTime readTime(TextField field) {
-        if (field.getText() == null || field.getText().isBlank())
-            throw new IllegalArgumentException("Please enter both start and end times.");
         try {
-            return LocalTime.parse(field.getText().trim(), DateTimeFormatter.ofPattern("H:mm"));
-        } catch (Exception ex) {
-            throw new IllegalArgumentException("Enter times in HH:mm format (for example, 18:00).");
-        }
-    }
-
-    private void returnToHalls() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/guest/event-halls.fxml"));
+            FXMLLoader loader = loader("event-halls");
             Node page = loader.load();
+
             EventHallController controller = loader.getController();
             controller.setPageContext(guestRoot, guest);
+
             guestRoot.setCenter(page);
-        } catch (IOException ex) {
-            ex.printStackTrace();
+
+        } catch (Exception e) {
+            showError("Could not open event halls.");
         }
+    }
+
+    private FXMLLoader loader(String page) {
+        return new FXMLLoader(getClass().getResource("/fxml/guest/" + page + ".fxml"));
     }
 
     private String money(BigDecimal amount) {
-        if (amount == null) return "0.00 EGP";
-        DecimalFormat format = new DecimalFormat("#,##0.00",
-                DecimalFormatSymbols.getInstance(Locale.US));
-        format.setRoundingMode(RoundingMode.HALF_UP);
-        return format.format(amount) + " EGP";
+        return String.format(Locale.US, "%,.2f EGP",
+                amount == null ? BigDecimal.ZERO : amount);
+    }
+
+    private void showError(String message) {
+        CustomAlert.error(guestRoot.getScene().getWindow(), "Error", message);
     }
 }
