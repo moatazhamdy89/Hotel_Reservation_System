@@ -49,6 +49,20 @@ public class LoginController {
 
         passwordField.setVisible(true);
         passwordField.setManaged(true);
+
+        // Enter Keyboard Navigation
+
+        emailField.setOnAction(e -> {
+            if (visiblePassword.isVisible()) {
+                visiblePassword.requestFocus();
+            } else {
+                passwordField.requestFocus();
+            }
+        });
+
+        passwordField.setOnAction(e -> loginButton.fire());
+
+        visiblePassword.setOnAction(e -> loginButton.fire());
     }
 
 
