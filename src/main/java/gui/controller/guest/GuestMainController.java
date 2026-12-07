@@ -4,19 +4,17 @@ import com.hotel.manager.RoomManager;
 import com.hotel.model.*;
 import gui.navigation.SceneManager;
 import gui.utils.CustomAlert;
+import gui.utils.RoomCardHelper;
+import gui.utils.SidebarHelper;
 
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 
 import java.math.BigDecimal;
-import java.net.URL;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.concurrent.Callable;
@@ -73,8 +71,6 @@ public class GuestMainController {
         loadRooms();
     }
 
-    // ==================== ROOMS ====================
-
     private void loadRooms() {
         statusLabel.setText("Loading rooms from database...");
 
@@ -105,72 +101,10 @@ public class GuestMainController {
         List<Room> shuffled = new ArrayList<>(rooms);
         Collections.shuffle(shuffled);
 
-        shuffled.forEach(room ->
-                roomsContainer.getChildren().add(createRoomCard(room)));
-    }
-
-    private HBox createRoomCard(Room room) {
-        String type = typeName(room);
-
-        StackPane picture = new StackPane();
-        picture.setMinSize(205, 145);
-        picture.setPrefSize(205, 145);
-        picture.setMaxSize(205, 145);
-        picture.getStyleClass().add("room-image-placeholder");
-
-        var url = getClass().getResource("/images/rooms/"
-                + type.toLowerCase(Locale.ROOT) + ".jpg");
-
-        if (url != null) {
-            ImageView image = new ImageView(new Image(url.toExternalForm()));
-            image.setFitWidth(205);
-            image.setFitHeight(145);
-            image.setPreserveRatio(false);
-            picture.getChildren().add(image);
-        } else {
-            picture.getChildren().add(new Label(type + " Room"));
+        for (Room room : shuffled) {
+            roomsContainer.getChildren().add(RoomCardHelper.createRoomCard(
+                    room, button -> reserveType(room, button)));
         }
-
-        String description = room.getDescription();
-
-        VBox info = new VBox(12,
-                label(type + " Room", "room-title"),
-                label(description == null || description.isBlank()
-                                ? "No description available." : description,
-                        "room-description"),
-                label("Up to " + room.getMaxGuests()
-                                + " guests | View: " + room.getViewType(),
-                        "room-details"));
-
-        HBox.setHgrow(info, Priority.ALWAYS);
-
-        Label price = label(room.getBasePrice() == null
-                        ? "Price unavailable"
-                        : room.getBasePrice().toPlainString() + " EGP base / night",
-                "room-price");
-
-        Button reserve = new Button("Reserve");
-        reserve.getStyleClass().add("reserve-button");
-        reserve.setPrefSize(115, 38);
-        reserve.setOnAction(e -> reserveType(room, reserve));
-
-        VBox right = new VBox(20, price, reserve);
-        right.setAlignment(Pos.CENTER_RIGHT);
-        right.setPrefWidth(170);
-
-        HBox card = new HBox(18, picture, info, right);
-        card.setAlignment(Pos.CENTER_LEFT);
-        card.getStyleClass().add("guest-room-card");
-
-        return card;
-    }
-
-    private String typeName(Room room) {
-        if (room instanceof SingleRoom) return "Single";
-        if (room instanceof DoubleRoom) return "Double";
-        if (room instanceof SuiteRoom) return "Suite";
-        if (room instanceof VIPRoom) return "VIP";
-        return "Unknown";
     }
 
     private Class<? extends Room> typeClass(String type) {
@@ -241,7 +175,7 @@ public class GuestMainController {
     private void reserveType(Room room, Button reserveButton) {
         if (reservationInProgress) return;
 
-        String type = typeName(room);
+        String type = RoomCardHelper.typeName(room);
         roomTypeCombo.setValue(type);
 
         if (!validDates()) return;
@@ -298,8 +232,6 @@ public class GuestMainController {
         }
     }
 
-    // ==================== NAVIGATION ====================
-
     @FXML
     private void showBooking() {
         guestRoot.setCenter(bookingPage);
@@ -308,109 +240,52 @@ public class GuestMainController {
 
     @FXML
     private void showMyReservations() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(
-                    "/fxml/guest/my-reservations.fxml"));
-
-            Node page = loader.load();
-            MyReservationsController controller = loader.getController();
-
-            controller.setGuestData(currentGuest, this::showBooking);
-            guestRoot.setCenter(page);
-            highlightNavigation("My Reservations");
-
-        } catch (Exception e) {
-            showReservationError("Could not open My Reservations.", e);
-        }
+        openPage("my-reservations", "My Reservations",
+                (MyReservationsController controller) -> controller.setGuestData(currentGuest, this::showBooking));
     }
 
     @FXML
     private void showMyInvoices() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(
-                    "/fxml/guest/my-invoices.fxml"));
-
-            Node page = loader.load();
-            MyInvoicesController controller = loader.getController();
-
-            controller.setGuestData(currentGuest);
-            guestRoot.setCenter(page);
-            highlightNavigation("My Invoices");
-
-        } catch (Exception e) {
-            showReservationError("Could not open My Invoices.", e);
-        }
+        openPage("my-invoices", "My Invoices",
+                (MyInvoicesController controller) -> controller.setGuestData(currentGuest));
     }
 
     @FXML
     private void showEventHalls() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(
-                    "/fxml/guest/event-halls.fxml"));
-            Node page = loader.load();
-            EventHallController controller = loader.getController();
-            controller.setPageContext(guestRoot, currentGuest);
-
-            guestRoot.setCenter(page);
-            highlightNavigation("Events");
-
-        } catch (Exception e) {
-            showReservationError("Could not open Event Halls.", e);
-        }
+        openPage("event-halls", "Events",
+                (EventHallController controller) -> controller.setPageContext(guestRoot, currentGuest));
     }
 
     @FXML
     private void showServices() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(
-                    "/fxml/guest/services.fxml"));
-            Node page = loader.load();
-            ServicesController controller = loader.getController();
-            controller.setGuest(currentGuest);
-
-            guestRoot.setCenter(page);
-            highlightNavigation("Services");
-
-        } catch (Exception e) {
-            showReservationError("Could not open Services.", e);
-        }
+        openPage("services", "Services",
+                (ServicesController controller) -> controller.setGuest(currentGuest));
     }
 
     @FXML
     private void showReviews() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(
-                    "/fxml/guest/reviews.fxml"));
-            Node page = loader.load();
-            ReviewsController controller = loader.getController();
-            controller.setGuest(currentGuest);
-
-            guestRoot.setCenter(page);
-            highlightNavigation("Reviews");
-
-        } catch (Exception e) {
-            showReservationError("Could not open Reviews.", e);
-        }
+        openPage("reviews", "Reviews",
+                (ReviewsController controller) -> controller.setGuest(currentGuest));
     }
 
     @FXML
     private void showMyProfile() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(
-                    "/fxml/guest/my-profile.fxml"));
-            Node page = loader.load();
-            MyProfileController controller = loader.getController();
-            controller.setGuest(currentGuest);
-
-            guestRoot.setCenter(page);
-            highlightNavigation("My Profile");
-
-        } catch (Exception e) {
-            showReservationError("Could not open My Profile.", e);
-        }
+        openPage("my-profile", "My Profile",
+                (MyProfileController controller) -> controller.setGuest(currentGuest));
     }
 
-    // ==================== BACKGROUND TASKS ====================
+    private <T> void openPage(String file, String title, Consumer<T> setup) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/fxml/guest/" + file + ".fxml"));
+            Node page = loader.load();
+            setup.accept(loader.getController());
+            guestRoot.setCenter(page);
+            highlightNavigation(title);
+        } catch (Exception e) {
+            showReservationError("Could not open " + title + ".", e);
+        }
+    }
 
     private <T> void runTask(Callable<T> work, Consumer<T> success) {
         runTask(work, success, () -> {});
@@ -456,13 +331,6 @@ public class GuestMainController {
         roomsContainer.setDisable(busy);
     }
 
-    private Label label(String text, String style) {
-        Label label = new Label(text);
-        label.getStyleClass().add(style);
-        label.setWrapText(true);
-        return label;
-    }
-
     private void showReservationError(String message, Throwable error) {
         if (error != null) error.printStackTrace();
 
@@ -483,8 +351,6 @@ public class GuestMainController {
             currentGuest = null;
         }
     }
-
-    // ==================== SIDEBAR ====================
 
     private void highlightNavigation(String selectedPage) {
         for (Node node : guestRoot.getLeft()
@@ -527,12 +393,6 @@ public class GuestMainController {
 
         if (fileName == null) return;
 
-        URL imageUrl = getClass().getResource(
-                "/images/icons/sidebar-icons/" + fileName);
-
-        if (imageUrl != null &&
-                button.getGraphic() instanceof ImageView icon) {
-            icon.setImage(new Image(imageUrl.toExternalForm()));
-        }
+        SidebarHelper.updateIcon(button, "/images/icons/sidebar-icons/" + fileName);
     }
 }

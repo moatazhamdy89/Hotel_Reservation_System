@@ -522,3 +522,114 @@
 .services-tabs .tab-content-area {
     -fx-background-color: transparent;
 }
+
+/* =========================================
+   ELITE HOTEL - ADMIN PROFILE
+   ========================================= */
+
+
+/* MAIN BACKGROUND */
+
+.admin-profile-scroll {
+    -fx-background: #FCF7F3;
+    -fx-background-color: #FCF7F3;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+}
+
+.admin-profile-scroll > .viewport {
+    -fx-background-color: #FCF7F3;
+}
+
+.admin-profile-page {
+    -fx-background-color: #FCF7F3;
+    -fx-font-family: "Segoe UI";
+}
+
+
+/* PAGE HEADER */
+
+.admin-profile-page .profile-title {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+.admin-profile-page .profile-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #666666;
+}
+
+
+/* PROFILE HEADER */
+
+.admin-profile-page .profile-hero {
+    -fx-background-color: #102344;
+    -fx-background-radius: 14;
+    -fx-padding: 17 22 17 22;
+}
+
+.admin-profile-page .profile-avatar {
+    -fx-background-color: #E6B75C;
+    -fx-background-radius: 50;
+}
+
+.admin-profile-page .profile-initials {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+.admin-profile-page .profile-badge {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E6B75C;
+}
+
+.admin-profile-page .profile-name {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.admin-profile-page .profile-id {
+    -fx-font-size: 13px;
+    -fx-text-fill: #D8DFEB;
+}
+
+
+/* INFORMATION CARDS */
+
+.admin-profile-page .profile-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: #E7DED1;
+    -fx-padding: 17;
+}
+
+.admin-profile-page .profile-card-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+
+/* INFORMATION FIELDS */
+
+.admin-profile-page .profile-field {
+    -fx-padding: 0 0 6 0;
+    -fx-border-color:
+            transparent transparent #EFEAE2 transparent;
+}
+
+.admin-profile-page .profile-field-title {
+    -fx-font-size: 11px;
+    -fx-text-fill: #777777;
+}
+
+.admin-profile-page .profile-field-value {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}

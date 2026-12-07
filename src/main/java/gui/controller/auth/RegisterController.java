@@ -6,11 +6,11 @@ import com.hotel.model.Guest;
 import com.hotel.utils.Validation;
 import gui.navigation.SceneManager;
 import gui.utils.CustomAlert;
+import gui.utils.PasswordHelper;
 
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 
@@ -26,39 +26,19 @@ public class RegisterController {
     @FXML private StackPane root;
     @FXML private ImageView background;
 
-    @FXML private TextField firstName;
-    @FXML private TextField lastName;
-    @FXML private TextField email;
-    @FXML private TextField phone;
-    @FXML private TextField nationalId;
-    @FXML private TextField nationality;
-
+    @FXML private TextField firstName, lastName, email;
+    @FXML private TextField phone, nationalId, nationality;
     @FXML private DatePicker birthDate;
     @FXML private ComboBox<String> gender;
 
-    // Password fields
-    @FXML private PasswordField password;
-    @FXML private PasswordField confirmPassword;
+    @FXML private PasswordField password, confirmPassword;
+    @FXML private TextField visiblePassword, visibleConfirmPassword;
+    @FXML private ImageView passwordEyeIcon, confirmPasswordEyeIcon;
 
-    // Visible password fields
-    @FXML private TextField visiblePassword;
-    @FXML private TextField visibleConfirmPassword;
-
-    // Eye icons
-    @FXML private ImageView passwordEyeIcon;
-    @FXML private ImageView confirmPasswordEyeIcon;
-
-    // Validation labels
-    @FXML private Label firstNameError;
-    @FXML private Label lastNameError;
-    @FXML private Label emailError;
-    @FXML private Label phoneError;
-    @FXML private Label nationalIdError;
-    @FXML private Label birthDateError;
-    @FXML private Label nationalityError;
-    @FXML private Label genderError;
-    @FXML private Label passwordError;
-    @FXML private Label confirmPasswordError;
+    @FXML private Label firstNameError, lastNameError, emailError;
+    @FXML private Label phoneError, nationalIdError, birthDateError;
+    @FXML private Label nationalityError, genderError;
+    @FXML private Label passwordError, confirmPasswordError;
 
     @FXML private Button registerButton;
     @FXML private Label message;
@@ -69,327 +49,141 @@ public class RegisterController {
 
     @FXML
     private void initialize() {
-
         background.fitWidthProperty().bind(root.widthProperty());
         background.fitHeightProperty().bind(root.heightProperty());
 
         gender.getItems().addAll("Male", "Female");
 
-        // Synchronize password fields
-        visiblePassword.textProperty().bindBidirectional(
-                password.textProperty()
-        );
+        PasswordHelper.setup(password, visiblePassword);
+        PasswordHelper.setup(confirmPassword, visibleConfirmPassword);
 
-        visibleConfirmPassword.textProperty().bindBidirectional(
-                confirmPassword.textProperty()
-        );
-
-        // Hide visible fields initially
-        visiblePassword.setVisible(false);
-        visiblePassword.setManaged(false);
-
-        visibleConfirmPassword.setVisible(false);
-        visibleConfirmPassword.setManaged(false);
-
-        password.setVisible(true);
-        password.setManaged(true);
-
-        confirmPassword.setVisible(true);
-        confirmPassword.setManaged(true);
-
-        // Enter Keyboard Navigation
         firstName.setOnAction(e -> lastName.requestFocus());
-
         lastName.setOnAction(e -> email.requestFocus());
-
         email.setOnAction(e -> phone.requestFocus());
-
         phone.setOnAction(e -> nationalId.requestFocus());
-
         nationalId.setOnAction(e -> birthDate.requestFocus());
-
         birthDate.setOnAction(e -> nationality.requestFocus());
-
         nationality.setOnAction(e -> gender.requestFocus());
 
         gender.setOnAction(e -> {
-            if (visiblePassword.isVisible()) {
+            if (visiblePassword.isVisible())
                 visiblePassword.requestFocus();
-            } else {
+            else
                 password.requestFocus();
-            }
         });
 
         password.setOnAction(e -> focusConfirmPassword());
-
         visiblePassword.setOnAction(e -> focusConfirmPassword());
 
         confirmPassword.setOnAction(e -> registerButton.fire());
-
         visibleConfirmPassword.setOnAction(e -> registerButton.fire());
     }
-    // Focus the active confirm password field
-    private void focusConfirmPassword() {
 
-        if (visibleConfirmPassword.isVisible()) {
+    private void focusConfirmPassword() {
+        if (visibleConfirmPassword.isVisible())
             visibleConfirmPassword.requestFocus();
-        } else {
+        else
             confirmPassword.requestFocus();
-        }
     }
 
-    // Show or hide password
     @FXML
     private void togglePassword() {
-
-        togglePasswordVisibility(
-                password,
-                visiblePassword,
-                passwordEyeIcon
-        );
+        PasswordHelper.toggle(password, visiblePassword, passwordEyeIcon);
     }
 
-    // Show or hide confirm password
     @FXML
     private void toggleConfirmPassword() {
-
-        togglePasswordVisibility(
-                confirmPassword,
-                visibleConfirmPassword,
-                confirmPasswordEyeIcon
-        );
+        PasswordHelper.toggle(confirmPassword, visibleConfirmPassword,
+                confirmPasswordEyeIcon);
     }
 
-    // Shared password visibility logic
-    private void togglePasswordVisibility(
-            PasswordField hiddenField,
-            TextField visibleField,
-            ImageView eyeIcon) {
+    private boolean validateFields() {
+        showFieldError(firstNameError, firstName.getText().isBlank()
+                ? "First name is required" : "");
 
-        boolean show = !visibleField.isVisible();
+        showFieldError(lastNameError, lastName.getText().isBlank()
+                ? "Last name is required" : "");
 
-        int caretPosition = show
-                ? hiddenField.getCaretPosition()
-                : visibleField.getCaretPosition();
+        showFieldError(emailError, !Validation.isValidEmail(email.getText())
+                ? "Invalid email format" : "");
 
-        visibleField.setVisible(show);
-        visibleField.setManaged(show);
+        showFieldError(phoneError, !phone.getText().trim().matches("^\\+?[0-9]{11}$")
+                ? "Invalid phone number" : "");
 
-        hiddenField.setVisible(!show);
-        hiddenField.setManaged(!show);
+        showFieldError(nationalIdError, !nationalId.getText().matches("[0-9]{14}")
+                ? "National ID must be 14 digits" : "");
 
-        String iconPath = show
-                ? "/images/eye.png"
-                : "/images/eye-off.png";
+        LocalDate date = birthDate.getValue();
+        String dateError = "";
 
-        java.net.URL iconUrl = getClass().getResource(iconPath);
+        if (date == null)
+            dateError = "Date of birth is required";
+        else if (date.isAfter(LocalDate.now()))
+            dateError = "Invalid date of birth";
+        else if (Period.between(date, LocalDate.now()).getYears() < 18)
+            dateError = "You must be at least 18 years old";
 
-        if (iconUrl != null) {
+        showFieldError(birthDateError, dateError);
 
-            eyeIcon.setImage(
-                    new Image(iconUrl.toExternalForm())
-            );
+        showFieldError(nationalityError, nationality.getText().isBlank()
+                ? "Nationality is required" : "");
+
+        showFieldError(genderError, gender.getValue() == null
+                ? "Please select your gender" : "");
+
+        List<String> problems = Validation.passwordProblems(
+                password.getText(), email.getText());
+
+        showFieldError(passwordError, String.join("; ", problems));
+
+        showFieldError(confirmPasswordError,
+                !password.getText().equals(confirmPassword.getText())
+                        ? "Passwords do not match" : "");
+
+        Label[] errors = {
+                firstNameError, lastNameError, emailError, phoneError,
+                nationalIdError, birthDateError, nationalityError,
+                genderError, passwordError, confirmPasswordError
+        };
+
+        for (Label error : errors) {
+            if (error.isVisible())
+                return false;
         }
 
-        TextField activeField = show
-                ? visibleField
-                : hiddenField;
-
-        activeField.requestFocus();
-        activeField.positionCaret(caretPosition);
+        return true;
     }
 
     @FXML
     private void handleRegister() {
-
-        Label[] errorLabels = {
-                firstNameError, lastNameError,
-                emailError, phoneError,
-                nationalIdError, birthDateError,
-                nationalityError, genderError,
-                passwordError, confirmPasswordError
-        };
-
-        for (Label errorLabel : errorLabels) {
-            showFieldError(errorLabel, "");
-        }
-
         message.setText("");
-        boolean valid = true;
 
-        if (firstName.getText().isBlank()) {
-
-            showFieldError(
-                    firstNameError,
-                    "First name is required"
-            );
-
-            valid = false;
-        }
-
-        if (lastName.getText().isBlank()) {
-
-            showFieldError(
-                    lastNameError,
-                    "Last name is required"
-            );
-
-            valid = false;
-        }
-
-        if (!Validation.isValidEmail(email.getText())) {
-
-            showFieldError(
-                    emailError,
-                    "Invalid email format"
-            );
-
-            valid = false;
-        }
-
-        if (!phone.getText().trim().matches("^\\+?[0-9]{11}$")) {
-
-            showFieldError(
-                    phoneError,
-                    "Invalid phone number"
-            );
-
-            valid = false;
-        }
-
-        if (!nationalId.getText().matches("[0-9]{14}")) {
-
-            showFieldError(
-                    nationalIdError,
-                    "National ID must be 14 digits"
-            );
-
-            valid = false;
-        }
-
-        int age = 0;
-
-        if (birthDate.getValue() == null) {
-
-            showFieldError(
-                    birthDateError,
-                    "Date of birth is required"
-            );
-
-            valid = false;
-
-        } else if (birthDate.getValue().isAfter(LocalDate.now())) {
-
-            showFieldError(
-                    birthDateError,
-                    "Invalid date of birth"
-            );
-
-            valid = false;
-
-        } else {
-
-            age = Period.between(
-                    birthDate.getValue(),
-                    LocalDate.now()
-            ).getYears();
-
-            if (age < 18) {
-
-                showFieldError(
-                        birthDateError,
-                        "You must be at least 18 years old"
-                );
-
-                valid = false;
-            }
-        }
-
-        if (nationality.getText().isBlank()) {
-
-            showFieldError(
-                    nationalityError,
-                    "Nationality is required"
-            );
-
-            valid = false;
-        }
-
-        if (gender.getValue() == null) {
-
-            showFieldError(
-                    genderError,
-                    "Please select your gender"
-            );
-
-            valid = false;
-        }
-
-        List<String> passwordProblems =
-                Validation.passwordProblems(
-                        password.getText(),
-                        email.getText()
-                );
-
-        if (!passwordProblems.isEmpty()) {
-
-            showFieldError(
-                    passwordError,
-                    String.join("; ", passwordProblems)
-            );
-
-            valid = false;
-        }
-
-        if (!password.getText().equals(confirmPassword.getText())) {
-
-            showFieldError(
-                    confirmPasswordError,
-                    "Passwords do not match"
-            );
-
-            valid = false;
-        }
-
-        if (!valid) {
+        if (!validateFields())
             return;
-        }
 
-        String enteredNationalId = nationalId.getText();
-        String enteredFirstName = firstName.getText();
-        String enteredLastName = lastName.getText();
-        String enteredGender = gender.getValue();
-        String enteredEmail = email.getText();
-        String enteredPassword = password.getText();
-        String enteredNationality = nationality.getText();
-        String enteredPhone = phone.getText();
+        String id = nationalId.getText();
+        String first = firstName.getText();
+        String last = lastName.getText();
+        String selectedGender = gender.getValue();
+        String mail = email.getText();
+        String pass = password.getText();
+        String nation = nationality.getText();
+        String mobile = phone.getText();
 
-        int enteredAge = age;
+        int age = Period.between(birthDate.getValue(), LocalDate.now()).getYears();
 
         registerButton.setDisable(true);
         message.setText("Creating your account...");
 
         Task<Guest> task = new Task<>() {
-
             @Override
             protected Guest call() {
-
-                return userManager.registerGuest(
-                        enteredNationalId,
-                        enteredFirstName,
-                        enteredLastName,
-                        enteredGender,
-                        enteredAge,
-                        enteredEmail,
-                        enteredPassword,
-                        enteredNationality,
-                        enteredPhone
-                );
+                return userManager.registerGuest(id, first, last,
+                        selectedGender, age, mail, pass, nation, mobile);
             }
         };
 
-        task.setOnSucceeded(event -> {
-
+        task.setOnSucceeded(e -> {
             registerButton.setDisable(false);
             message.setText("");
 
@@ -398,44 +192,31 @@ public class RegisterController {
                     "Registration Successful!",
                     "Your account has been created successfully."
                             + "\n\nWelcome to Elite Hotel. "
-                            + "You can now log in and start "
-                            + "exploring your next stay.",
+                            + "You can now log in and start exploring your next stay.",
                     "Continue to Login"
             );
 
             openLogin();
         });
 
-        task.setOnFailed(event -> {
-
+        task.setOnFailed(e -> {
             registerButton.setDisable(false);
             message.setText("");
 
             Throwable error = task.getException();
 
             if (error instanceof IllegalArgumentException) {
+                String text = error.getMessage();
 
-                String errorMessage = error.getMessage();
-
-                if (errorMessage != null
-                        && errorMessage.contains("already registered")) {
-
-                    showFieldError(emailError, errorMessage);
-
-                } else {
-
-                    message.setText(errorMessage);
-                }
-
+                if (text != null && text.contains("already registered"))
+                    showFieldError(emailError, text);
+                else
+                    message.setText(text);
             } else {
+                message.setText("Registration failed. Please try again.");
 
-                message.setText(
-                        "Registration failed. Please try again."
-                );
-
-                if (error != null) {
+                if (error != null)
                     error.printStackTrace();
-                }
             }
         });
 
@@ -444,20 +225,16 @@ public class RegisterController {
         thread.start();
     }
 
-    @FXML
-    private void openLogin() {
-
-        sceneManager.switchToFXML(
-                "/fxml/auth/login.fxml"
-        );
-    }
-
     private void showFieldError(Label label, String text) {
-
         boolean hasError = text != null && !text.isEmpty();
 
         label.setText(hasError ? text : "");
         label.setVisible(hasError);
         label.setManaged(hasError);
+    }
+
+    @FXML
+    private void openLogin() {
+        sceneManager.switchToFXML("/fxml/auth/login.fxml");
     }
 }

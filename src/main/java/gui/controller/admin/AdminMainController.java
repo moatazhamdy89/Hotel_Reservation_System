@@ -186,6 +186,10 @@ public class AdminMainController {
             } else if (controller instanceof EventBookingsController eventController) {
 
                 eventController.setAdmin(currentAdmin);
+
+            } else if (controller instanceof MyProfileController profileController) {
+
+                profileController.setAdmin(currentAdmin);
             }
 
             contentArea.getChildren().setAll(page);

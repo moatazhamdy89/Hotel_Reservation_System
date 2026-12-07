@@ -5,6 +5,7 @@ import com.hotel.manager.ReservationManager;
 import com.hotel.model.Guest;
 import com.hotel.model.Reservation;
 
+import gui.utils.CustomAlert;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -68,12 +69,15 @@ public class MyReservationsController {
 
         int guestId = currentGuest.getUserID();
 
-        runTask(() -> manager.findAllReservations().stream()
-                .filter(r -> r.getGuest() != null
-                        && r.getGuest().getUserID() == guestId)
-                .sorted(Comparator.comparingInt(
-                        Reservation::getReservationId).reversed())
-                .toList(), result -> {
+        runTask(() -> {
+            List<Reservation> result = new ArrayList<>();
+            for (Reservation r : manager.findAllReservations()) {
+                if (r.getGuest() != null && r.getGuest().getUserID() == guestId)
+                    result.add(r);
+            }
+            result.sort((a, b) -> Integer.compare(b.getReservationId(), a.getReservationId()));
+            return result;
+        }, result -> {
             reservations = result;
             displayReservations();
         });
@@ -82,8 +86,11 @@ public class MyReservationsController {
     private void displayReservations() {
         reservationsContainer.getChildren().clear();
 
-        List<Reservation> filtered = reservations.stream()
-                .filter(this::matchesFilter).toList();
+        List<Reservation> filtered = new ArrayList<>();
+        for (Reservation r : reservations) {
+            if (matchesFilter(r))
+                filtered.add(r);
+        }
 
         reservationCountLabel.setText(filtered.size() + " Reservations");
 
@@ -94,8 +101,8 @@ public class MyReservationsController {
                 ? "You don't have any reservations yet."
                 : "No reservations match this filter.");
 
-        filtered.forEach(r ->
-                reservationsContainer.getChildren().add(createCard(r)));
+        for (Reservation r : filtered)
+            reservationsContainer.getChildren().add(createCard(r));
     }
 
     private boolean matchesFilter(Reservation r) {
@@ -129,7 +136,7 @@ public class MyReservationsController {
                 status.name().toLowerCase(Locale.ROOT).replace("_", "-"));
 
         ImageView image = new ImageView();
-        var imageUrl = getClass().getResource("/images/rooms/"
+        java.net.URL imageUrl = getClass().getResource("/images/rooms/"
                 + roomType.toLowerCase(Locale.ROOT) + ".jpg");
 
         if (imageUrl != null)
@@ -209,8 +216,6 @@ public class MyReservationsController {
             actions.getChildren().add(cancelButton);
         }
 
-
-
         VBox card = new VBox(20, header, new Separator(),
                 details, prices);
 
@@ -224,14 +229,9 @@ public class MyReservationsController {
     private void cancelReservation(Reservation r) {
         if (loading || currentGuest == null) return;
 
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION,
-                "Are you sure you want to cancel this reservation?",
-                ButtonType.YES, ButtonType.NO);
-
-        alert.initOwner(reservationsContainer.getScene().getWindow());
-        alert.setTitle("Cancel Reservation");
-
-        if (alert.showAndWait().orElse(ButtonType.NO) != ButtonType.YES)
+        if (!CustomAlert.confirm(reservationsContainer.getScene().getWindow(),
+                "Cancel Reservation",
+                "Are you sure you want to cancel this reservation?", "Yes"))
             return;
 
         int id = r.getReservationId();
@@ -245,12 +245,12 @@ public class MyReservationsController {
                     && manager.cancelReservation(id);
 
         }, success -> {
-            if (!success) {
+            if (success) {
+                loadReservations();
+            } else {
                 errorLabel.setText("Unable to cancel this reservation.");
                 setVisible(errorLabel, true);
             }
-
-            if (success) loadReservations();
         });
     }
 
