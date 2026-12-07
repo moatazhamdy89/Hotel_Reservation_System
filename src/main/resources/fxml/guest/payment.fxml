@@ -11,19 +11,16 @@
             fitToHeight="true"
             hbarPolicy="NEVER"
             styleClass="payment-scroll"
-            stylesheets="@../../css/payment.css">
+            stylesheets="@../../css/guest.css">
 
     <content>
-
         <VBox spacing="25" styleClass="payment-root">
 
             <padding>
-                <Insets top="30" right="30"
-                        bottom="30" left="30"/>
+                <Insets top="30" right="30" bottom="30" left="30"/>
             </padding>
 
             <!-- Page Title -->
-
             <HBox alignment="CENTER_LEFT" spacing="15">
 
                 <Label text="▤" styleClass="payment-title-icon"/>
@@ -34,24 +31,19 @@
 
                 <Region HBox.hgrow="ALWAYS"
                         styleClass="gold-line"/>
-
             </HBox>
 
             <!-- Main Payment Container -->
-
-            <HBox spacing="22"
+            <FlowPane hgap="22" vgap="22"
                   alignment="TOP_CENTER"
                   styleClass="payment-container"
                   VBox.vgrow="ALWAYS">
 
                 <!-- LEFT SIDE: BOOKING SUMMARY -->
-
                 <VBox spacing="12"
-                      prefWidth="400"
-                      HBox.hgrow="ALWAYS"
+                      prefWidth="380"
+                      minWidth="300"
                       styleClass="summary-card">
-
-                    <!-- Room Image -->
 
                     <ImageView fx:id="roomImage"
                                fitWidth="350"
@@ -65,25 +57,25 @@
 
                     <Separator/>
 
+                    <!-- Invoice Information -->
                     <VBox fx:id="invoiceInfo"
                           spacing="8"
                           visible="false"
                           managed="false">
 
                         <Label fx:id="invoiceIdLabel"
-                               styleClass="section-title"/>
+                               styleClass="section-title"
+                               wrapText="true"/>
 
                         <Label fx:id="reservationIdLabel"
-                               styleClass="summary-label"/>
+                               styleClass="summary-label"
+                               wrapText="true"/>
 
                         <Separator/>
                     </VBox>
 
-
                     <!-- Guest Name -->
-
                     <HBox alignment="CENTER_LEFT">
-
                         <Label text="Guest Name"
                                styleClass="summary-label"/>
 
@@ -91,34 +83,30 @@
 
                         <Label fx:id="guestNameLabel"
                                text="Aya Mohamed"
-                               styleClass="summary-value"/>
-
+                               styleClass="summary-value"
+                               wrapText="true"/>
                     </HBox>
 
                     <Separator/>
 
                     <!-- Room Type -->
-
                     <HBox alignment="CENTER_LEFT">
-
-                        <Label text="Room"
+                        <Label fx:id="roomTitleLabel" text="Room"
                                styleClass="summary-label"/>
 
                         <Region HBox.hgrow="ALWAYS"/>
 
                         <Label fx:id="roomTypeLabel"
                                text="Double Room"
-                               styleClass="summary-value"/>
-
+                               styleClass="summary-value"
+                               wrapText="true"/>
                     </HBox>
 
                     <Separator/>
 
                     <!-- Room Number -->
-
                     <HBox alignment="CENTER_LEFT">
-
-                        <Label text="Room Number"
+                        <Label fx:id="roomNumberTitleLabel" text="Room Number"
                                styleClass="summary-label"/>
 
                         <Region HBox.hgrow="ALWAYS"/>
@@ -126,50 +114,43 @@
                         <Label fx:id="roomNumberLabel"
                                text="307"
                                styleClass="summary-value"/>
-
                     </HBox>
 
                     <Separator/>
 
                     <!-- Check In -->
-
                     <HBox alignment="CENTER_LEFT">
-
-                        <Label text="Check-in"
+                        <Label fx:id="checkInTitleLabel" text="Check-in"
                                styleClass="summary-label"/>
 
                         <Region HBox.hgrow="ALWAYS"/>
 
                         <Label fx:id="checkInLabel"
                                text="Dec 10, 2026"
-                               styleClass="summary-value"/>
-
+                               styleClass="summary-value"
+                               wrapText="true"/>
                     </HBox>
 
                     <Separator/>
 
                     <!-- Check Out -->
-
                     <HBox alignment="CENTER_LEFT">
-
-                        <Label text="Check-out"
+                        <Label fx:id="checkOutTitleLabel" text="Check-out"
                                styleClass="summary-label"/>
 
                         <Region HBox.hgrow="ALWAYS"/>
 
                         <Label fx:id="checkOutLabel"
                                text="Dec 15, 2026"
-                               styleClass="summary-value"/>
-
+                               styleClass="summary-value"
+                               wrapText="true"/>
                     </HBox>
 
                     <Separator/>
 
                     <!-- Nights -->
-
                     <HBox alignment="CENTER_LEFT">
-
-                        <Label text="Nights"
+                        <Label fx:id="nightsTitleLabel" text="Nights"
                                styleClass="summary-label"/>
 
                         <Region HBox.hgrow="ALWAYS"/>
@@ -177,35 +158,46 @@
                         <Label fx:id="nightsLabel"
                                text="5"
                                styleClass="summary-value"/>
-
                     </HBox>
 
                     <!-- Price Summary -->
-
                     <VBox spacing="0"
                           styleClass="price-summary">
 
+                        <!-- Invoice Charges -->
                         <VBox fx:id="invoiceCharges"
                               spacing="10"
                               visible="false"
                               managed="false">
 
                             <HBox alignment="CENTER_LEFT">
-                                <Label text="Accommodation" styleClass="summary-label"/>
+                                <Label text="Accommodation"
+                                       styleClass="summary-label"/>
+
                                 <Region HBox.hgrow="ALWAYS"/>
-                                <Label fx:id="accommodationCostLabel" styleClass="price-value"/>
+
+                                <Label fx:id="accommodationCostLabel"
+                                       styleClass="price-value"/>
                             </HBox>
 
                             <HBox alignment="CENTER_LEFT">
-                                <Label text="Services" styleClass="summary-label"/>
+                                <Label text="Services"
+                                       styleClass="summary-label"/>
+
                                 <Region HBox.hgrow="ALWAYS"/>
-                                <Label fx:id="servicesCostLabel" styleClass="price-value"/>
+
+                                <Label fx:id="servicesCostLabel"
+                                       styleClass="price-value"/>
                             </HBox>
 
                             <HBox alignment="CENTER_LEFT">
-                                <Label text="Loyalty Discount" styleClass="summary-label"/>
+                                <Label text="Loyalty Discount"
+                                       styleClass="summary-label"/>
+
                                 <Region HBox.hgrow="ALWAYS"/>
-                                <Label fx:id="discountLabel" styleClass="price-value"/>
+
+                                <Label fx:id="discountLabel"
+                                       styleClass="price-value"/>
                             </HBox>
 
                             <Separator/>
@@ -217,53 +209,49 @@
 
                             <Label fx:id="totalTitle"
                                    text="Total Reservation Price"
-                                   styleClass="summary-label"/>
+                                   styleClass="summary-label"
+                                   wrapText="true"/>
 
                             <Region HBox.hgrow="ALWAYS"/>
 
                             <Label fx:id="totalPriceLabel"
-                                   text="\$1,250.00"
+                                   text="0.00 EGP"
                                    styleClass="price-value"/>
-
                         </HBox>
 
                         <!-- Deposit -->
-
                         <HBox alignment="CENTER_LEFT"
                               styleClass="deposit-row">
 
                             <Label fx:id="depositTitle"
                                    text="Deposit Amount (Now)"
-                                   styleClass="summary-label"/>
+                                   styleClass="summary-label"
+                                   wrapText="true"/>
 
                             <Region HBox.hgrow="ALWAYS"/>
 
                             <Label fx:id="depositLabel"
                                    text="0.00 EGP"
                                    styleClass="price-value"/>
-
                         </HBox>
 
                         <!-- Remaining -->
-
                         <HBox alignment="CENTER_LEFT"
                               styleClass="price-row">
 
                             <Label text="Remaining Balance"
-                                   styleClass="summary-label"/>
+                                   styleClass="summary-label"
+                                   wrapText="true"/>
 
                             <Region HBox.hgrow="ALWAYS"/>
 
                             <Label fx:id="remainingLabel"
                                    text="0.00 EGP"
                                    styleClass="price-value"/>
-
                         </HBox>
-
                     </VBox>
 
                     <!-- Remaining Balance Note -->
-
                     <HBox spacing="10"
                           alignment="CENTER_LEFT"
                           styleClass="remaining-note">
@@ -277,17 +265,13 @@
                                maxWidth="Infinity"
                                HBox.hgrow="ALWAYS"
                                styleClass="note-text"/>
-
                     </HBox>
-
                 </VBox>
 
-
                 <!-- RIGHT SIDE: PAYMENT DETAILS -->
-
                 <VBox spacing="22"
-                      prefWidth="520"
-                      HBox.hgrow="ALWAYS"
+                      prefWidth="440"
+                      minWidth="350"
                       styleClass="payment-card">
 
                     <Label text="Payment Details"
@@ -297,7 +281,6 @@
                            styleClass="field-label"/>
 
                     <!-- Payment Methods -->
-
                     <fx:define>
                         <ToggleGroup fx:id="paymentMethodGroup"/>
                     </fx:define>
@@ -306,10 +289,10 @@
                           alignment="CENTER">
 
                         <!-- Credit / Debit Card -->
-
                         <RadioButton fx:id="cardRadio"
                                      text="Credit / Debit Card"
                                      wrapText="true"
+                                     minWidth="140"
                                      selected="true"
                                      toggleGroup="$paymentMethodGroup"
                                      maxWidth="Infinity"
@@ -317,39 +300,34 @@
                                      styleClass="payment-option"/>
 
                         <!-- InstaPay -->
-
                         <RadioButton fx:id="instapayRadio"
                                      text="InstaPay"
+                                     minWidth="130"
                                      toggleGroup="$paymentMethodGroup"
                                      maxWidth="Infinity"
                                      HBox.hgrow="ALWAYS"
                                      styleClass="payment-option">
 
                             <graphic>
-
                                 <ImageView fx:id="instapayLogo"
                                            fitWidth="28"
                                            fitHeight="28"
                                            preserveRatio="true"/>
-
                             </graphic>
-
                         </RadioButton>
 
-                        <!-- Cash -->
-
+                        <!-- Cash: shown only for room invoices -->
                         <RadioButton fx:id="cashRadio"
                                      text="Cash"
                                      toggleGroup="$paymentMethodGroup"
+                                     visible="false"
+                                     managed="false"
                                      maxWidth="Infinity"
                                      HBox.hgrow="ALWAYS"
                                      styleClass="payment-option"/>
-
                     </HBox>
 
-
                     <!-- CREDIT / DEBIT CARD FORM -->
-
                     <VBox fx:id="cardForm" spacing="15">
 
                         <Label text="Card Number"
@@ -361,8 +339,6 @@
 
                         <HBox spacing="20">
 
-                            <!-- Expiration Date -->
-
                             <VBox spacing="8"
                                   HBox.hgrow="ALWAYS">
 
@@ -372,10 +348,7 @@
                                 <TextField fx:id="expiryField"
                                            promptText="MM / YY"
                                            styleClass="payment-field"/>
-
                             </VBox>
-
-                            <!-- CVV -->
 
                             <VBox spacing="8"
                                   HBox.hgrow="ALWAYS">
@@ -386,16 +359,11 @@
                                 <PasswordField fx:id="cvvField"
                                                promptText="CVV"
                                                styleClass="payment-field"/>
-
                             </VBox>
-
                         </HBox>
-
                     </VBox>
 
-
                     <!-- INSTAPAY FORM -->
-
                     <VBox fx:id="instapayForm"
                           spacing="15"
                           visible="false"
@@ -411,12 +379,9 @@
                         <Label text="Enter your demo InstaPay account details to continue."
                                wrapText="true"
                                styleClass="payment-hint"/>
-
                     </VBox>
 
-
                     <!-- CASH FORM -->
-
                     <VBox fx:id="cashForm"
                           spacing="15"
                           visible="false"
@@ -433,11 +398,9 @@
                                   text="I confirm the cash payment."
                                   wrapText="true"
                                   styleClass="cash-confirmation"/>
-
                     </VBox>
 
                     <!-- Validation Message -->
-
                     <Label fx:id="paymentMessage"
                            wrapText="true"
                            styleClass="payment-error"/>
@@ -445,30 +408,24 @@
                     <Region VBox.vgrow="ALWAYS"/>
 
                     <!-- Demo Payment Note -->
-
                     <Label text="Demo payment only. No real money will be charged."
                            wrapText="true"
                            styleClass="payment-hint"/>
 
                     <!-- Payment Button -->
-
                     <Button fx:id="payDepositButton"
                             text="Pay Deposit"
+                            wrapText="true"
                             maxWidth="Infinity"
                             styleClass="pay-deposit-button"/>
-                    <!-- Back Button -->
 
+                    <!-- Back Button -->
                     <Button fx:id="backButton"
                             text="← Back to Reservation Details"
                             maxWidth="Infinity"
                             styleClass="payment-back-button"/>
-
                 </VBox>
-
-            </HBox>
-
+            </FlowPane>
         </VBox>
-
     </content>
-
 </ScrollPane>

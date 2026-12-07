@@ -8,7 +8,7 @@
             fx:controller="gui.controller.guest.ReservationDetailsController"
             fitToWidth="true"
             hbarPolicy="NEVER"
-            stylesheets="@/css/reservation-details.css"
+            stylesheets="@/css/guest.css"
             styleClass="reservation-scroll">
 
     <VBox spacing="20" styleClass="reservation-page">

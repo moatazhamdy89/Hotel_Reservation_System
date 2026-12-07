@@ -22,7 +22,7 @@
             <Insets top="18" right="25" bottom="18" left="25"/>
         </padding>
 
-        <!-- PAGE HEADER -->
+        <!-- Page Header -->
 
         <VBox spacing="4">
 
@@ -37,7 +37,7 @@
 
         </VBox>
 
-        <!-- SEARCH AND FILTERS -->
+        <!-- Search and Filters -->
 
         <HBox spacing="10" alignment="CENTER_LEFT">
 
@@ -72,7 +72,7 @@
                style="-fx-text-fill:#687180;
                       -fx-font-size:12px;"/>
 
-        <!-- BOOKINGS TABLE -->
+        <!-- Bookings Table -->
 
         <TableView fx:id="bookingsTable"
                    minHeight="180"
@@ -114,7 +114,7 @@
 
         </TableView>
 
-        <!-- SELECTED BOOKING DETAILS -->
+        <!-- Booking Details -->
 
         <VBox spacing="12"
               styleClass="receptionist-details-card">
@@ -127,14 +127,12 @@
             <GridPane hgap="20" vgap="12">
 
                 <columnConstraints>
-
                     <ColumnConstraints percentWidth="33"/>
                     <ColumnConstraints percentWidth="33"/>
                     <ColumnConstraints percentWidth="34"/>
-
                 </columnConstraints>
 
-                <!-- ROW 1 -->
+                <!-- Row 1 -->
 
                 <VBox spacing="4"
                       GridPane.columnIndex="0"
@@ -146,7 +144,6 @@
                     <Label fx:id="bookingIdLabel"
                            text="—"
                            styleClass="detail-value"/>
-
                 </VBox>
 
                 <VBox spacing="4"
@@ -160,7 +157,6 @@
                            text="—"
                            wrapText="true"
                            styleClass="detail-value"/>
-
                 </VBox>
 
                 <VBox spacing="4"
@@ -174,10 +170,9 @@
                            text="—"
                            wrapText="true"
                            styleClass="detail-value"/>
-
                 </VBox>
 
-                <!-- ROW 2 -->
+                <!-- Row 2 -->
 
                 <VBox spacing="4"
                       GridPane.columnIndex="0"
@@ -190,7 +185,6 @@
                            text="—"
                            wrapText="true"
                            styleClass="detail-value"/>
-
                 </VBox>
 
                 <VBox spacing="4"
@@ -204,7 +198,6 @@
                            text="—"
                            wrapText="true"
                            styleClass="detail-value"/>
-
                 </VBox>
 
                 <VBox spacing="4"
@@ -217,10 +210,9 @@
                     <Label fx:id="rentalPriceLabel"
                            text="—"
                            styleClass="detail-value"/>
-
                 </VBox>
 
-                <!-- ROW 3 -->
+                <!-- Row 3 -->
 
                 <VBox spacing="4"
                       GridPane.columnIndex="0"
@@ -232,7 +224,6 @@
                     <Label fx:id="depositAmountLabel"
                            text="—"
                            styleClass="detail-value"/>
-
                 </VBox>
 
                 <VBox spacing="4"
@@ -245,7 +236,6 @@
                     <Label fx:id="depositStatusLabel"
                            text="—"
                            styleClass="detail-value"/>
-
                 </VBox>
 
                 <VBox spacing="4"
@@ -258,14 +248,39 @@
                     <Label fx:id="bookingStatusLabel"
                            text="—"
                            styleClass="detail-value"/>
-
                 </VBox>
 
-                <!-- CANCELLATION REASON -->
+                <!-- Row 4 -->
 
                 <VBox spacing="4"
                       GridPane.columnIndex="0"
-                      GridPane.rowIndex="3"
+                      GridPane.rowIndex="3">
+
+                    <Label text="Invoice Status"
+                           styleClass="detail-caption"/>
+
+                    <Label fx:id="invoiceStatusLabel"
+                           text="—"
+                           styleClass="detail-value"/>
+                </VBox>
+
+                <VBox spacing="4"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="3">
+
+                    <Label text="Remaining Amount"
+                           styleClass="detail-caption"/>
+
+                    <Label fx:id="remainingAmountLabel"
+                           text="—"
+                           styleClass="detail-value"/>
+                </VBox>
+
+                <!-- Cancellation Reason -->
+
+                <VBox spacing="4"
+                      GridPane.columnIndex="0"
+                      GridPane.rowIndex="4"
                       GridPane.columnSpan="3">
 
                     <Label text="Cancellation Reason"
@@ -275,32 +290,15 @@
                            text="—"
                            wrapText="true"
                            styleClass="detail-value"/>
-
                 </VBox>
 
             </GridPane>
 
             <Separator/>
 
-            <!-- BOOKING ACTIONS -->
+            <!-- Booking Actions -->
 
             <HBox spacing="12" alignment="CENTER_LEFT">
-
-                <Button fx:id="payDepositButton"
-                        text="Pay Deposit"
-                        prefWidth="150"
-                        prefHeight="36"
-                        disable="true"
-                        onAction="#handlePayDeposit"
-                        styleClass="receptionist-gold-button"/>
-
-                <Button fx:id="confirmButton"
-                        text="Confirm Booking"
-                        prefWidth="160"
-                        prefHeight="36"
-                        disable="true"
-                        onAction="#handleConfirmBooking"
-                        styleClass="receptionist-secondary-button"/>
 
                 <Button fx:id="cancelButton"
                         text="Cancel Booking"

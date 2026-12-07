@@ -10,7 +10,7 @@
             fitToWidth="true"
             fitToHeight="true"
             hbarPolicy="NEVER"
-            stylesheets="@../../css/my-reservations.css"
+            stylesheets="@../../css/guest.css"
             styleClass="reservations-scroll">
 
     <content>

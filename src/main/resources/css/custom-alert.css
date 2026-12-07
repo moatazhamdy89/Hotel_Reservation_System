@@ -134,3 +134,29 @@
 .alert-cancel-button:hover {
     -fx-background-color: #F1EDE5;
 }
+
+
+/* Alert Input */
+
+.alert-input {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #D6B477;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-font-size: 13px;
+    -fx-text-fill: #102344;
+    -fx-prompt-text-fill: #929292;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.alert-input .content {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+}
+
+.alert-input:focused {
+    -fx-border-color: #B17B25;
+    -fx-border-width: 1.5;
+}

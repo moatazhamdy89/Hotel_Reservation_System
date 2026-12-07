@@ -8,6 +8,7 @@ import jakarta.persistence.LockModeType;
 
 import java.math.BigDecimal;
 import java.util.List;
+import com.hotel.enums.EventBookingStatus;
 
 public class InvoiceManager {
 
@@ -88,6 +89,16 @@ public class InvoiceManager {
                 throw new IllegalStateException("Invoice already paid");
             }
 
+            if (invoice instanceof EventInvoice eventInvoice) {
+
+                if (eventInvoice.getEventBooking().getStatus()
+                        != EventBookingStatus.CONFIRMED) {
+
+                    throw new IllegalStateException(
+                            "Event booking is not confirmed");
+                }
+            }
+
             BigDecimal paidAmount = invoice.getRemainingAmount();
 
             if (invoice instanceof RoomInvoice roomInvoice) {
@@ -133,6 +144,21 @@ public class InvoiceManager {
         }
 
         return (RoomInvoice) addInvoice(new RoomInvoice(reservation, order));
+    }
+
+    public EventInvoice findEventInvoiceByBookingId(int bookingId) {
+
+        for (Invoice invoice : findAllInvoices()) {
+
+            if (invoice instanceof EventInvoice eventInvoice
+                    && eventInvoice.getEventBooking()
+                    .getBookingId() == bookingId) {
+
+                return eventInvoice;
+            }
+        }
+
+        return null;
     }
 
 }

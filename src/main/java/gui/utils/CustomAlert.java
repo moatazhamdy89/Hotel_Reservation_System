@@ -5,56 +5,42 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.Region;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-import javafx.stage.StageStyle;
-import javafx.stage.Window;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextFormatter;
+import javafx.scene.layout.*;
+import javafx.stage.*;
 
 public final class CustomAlert {
 
     private CustomAlert() {
     }
 
-    public static void success(
-            Window owner,
-            String title,
-            String message,
-            String buttonText) {
+    public static void success(Window owner, String title,
+                               String message, String buttonText) {
 
         show(owner, title, message,
-                buttonText, "✓", "success-icon" , false);
+                buttonText, "✓", "success-icon", false);
     }
 
-    public static void error(
-            Window owner,
-            String title,
-            String message) {
+    public static void error(Window owner, String title,
+                             String message) {
 
         show(owner, title, message,
-                "OK", "✕", "error-icon" , false);
+                "OK", "✕", "error-icon", false);
     }
 
-    public static void warning(
-            Window owner,
-            String title,
-            String message) {
+    public static void warning(Window owner, String title,
+                               String message) {
 
         show(owner, title, message,
-                "OK", "!", "warning-icon" , false);
+                "OK", "!", "warning-icon", false);
     }
 
-    public static void information(
-            Window owner,
-            String title,
-            String message) {
+    public static void information(Window owner, String title,
+                                   String message) {
 
         show(owner, title, message,
-                "OK", "i", "information-icon" , false);
+                "OK", "i", "information-icon", false);
     }
 
     public static boolean confirm(Window owner, String title,
@@ -63,6 +49,36 @@ public final class CustomAlert {
         return show(owner, title, message,
                 buttonText, "?", "warning-icon", true);
     }
+
+    // Input Alert
+
+    public static String input(Window owner, String title,
+                               String message, String buttonText) {
+
+        TextArea input = new TextArea();
+
+        input.setPromptText("Enter cancellation reason...");
+        input.setWrapText(true);
+        input.setPrefRowCount(3);
+        input.setMaxWidth(340);
+
+        input.getStyleClass().add("alert-input");
+
+        input.setTextFormatter(new TextFormatter<String>(
+                change -> change.getControlNewText().length() <= 255
+                        ? change : null
+        ));
+
+        boolean confirmed = show(
+                owner, title, message, buttonText,
+                "!", "warning-icon", true, input
+        );
+
+        return confirmed ? input.getText().trim() : null;
+    }
+
+    // Normal Alerts
+
     private static boolean show(
             Window owner,
             String title,
@@ -71,6 +87,22 @@ public final class CustomAlert {
             String symbol,
             String iconStyle,
             boolean confirmation) {
+
+        return show(owner, title, message, buttonText,
+                symbol, iconStyle, confirmation, null);
+    }
+
+    // Main Alert
+
+    private static boolean show(
+            Window owner,
+            String title,
+            String message,
+            String buttonText,
+            String symbol,
+            String iconStyle,
+            boolean confirmation,
+            TextArea input) {
 
         Stage stage = new Stage();
 
@@ -83,7 +115,7 @@ public final class CustomAlert {
             stage.initModality(Modality.APPLICATION_MODAL);
         }
 
-        // HOTEL LOGO
+        // Hotel Logo
 
         Label crown = new Label("♛");
         crown.getStyleClass().add("alert-crown");
@@ -94,13 +126,14 @@ public final class CustomAlert {
         VBox logo = new VBox(2, crown, hotelName);
         logo.setAlignment(Pos.CENTER);
 
-        // GOLD SEPARATOR
+        // Separator
 
         Region separator = new Region();
+
         separator.getStyleClass().add("alert-separator");
         separator.setMaxWidth(Double.MAX_VALUE);
 
-        // STATUS ICON
+        // Status Icon
 
         Label icon = new Label(symbol);
         icon.getStyleClass().add("alert-icon");
@@ -112,33 +145,27 @@ public final class CustomAlert {
         iconContainer.setMaxSize(76, 76);
 
         iconContainer.getStyleClass().addAll(
-                "alert-icon-container",
-                iconStyle
+                "alert-icon-container", iconStyle
         );
 
-        // TITLE
+        // Title and Message
 
         Label titleLabel = new Label(title);
 
         titleLabel.setWrapText(true);
-
         titleLabel.getStyleClass().add("alert-title");
-
-        // MESSAGE
 
         Label messageLabel = new Label(message);
 
         messageLabel.setWrapText(true);
         messageLabel.setMaxWidth(340);
-
         messageLabel.getStyleClass().add("alert-message");
 
-        // ACTION BUTTON
+        // Action Button
 
         Button actionButton = new Button(buttonText);
 
         actionButton.getStyleClass().add("alert-button");
-
         actionButton.setMaxWidth(Double.MAX_VALUE);
         actionButton.setPrefHeight(45);
         actionButton.setDefaultButton(true);
@@ -150,16 +177,22 @@ public final class CustomAlert {
             stage.close();
         });
 
+        // Buttons
+
         HBox buttons = new HBox(12);
         buttons.setAlignment(Pos.CENTER);
 
         if (confirmation) {
-            Button cancelButton = new Button("Cancel");
+
+            Button cancelButton = new Button(
+                    input == null ? "Cancel" : "Go Back"
+            );
 
             cancelButton.getStyleClass().add("alert-cancel-button");
             cancelButton.setPrefHeight(45);
             cancelButton.setMaxWidth(Double.MAX_VALUE);
             cancelButton.setCancelButton(true);
+
             cancelButton.setOnAction(event -> stage.close());
 
             HBox.setHgrow(cancelButton, Priority.ALWAYS);
@@ -169,7 +202,7 @@ public final class CustomAlert {
         HBox.setHgrow(actionButton, Priority.ALWAYS);
         buttons.getChildren().add(actionButton);
 
-        // FOOTER
+        // Footer
 
         Label footer = new Label(
                 "Exceptional stays. Unforgettable experiences."
@@ -177,7 +210,7 @@ public final class CustomAlert {
 
         footer.getStyleClass().add("alert-footer");
 
-        // MAIN LAYOUT
+        // Main Layout
 
         VBox content = new VBox(
                 18,
@@ -185,21 +218,37 @@ public final class CustomAlert {
                 separator,
                 iconContainer,
                 titleLabel,
-                messageLabel,
-                buttons,
-                footer
+                messageLabel
         );
+
+        // Optional Input
+
+        if (input != null) {
+
+            actionButton.disableProperty().bind(
+                    javafx.beans.binding.Bindings.createBooleanBinding(
+                            () -> input.getText().trim().isEmpty(),
+                            input.textProperty()
+                    )
+            );
+
+            Label hint = new Label("Maximum 255 characters");
+            hint.getStyleClass().add("alert-footer");
+
+            content.getChildren().addAll(input, hint);
+        }
+
+        content.getChildren().addAll(buttons, footer);
 
         content.setAlignment(Pos.CENTER);
         content.setPrefWidth(430);
-
         content.getStyleClass().add("custom-alert");
 
         StackPane root = new StackPane(content);
 
         root.setStyle(
-                "-fx-background-color: transparent;" +
-                        "-fx-padding: 15;"
+                "-fx-background-color: transparent;"
+                        + "-fx-padding: 15;"
         );
 
         Scene scene = new Scene(root);
@@ -214,11 +263,11 @@ public final class CustomAlert {
 
         stage.setScene(scene);
         stage.setResizable(false);
-
         stage.sizeToScene();
         stage.centerOnScreen();
 
         stage.showAndWait();
+
         return confirmed[0];
     }
 }

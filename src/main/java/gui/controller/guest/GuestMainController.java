@@ -345,8 +345,11 @@ public class GuestMainController {
     @FXML
     private void showEventHalls() {
         try {
-            EventHallGUI eventGUI = new EventHallGUI();
-            Node page = eventGUI.createPage(currentGuest);
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/fxml/guest/event-halls.fxml"));
+            Node page = loader.load();
+            EventHallController controller = loader.getController();
+            controller.setPageContext(guestRoot, currentGuest);
 
             guestRoot.setCenter(page);
             highlightNavigation("Events");
@@ -359,8 +362,11 @@ public class GuestMainController {
     @FXML
     private void showServices() {
         try {
-            ServicesGUI servicesGUI = new ServicesGUI();
-            Node page = servicesGUI.createPage(currentGuest);
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/fxml/guest/services.fxml"));
+            Node page = loader.load();
+            ServicesController controller = loader.getController();
+            controller.setGuest(currentGuest);
 
             guestRoot.setCenter(page);
             highlightNavigation("Services");
@@ -373,8 +379,11 @@ public class GuestMainController {
     @FXML
     private void showReviews() {
         try {
-            ReviewsGUI reviewsGUI = new ReviewsGUI();
-            Node page = reviewsGUI.createPage(currentGuest);
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/fxml/guest/reviews.fxml"));
+            Node page = loader.load();
+            ReviewsController controller = loader.getController();
+            controller.setGuest(currentGuest);
 
             guestRoot.setCenter(page);
             highlightNavigation("Reviews");
@@ -387,8 +396,11 @@ public class GuestMainController {
     @FXML
     private void showMyProfile() {
         try {
-            MyProfileGUI profileGUI = new MyProfileGUI();
-            Node page = profileGUI.createPage(currentGuest);
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/fxml/guest/my-profile.fxml"));
+            Node page = loader.load();
+            MyProfileController controller = loader.getController();
+            controller.setGuest(currentGuest);
 
             guestRoot.setCenter(page);
             highlightNavigation("My Profile");

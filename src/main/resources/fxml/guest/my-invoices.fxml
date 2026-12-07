@@ -9,7 +9,7 @@
             fitToWidth="true"
             fitToHeight="true"
             hbarPolicy="NEVER"
-            stylesheets="@../../css/my-invoices.css"
+            stylesheets="@../../css/guest.css"
             styleClass="invoices-scroll">
 
     <VBox spacing="22" styleClass="invoices-root">

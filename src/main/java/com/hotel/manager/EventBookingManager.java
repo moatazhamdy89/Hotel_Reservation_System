@@ -3,8 +3,10 @@ package com.hotel.manager;
 
 import com.hotel.model.EventBooking;
 import com.hotel.model.EventHall;
+import com.hotel.model.EventInvoice;
 import com.hotel.enums.EventBookingStatus;
 import com.hotel.repository.HibernateRepository;
+import jakarta.persistence.LockModeType;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -67,10 +69,26 @@ public class EventBookingManager {
         return repository.update(booking);
     }
 
+    // Create invoice only if it does not already exist
+    private void createEventInvoiceIfMissing(
+            org.hibernate.Session session,
+            EventBooking booking) {
+
+        List<EventInvoice> invoices = session.createQuery(
+                        "FROM EventInvoice ei WHERE ei.eventBooking.bookingId = :bookingId",
+                        EventInvoice.class
+                )
+                .setParameter("bookingId", booking.getBookingId())
+                .setMaxResults(1)
+                .getResultList();
+
+        if (invoices.isEmpty()) {
+            session.persist(new EventInvoice(booking));
+        }
+    }
+
     // Cancel a booking
-    public boolean cancelBooking(
-            int bookingId,
-            String reason) {
+    public boolean cancelBooking(int bookingId, String reason) {
 
         EventBooking booking = findBookingById(bookingId);
 
@@ -79,9 +97,18 @@ public class EventBookingManager {
         }
 
         if (booking.getStatus() != EventBookingStatus.PENDING
-                && booking.getStatus()
-                != EventBookingStatus.CONFIRMED) {
+                && booking.getStatus() != EventBookingStatus.CONFIRMED) {
             return false;
+        }
+
+        InvoiceManager invoiceManager = new InvoiceManager();
+
+        EventInvoice invoice =
+                invoiceManager.findEventInvoiceByBookingId(bookingId);
+
+        if (invoice != null && invoice.isPaid()) {
+            throw new IllegalStateException(
+                    "Fully paid events cannot be cancelled");
         }
 
         booking.cancelBooking(reason);
@@ -90,38 +117,60 @@ public class EventBookingManager {
         return true;
     }
 
-    // Record deposit payment
+    // Record deposit payment and confirm booking
     public EventBooking payDeposit(int bookingId) {
 
-        EventBooking booking = findBookingById(bookingId);
+        return repository.withTransaction(session -> {
 
-        if (booking == null) {
-            throw new IllegalArgumentException(
-                    "Booking not found");
-        }
+            EventBooking booking = session.find(
+                    EventBooking.class,
+                    bookingId,
+                    LockModeType.PESSIMISTIC_WRITE
+            );
 
-        booking.payDeposit();
+            if (booking == null) {
+                throw new IllegalArgumentException(
+                        "Booking not found");
+            }
 
-        return repository.update(booking);
+            booking.payDeposit();
+
+            if (!booking.confirmBooking()) {
+                throw new IllegalStateException(
+                        "Booking could not be confirmed");
+            }
+
+            createEventInvoiceIfMissing(session, booking);
+
+            return booking;
+        });
     }
 
-    // Confirm booking after deposit payment
+    // Confirm booking and create its invoice
     public boolean confirmBooking(int bookingId) {
 
-        EventBooking booking = findBookingById(bookingId);
+        return repository.withTransaction(session -> {
 
-        if (booking == null) {
-            return false;
-        }
+            EventBooking booking = session.find(
+                    EventBooking.class,
+                    bookingId,
+                    LockModeType.PESSIMISTIC_WRITE
+            );
 
-        boolean confirmed = booking.confirmBooking();
+            if (booking == null) {
+                return false;
+            }
 
-        if (!confirmed) {
-            return false;
-        }
+            boolean confirmed = booking.confirmBooking();
 
-        repository.update(booking);
-        return true;
+            if (!confirmed) {
+                return false;
+            }
+
+            createEventInvoiceIfMissing(session, booking);
+
+            return true;
+        });
     }
 
     // Check hall availability for a given period
@@ -141,7 +190,6 @@ public class EventBookingManager {
                     "Invalid booking period");
         }
 
-        // Confirm the hall exists in the database
         EventHall savedHall = repository.findById(
                 EventHall.class,
                 hall.getHallId()
@@ -177,8 +225,10 @@ public class EventBookingManager {
 
         return true;
     }
+
     // Get all event halls
     public List<EventHall> findAllHalls() {
+
         return repository.findAll(EventHall.class);
     }
 

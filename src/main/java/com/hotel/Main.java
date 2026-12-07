@@ -258,12 +258,11 @@ public class Main {
             return;
         }
         System.out.println("Hall rental price: " + hall.getRentalPrice() + " EGP");
-        BigDecimal deposit = new BigDecimal(input("Required Deposit Amount (EGP): "));
-        if (deposit.signum() < 0 || deposit.compareTo(hall.getRentalPrice()) > 0) {
-            System.out.println("Invalid deposit amount.");
-            return;
-        }
-        EventBooking booking = new EventBooking(hall, guest, start, end, deposit);
+        BigDecimal deposit = EventBooking.calculateDeposit(hall);
+
+        System.out.println("Required Deposit (20%): "
+                + deposit + " EGP");
+        EventBooking booking = new EventBooking(hall, guest, start, end);
         if (!input("Confirm event booking? (Y/N): ").equalsIgnoreCase("Y")) return;
         if (eventBookingManager.addBooking(booking)) {
             System.out.println("Event booked! Booking ID: " + booking.getBookingId());
@@ -300,11 +299,9 @@ public class Main {
         System.out.println("Deposit: " + booking.getDepositAmount() + " EGP");
         if (!input("Confirm deposit payment? (Y/N): ").equalsIgnoreCase("Y")) return;
         eventBookingManager.payDeposit(bookingId);
-        if (eventBookingManager.confirmBooking(bookingId)) {
-            System.out.println("Deposit recorded. Event booking CONFIRMED!");
-        } else {
-            System.out.println("Deposit recorded, but booking could not be confirmed.");
-        }
+
+        System.out.println(
+                "Deposit paid successfully. Booking CONFIRMED!");
     }
     private static void addHotelReview(Guest guest) {
         heading("ADD HOTEL REVIEW");

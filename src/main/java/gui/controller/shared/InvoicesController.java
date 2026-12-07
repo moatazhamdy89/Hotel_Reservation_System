@@ -270,10 +270,10 @@ public class InvoicesController {
         loadInvoices();
     }
 
+
     private void showInvoiceDetails(Invoice invoice) {
 
         payButton.setDisable(true);
-
         paymentMethodBox.setDisable(true);
         paymentMethodBox.setValue(null);
 
@@ -288,83 +288,73 @@ public class InvoicesController {
             paymentMethodLabel.setText("—");
 
             messageLabel.setText("Select an invoice.");
-
             return;
         }
 
-        invoiceIdLabel.setText(
-                "#" + invoice.getInvoiceId());
+        invoiceIdLabel.setText("#" + invoice.getInvoiceId());
+        guestNameLabel.setText(getGuestName(invoice));
 
-        guestNameLabel.setText(
-                getGuestName(invoice));
-
-        totalAmountLabel.setText(
-                invoice.getTotalAmount() + " EGP");
-
+        totalAmountLabel.setText(invoice.getTotalAmount() + " EGP");
         remainingAmountLabel.setText(
                 invoice.getRemainingAmount() + " EGP");
 
-        paymentStatusLabel.setText(
-                getPaymentStatus(invoice));
+        paymentStatusLabel.setText(getPaymentStatus(invoice));
 
-        if (invoice.getPaymentMethod() != null) {
+        paymentMethodLabel.setText(
+                invoice.getPaymentMethod() == null
+                        ? "—"
+                        : invoice.getPaymentMethod().toString()
+        );
 
-            paymentMethodLabel.setText(
-                    invoice.getPaymentMethod().toString());
-
-        } else {
-
-            paymentMethodLabel.setText("—");
-        }
-
-        if (invoice instanceof RoomInvoice) {
-
-            RoomInvoice roomInvoice = (RoomInvoice) invoice;
+        if (invoice instanceof RoomInvoice roomInvoice) {
 
             bookingIdLabel.setText(
-                    "#" + roomInvoice.getReservation()
-                            .getReservationId());
+                    "#" + roomInvoice.getReservation().getReservationId()
+            );
 
-        } else if (invoice instanceof EventInvoice) {
-
-            EventInvoice eventInvoice = (EventInvoice) invoice;
+        } else if (invoice instanceof EventInvoice eventInvoice) {
 
             bookingIdLabel.setText(
-                    "#" + eventInvoice.getEventBooking()
-                            .getBookingId());
+                    "#" + eventInvoice.getEventBooking().getBookingId()
+            );
 
         } else {
-
             bookingIdLabel.setText("—");
         }
 
         if (!canPay()) {
-
             messageLabel.setText("");
-
             return;
         }
 
         if (invoice.isPaid()) {
 
-            paymentMethodBox.setValue(
-                    invoice.getPaymentMethod());
+            paymentMethodBox.setValue(invoice.getPaymentMethod());
+            messageLabel.setText("This invoice is already paid.");
+            return;
+        }
+
+        if (invoice instanceof EventInvoice eventInvoice
+                && eventInvoice.getEventBooking().getStatus()
+                != com.hotel.enums.EventBookingStatus.CONFIRMED) {
 
             messageLabel.setText(
-                    "This invoice is already paid.");
+                    "Only confirmed event bookings can be paid."
+            );
+            return;
+        }
 
-        } else if (invoice instanceof RoomInvoice) {
+        if (invoice instanceof RoomInvoice
+                || invoice instanceof EventInvoice) {
 
             payButton.setDisable(false);
             paymentMethodBox.setDisable(false);
 
-            messageLabel.setText(
-                    "Select a payment method.");
+            messageLabel.setText("Select a payment method.");
 
         } else {
 
-            messageLabel.setText(
-                    "Only room invoices can be paid here.");
+            messageLabel.setText("Unsupported invoice type.");
         }
     }
 
@@ -372,9 +362,7 @@ public class InvoicesController {
     private void handlePayment() {
 
         if (!canPay()) {
-
             showError("You are not allowed to make payments.");
-
             return;
         }
 
@@ -388,9 +376,7 @@ public class InvoicesController {
         PaymentMethod method = paymentMethodBox.getValue();
 
         if (method == null) {
-
             showError("Please select a payment method.");
-
             return;
         }
 
@@ -399,19 +385,16 @@ public class InvoicesController {
             Invoice invoice = invoiceManager.findInvoiceById(
                     selected.getInvoiceId());
 
-            if (!(invoice instanceof RoomInvoice)) {
+            if (!(invoice instanceof RoomInvoice)
+                    && !(invoice instanceof EventInvoice)) {
 
-                showError("Room invoice not found.");
-
+                showError("Invoice not found.");
                 return;
             }
 
             if (invoice.isPaid()) {
-
                 showError("Invoice already paid.");
-
                 loadInvoices();
-
                 return;
             }
 
@@ -419,6 +402,7 @@ public class InvoicesController {
                     invoicesTable.getScene().getWindow(),
                     "Confirm Payment",
                     "Invoice ID: " + invoice.getInvoiceId()
+                            + "\nType: " + getInvoiceType(invoice)
                             + "\nAmount: "
                             + invoice.getRemainingAmount()
                             + " EGP"
@@ -430,13 +414,9 @@ public class InvoicesController {
                 return;
             }
 
-            invoiceManager.payInvoice(
-                    invoice.getInvoiceId(), method);
+            invoiceManager.payInvoice(invoice.getInvoiceId(), method);
 
             loadInvoices();
-
-            messageLabel.setText(
-                    "Payment completed successfully.");
 
             CustomAlert.success(
                     invoicesTable.getScene().getWindow(),
@@ -447,7 +427,6 @@ public class InvoicesController {
             );
 
         } catch (Exception e) {
-
             showError(e.getMessage());
         }
     }

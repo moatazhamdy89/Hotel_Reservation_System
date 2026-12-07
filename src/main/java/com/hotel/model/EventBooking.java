@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.math.RoundingMode;
 
 @Entity
 @Table(name = "event_bookings")
@@ -19,7 +20,7 @@ public class EventBooking {
     @JoinColumn(name = "hall_id", nullable = false)
     private EventHall hall;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "guest_id")
     private Guest guest;
 
@@ -58,9 +59,9 @@ public class EventBooking {
     // Constructor for a registered guest
     public EventBooking(EventHall hall, Guest guest,
                         LocalDateTime startDateTime,
-                        LocalDateTime endDateTime,
-                        BigDecimal depositAmount) {
+                        LocalDateTime endDateTime) {
 
+        depositAmount = calculateDeposit(hall);
         validateBooking(hall, startDateTime,
                 endDateTime, depositAmount);
 
@@ -82,9 +83,9 @@ public class EventBooking {
     public EventBooking(EventHall hall, String clientName,
                         String clientPhone, String nationalId,
                         LocalDateTime startDateTime,
-                        LocalDateTime endDateTime,
-                        BigDecimal depositAmount) {
+                        LocalDateTime endDateTime) {
 
+        depositAmount = calculateDeposit(hall);
         validateBooking(hall, startDateTime,
                 endDateTime, depositAmount);
 
@@ -237,5 +238,14 @@ public class EventBooking {
         }
 
         this.bookingId = bookingId;
+    }
+    public static BigDecimal calculateDeposit(EventHall hall) {
+        if (hall == null) {
+            throw new IllegalArgumentException("Hall is required");
+        }
+
+        return hall.getRentalPrice()
+                .multiply(new BigDecimal("0.20"))
+                .setScale(2, RoundingMode.HALF_UP);
     }
 }
