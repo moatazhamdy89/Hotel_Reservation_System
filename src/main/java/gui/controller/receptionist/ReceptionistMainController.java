@@ -76,6 +76,9 @@ public class ReceptionistMainController {
 
     private void loadPage(String path, Button selectedButton) {
         try {
+            if (currentReceptionist != null && currentReceptionist.isLoggedIn()) {
+                currentReceptionist.autoCheckOut();
+            }
             URL location = getClass().getResource(path);
 
             if (location == null) {
@@ -102,7 +105,7 @@ public class ReceptionistMainController {
             contentArea.getChildren().setAll(page);
             setActiveButton(selectedButton);
 
-        } catch (IOException e) {
+        } catch (Exception e) {
             e.printStackTrace();
 
             CustomAlert.error(

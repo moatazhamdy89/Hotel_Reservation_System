@@ -196,12 +196,9 @@ public class Reservation {
             throw new IllegalStateException(
                     "Only checked-in reservations can check out");
 
-        LocalDate today = LocalDate.now();
-
-        if (today.isBefore(checkInDate)
-                || today.isAfter(checkOutDate))
+        if (LocalDate.now().isBefore(checkInDate))
             throw new IllegalStateException(
-                    "Check-out must be within the reservation period");
+                    "Check-out cannot be before check-in date");
 
         status = ReservationStatus.CHECKED_OUT;
     }

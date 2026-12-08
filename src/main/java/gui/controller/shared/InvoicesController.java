@@ -1,3 +1,4 @@
+
 package gui.controller.shared;
 
 import com.hotel.enums.PaymentMethod;
@@ -5,13 +6,11 @@ import com.hotel.enums.EventBookingStatus;
 import com.hotel.manager.InvoiceManager;
 import com.hotel.model.*;
 import gui.utils.CustomAlert;
-
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,35 +23,30 @@ public class InvoicesController {
     @FXML private Label subtitleLabel, resultsLabel;
     @FXML private TextField searchField;
     @FXML private ComboBox<String> typeFilter, statusFilter;
-
     @FXML private TableView<Invoice> invoicesTable;
     @FXML private TableColumn<Invoice, String> idColumn, typeColumn,
             guestColumn, totalColumn, remainingColumn, statusColumn;
-
     @FXML private Label invoiceIdLabel, guestNameLabel, bookingIdLabel,
-            totalAmountLabel, remainingAmountLabel,
-            paymentStatusLabel, paymentMethodLabel, messageLabel;
-
+            totalAmountLabel, remainingAmountLabel, paymentStatusLabel,
+            paymentMethodLabel, messageLabel;
     @FXML private HBox paymentActions;
     @FXML private ComboBox<PaymentMethod> paymentMethodBox;
     @FXML private Button payButton;
 
-    // ==================== INITIALIZATION ====================
-
     @FXML
     private void initialize() {
         setupTable();
-        setupFilters();
-
+        typeFilter.getItems().addAll("All Types", "Room", "Event");
+        typeFilter.setValue("All Types");
+        statusFilter.getItems().addAll("All Statuses", "Paid", "Unpaid");
+        statusFilter.setValue("All Statuses");
         paymentMethodBox.getItems().addAll(PaymentMethod.values());
         paymentActions.setVisible(false);
         paymentActions.setManaged(false);
 
-        searchField.textProperty().addListener(
-                (obs, oldValue, newValue) -> applyFilters());
-
+        searchField.textProperty().addListener((o, a, b) -> applyFilters());
         invoicesTable.getSelectionModel().selectedItemProperty()
-                .addListener((obs, oldValue, newValue) -> showInvoiceDetails(newValue));
+                .addListener((o, a, b) -> showInvoiceDetails(b));
 
         showInvoiceDetails(null);
         loadInvoices();
@@ -61,22 +55,17 @@ public class InvoicesController {
     public void setUser(User user) {
         currentUser = user;
         boolean allowed = canPay();
-
         paymentActions.setVisible(allowed);
         paymentActions.setManaged(allowed);
-
         subtitleLabel.setText(allowed
                 ? "View hotel invoices and manage payments."
                 : "View hotel invoices and payment records.");
-
         showInvoiceDetails(invoicesTable.getSelectionModel().getSelectedItem());
     }
 
     private boolean canPay() {
         return currentUser instanceof Receptionist && currentUser.isLoggedIn();
     }
-
-    // ==================== TABLE ====================
 
     private void setupTable() {
         idColumn.setCellValueFactory(d -> new SimpleStringProperty("#" + d.getValue().getInvoiceId()));
@@ -90,29 +79,14 @@ public class InvoicesController {
             @Override
             protected void updateItem(String status, boolean empty) {
                 super.updateItem(status, empty);
-
                 setText(null);
                 setStyle("");
-
-                if (empty || status == null) {
-                    return;
-                }
-
+                if (empty || status == null) return;
                 setText(status);
-                String color = status.equals("Paid") ? "#278050" : "#B68A35";
-                setStyle("-fx-text-fill: " + color + ";-fx-font-weight: bold;");
+                setStyle("-fx-text-fill: " + (status.equals("Paid") ? "#278050" : "#B68A35")
+                        + ";-fx-font-weight: bold;");
             }
         });
-    }
-
-    // ==================== FILTERS ====================
-
-    private void setupFilters() {
-        typeFilter.getItems().addAll("All Types", "Room", "Event");
-        typeFilter.setValue("All Types");
-
-        statusFilter.getItems().addAll("All Statuses", "Paid", "Unpaid");
-        statusFilter.setValue("All Statuses");
     }
 
     @FXML
@@ -122,22 +96,11 @@ public class InvoicesController {
         String status = statusFilter.getValue();
         List<Invoice> results = new ArrayList<>();
 
-        for (Invoice invoice : allInvoices) {
-            String id = "#" + invoice.getInvoiceId();
-
-            boolean matchesSearch = id.contains(search);
-
-            boolean matchesType = type == null
-                    || type.equals("All Types")
-                    || type.equals(getInvoiceType(invoice));
-
-            boolean matchesStatus = status == null
-                    || status.equals("All Statuses")
-                    || status.equals(getPaymentStatus(invoice));
-
-            if (matchesSearch && matchesType && matchesStatus) {
-                results.add(invoice);
-            }
+        for (Invoice i : allInvoices) {
+            if (("#" + i.getInvoiceId()).contains(search)
+                    && (type == null || type.equals("All Types") || type.equals(getInvoiceType(i)))
+                    && (status == null || status.equals("All Statuses") || status.equals(getPaymentStatus(i))))
+                results.add(i);
         }
 
         invoicesTable.getSelectionModel().clearSelection();
@@ -153,8 +116,6 @@ public class InvoicesController {
         statusFilter.setValue("All Statuses");
         applyFilters();
     }
-
-    // ==================== LOAD INVOICES ====================
 
     private void loadInvoices() {
         try {
@@ -176,63 +137,36 @@ public class InvoicesController {
         loadInvoices();
     }
 
-    // ==================== INVOICE DETAILS ====================
-
-    private void showInvoiceDetails(Invoice invoice) {
+    private void showInvoiceDetails(Invoice i) {
         payButton.setDisable(true);
         paymentMethodBox.setDisable(true);
         paymentMethodBox.setValue(null);
 
-        if (invoice == null) {
-            Label[] labels = {
-                    invoiceIdLabel, guestNameLabel, bookingIdLabel,
-                    totalAmountLabel, remainingAmountLabel,
-                    paymentStatusLabel, paymentMethodLabel
-            };
-
-            for (Label label : labels) {
-                label.setText("—");
-            }
-
+        if (i == null) {
+            Label[] labels = {invoiceIdLabel, guestNameLabel, bookingIdLabel,
+                    totalAmountLabel, remainingAmountLabel, paymentStatusLabel, paymentMethodLabel};
+            for (Label label : labels) label.setText("—");
             messageLabel.setText("Select an invoice.");
             return;
         }
 
-        invoiceIdLabel.setText("#" + invoice.getInvoiceId());
-        guestNameLabel.setText(getGuestName(invoice));
-        totalAmountLabel.setText(invoice.getTotalAmount() + " EGP");
-        remainingAmountLabel.setText(invoice.getRemainingAmount() + " EGP");
-        paymentStatusLabel.setText(getPaymentStatus(invoice));
-
-        paymentMethodLabel.setText(invoice.getPaymentMethod() == null
-                ? "—" : invoice.getPaymentMethod().toString());
-
-        if (invoice instanceof RoomInvoice roomInvoice) {
-            bookingIdLabel.setText("#" + roomInvoice.getReservation().getReservationId());
-        } else if (invoice instanceof EventInvoice eventInvoice) {
-            bookingIdLabel.setText("#" + eventInvoice.getEventBooking().getBookingId());
-        } else {
-            bookingIdLabel.setText("—");
-        }
+        invoiceIdLabel.setText("#" + i.getInvoiceId());
+        guestNameLabel.setText(getGuestName(i));
+        bookingIdLabel.setText(getBookingId(i));
+        totalAmountLabel.setText(i.getTotalAmount() + " EGP");
+        remainingAmountLabel.setText(i.getRemainingAmount() + " EGP");
+        paymentStatusLabel.setText(getPaymentStatus(i));
+        paymentMethodLabel.setText(i.getPaymentMethod() == null ? "—" : i.getPaymentMethod().toString());
 
         if (!canPay()) {
             messageLabel.setText("");
-            return;
-        }
-
-        if (invoice.isPaid()) {
-            paymentMethodBox.setValue(invoice.getPaymentMethod());
+        } else if (i.isPaid()) {
+            paymentMethodBox.setValue(i.getPaymentMethod());
             messageLabel.setText("This invoice is already paid.");
-            return;
-        }
-
-        if (invoice instanceof EventInvoice eventInvoice
-                && eventInvoice.getEventBooking().getStatus() != EventBookingStatus.CONFIRMED) {
+        } else if (i instanceof EventInvoice
+                && ((EventInvoice) i).getEventBooking().getStatus() != EventBookingStatus.CONFIRMED) {
             messageLabel.setText("Only confirmed event bookings can be paid.");
-            return;
-        }
-
-        if (invoice instanceof RoomInvoice || invoice instanceof EventInvoice) {
+        } else if (i instanceof RoomInvoice || i instanceof EventInvoice) {
             payButton.setDisable(false);
             paymentMethodBox.setDisable(false);
             messageLabel.setText("Select a payment method.");
@@ -240,8 +174,6 @@ public class InvoicesController {
             messageLabel.setText("Unsupported invoice type.");
         }
     }
-
-    // ==================== PAYMENT ====================
 
     @FXML
     private void handlePayment() {
@@ -251,99 +183,80 @@ public class InvoicesController {
         }
 
         Invoice selected = invoicesTable.getSelectionModel().getSelectedItem();
-
-        if (selected == null) {
-            return;
-        }
+        if (selected == null) return;
 
         PaymentMethod method = paymentMethodBox.getValue();
-
         if (method == null) {
             showError("Please select a payment method.");
             return;
         }
 
         try {
-            Invoice invoice = invoiceManager.findInvoiceById(selected.getInvoiceId());
+            Invoice i = invoiceManager.findInvoiceById(selected.getInvoiceId());
 
-            if (!(invoice instanceof RoomInvoice) && !(invoice instanceof EventInvoice)) {
+            if (!(i instanceof RoomInvoice) && !(i instanceof EventInvoice)) {
                 showError("Invoice not found.");
                 return;
             }
 
-            if (invoice.isPaid()) {
+            if (i.isPaid()) {
                 showError("Invoice already paid.");
                 loadInvoices();
                 return;
             }
 
             boolean confirmed = CustomAlert.confirm(
-                    invoicesTable.getScene().getWindow(),
-                    "Confirm Payment",
-                    "Invoice ID: " + invoice.getInvoiceId()
-                            + "\nType: " + getInvoiceType(invoice)
-                            + "\nAmount: " + invoice.getRemainingAmount() + " EGP"
-                            + "\nPayment Method: " + method,
-                    "Pay Invoice"
-            );
+                    invoicesTable.getScene().getWindow(), "Confirm Payment",
+                    "Invoice ID: " + i.getInvoiceId()
+                            + "\nType: " + getInvoiceType(i)
+                            + "\nAmount: " + i.getRemainingAmount() + " EGP"
+                            + "\nPayment Method: " + method, "Pay Invoice");
 
-            if (!confirmed || !canPay()) {
-                return;
-            }
+            if (!confirmed || !canPay()) return;
 
-            invoiceManager.payInvoice(invoice.getInvoiceId(), method);
+            invoiceManager.payInvoice(i.getInvoiceId(), method);
             loadInvoices();
 
-            CustomAlert.success(
-                    invoicesTable.getScene().getWindow(),
+            CustomAlert.success(invoicesTable.getScene().getWindow(),
                     "Payment Successful",
-                    "Invoice #" + invoice.getInvoiceId() + " paid successfully.",
-                    "OK"
-            );
+                    "Invoice #" + i.getInvoiceId() + " paid successfully.", "OK");
 
         } catch (Exception e) {
             showError(e.getMessage());
         }
     }
 
-    // ==================== HELPERS ====================
-
-    private String getInvoiceType(Invoice invoice) {
-        if (invoice instanceof RoomInvoice) {
-            return "Room";
-        }
-
-        if (invoice instanceof EventInvoice) {
-            return "Event";
-        }
-
-        return "Unknown";
+    private String getInvoiceType(Invoice i) {
+        return i instanceof RoomInvoice ? "Room"
+                : i instanceof EventInvoice ? "Event" : "Unknown";
     }
 
-    private String getGuestName(Invoice invoice) {
-        Guest guest;
+    private String getBookingId(Invoice i) {
+        if (i instanceof RoomInvoice)
+            return "#" + ((RoomInvoice) i).getReservation().getReservationId();
+        if (i instanceof EventInvoice)
+            return "#" + ((EventInvoice) i).getEventBooking().getBookingId();
+        return "—";
+    }
 
-        if (invoice instanceof RoomInvoice roomInvoice) {
-            guest = roomInvoice.getReservation().getGuest();
-        } else if (invoice instanceof EventInvoice eventInvoice) {
-            guest = eventInvoice.getEventBooking().getGuest();
-        } else {
-            return "—";
-        }
+    private String getGuestName(Invoice i) {
+        Guest guest;
+        if (i instanceof RoomInvoice)
+            guest = ((RoomInvoice) i).getReservation().getGuest();
+        else if (i instanceof EventInvoice)
+            guest = ((EventInvoice) i).getEventBooking().getGuest();
+        else return "—";
 
         return guest.getFirstName() + " " + guest.getLastName();
     }
 
-    private String getPaymentStatus(Invoice invoice) {
-        return invoice.isPaid() ? "Paid" : "Unpaid";
+    private String getPaymentStatus(Invoice i) {
+        return i.isPaid() ? "Paid" : "Unpaid";
     }
 
     private void showError(String message) {
         CustomAlert.error(
-                invoicesTable.getScene() == null
-                        ? null : invoicesTable.getScene().getWindow(),
-                "Error",
-                message == null ? "An error occurred." : message
-        );
+                invoicesTable.getScene() == null ? null : invoicesTable.getScene().getWindow(),
+                "Error", message == null ? "An error occurred." : message);
     }
 }

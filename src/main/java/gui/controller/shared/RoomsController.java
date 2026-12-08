@@ -1,10 +1,10 @@
+
 package gui.controller.shared;
 
 import com.hotel.enums.RoomStatus;
 import com.hotel.manager.RoomManager;
 import com.hotel.manager.ReservationManager;
 import com.hotel.model.*;
-
 import gui.controller.admin.RoomFormController;
 import gui.utils.CustomAlert;
 
@@ -12,7 +12,6 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
@@ -26,70 +25,66 @@ public class RoomsController {
 
     private final RoomManager roomManager = new RoomManager();
     private final ReservationManager reservationManager = new ReservationManager();
-
     private List<Room> allRooms = new ArrayList<>();
     private Admin currentAdmin;
 
     @FXML private Label subtitleLabel, resultsLabel, messageLabel;
     @FXML private TextField searchField;
     @FXML private ComboBox<String> typeFilter, statusFilter;
-
     @FXML private TableView<Room> roomsTable;
     @FXML private TableColumn<Room, String> numberColumn, typeColumn,
             capacityColumn, viewColumn, priceColumn, statusColumn;
-
     @FXML private Label roomNumberLabel, roomTypeLabel, roomStatusLabel,
             capacityLabel, viewLabel, priceLabel;
-
-    @FXML private Button markCleanedButton, maintenanceButton;
-    @FXML private Button addRoomButton, editRoomButton, deleteRoomButton;
+    @FXML private Button markCleanedButton, maintenanceButton,
+            addRoomButton, editRoomButton, deleteRoomButton;
     @FXML private HBox adminActions;
-
-    // ==================== INITIALIZATION ====================
 
     @FXML
     private void initialize() {
         setupTable();
-        setupFilters();
 
-        searchField.textProperty().addListener(
-                (obs, oldValue, newValue) -> applyFilters());
+        typeFilter.getItems().addAll("All Types", "Single", "Double", "Suite", "VIP");
+        typeFilter.setValue("All Types");
+        statusFilter.getItems().addAll("All Statuses", "Available",
+                "Occupied", "Under Cleaning", "Maintenance");
+        statusFilter.setValue("All Statuses");
 
+        searchField.textProperty().addListener((o, a, b) -> applyFilters());
         roomsTable.getSelectionModel().selectedItemProperty()
-                .addListener((obs, oldValue, newValue) -> showRoomDetails(newValue));
+                .addListener((o, a, b) -> showRoomDetails(b));
 
-        addRoomButton.setVisible(false);
-        addRoomButton.setManaged(false);
-        adminActions.setVisible(false);
-        adminActions.setManaged(false);
-
+        showAdminActions(false);
         showRoomDetails(null);
         loadRooms();
     }
 
-    // ==================== ADMIN PERMISSIONS ====================
-
     public void setAdmin(Admin admin) {
         currentAdmin = admin;
         boolean allowed = isAdmin();
-
-        addRoomButton.setVisible(allowed);
-        addRoomButton.setManaged(allowed);
-        adminActions.setVisible(allowed);
-        adminActions.setManaged(allowed);
+        showAdminActions(allowed);
 
         subtitleLabel.setText(allowed
                 ? "Manage hotel rooms, prices, features and status."
                 : "Monitor hotel rooms and manage their current status.");
 
-        showRoomDetails(roomsTable.getSelectionModel().getSelectedItem());
+        showRoomDetails(selectedRoom());
+    }
+
+    private void showAdminActions(boolean allowed) {
+        addRoomButton.setVisible(allowed);
+        addRoomButton.setManaged(allowed);
+        adminActions.setVisible(allowed);
+        adminActions.setManaged(allowed);
     }
 
     private boolean isAdmin() {
         return currentAdmin != null && currentAdmin.isLoggedIn();
     }
 
-    // ==================== TABLE ====================
+    private Room selectedRoom() {
+        return roomsTable.getSelectionModel().getSelectedItem();
+    }
 
     private void setupTable() {
         numberColumn.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().getRoomNumber())));
@@ -103,17 +98,12 @@ public class RoomsController {
             @Override
             protected void updateItem(String status, boolean empty) {
                 super.updateItem(status, empty);
-
-                setText(null);
+                setText(empty ? null : status);
                 setStyle("");
 
-                if (empty || status == null) {
-                    return;
-                }
+                if (empty || status == null) return;
 
-                setText(status);
                 String color;
-
                 switch (status) {
                     case "Available": color = "#278050"; break;
                     case "Occupied": color = "#2878B5"; break;
@@ -127,46 +117,27 @@ public class RoomsController {
         });
     }
 
-    // ==================== FILTERS ====================
-
-    private void setupFilters() {
-        typeFilter.getItems().addAll("All Types", "Single", "Double", "Suite", "VIP");
-        typeFilter.setValue("All Types");
-
-        statusFilter.getItems().addAll("All Statuses", "Available",
-                "Occupied", "Under Cleaning", "Maintenance");
-
-        statusFilter.setValue("All Statuses");
-    }
-
     @FXML
     private void applyFilters() {
         String search = searchField.getText().trim();
-        String type = typeFilter.getValue();
-        String status = statusFilter.getValue();
-
+        String type = typeFilter.getValue(), status = statusFilter.getValue();
         List<Room> results = new ArrayList<>();
 
-        for (Room room : allRooms) {
-            boolean matchesSearch = String.valueOf(room.getRoomNumber()).contains(search);
-
-            boolean matchesType = type == null
-                    || type.equals("All Types")
-                    || type.equals(getRoomType(room));
-
-            boolean matchesStatus = status == null
-                    || status.equals("All Statuses")
-                    || status.equals(getStatusName(room.getStatus()));
-
-            if (matchesSearch && matchesType && matchesStatus) {
-                results.add(room);
-            }
+        for (Room r : allRooms) {
+            if (String.valueOf(r.getRoomNumber()).contains(search)
+                    && matches(type, "All Types", getRoomType(r))
+                    && matches(status, "All Statuses", getStatusName(r.getStatus())))
+                results.add(r);
         }
 
         roomsTable.getSelectionModel().clearSelection();
         roomsTable.setItems(FXCollections.observableArrayList(results));
         resultsLabel.setText(results.size() + " rooms found");
         showRoomDetails(null);
+    }
+
+    private boolean matches(String filter, String all, String value) {
+        return filter == null || filter.equals(all) || filter.equals(value);
     }
 
     @FXML
@@ -177,8 +148,6 @@ public class RoomsController {
         applyFilters();
     }
 
-    // ==================== LOAD ROOMS ====================
-
     private void loadRooms() {
         try {
             allRooms = roomManager.findAllRooms();
@@ -188,7 +157,6 @@ public class RoomsController {
             roomsTable.getItems().clear();
             resultsLabel.setText("Unable to load rooms.");
             showRoomDetails(null);
-
             e.printStackTrace();
             showError("Could not load rooms.");
         }
@@ -199,63 +167,45 @@ public class RoomsController {
         loadRooms();
     }
 
-    // ==================== ROOM DETAILS ====================
+    private void showRoomDetails(Room r) {
+        RoomStatus status = r == null ? null : r.getStatus();
 
-    private void showRoomDetails(Room room) {
-        markCleanedButton.setDisable(true);
-        markCleanedButton.setText("Mark as Cleaned");
-        maintenanceButton.setDisable(true);
-        editRoomButton.setDisable(true);
-        deleteRoomButton.setDisable(true);
+        boolean cleaning = status == RoomStatus.UNDER_CLEANING;
+        boolean maintenance = status == RoomStatus.UNDER_MAINTAINANCE;
+        boolean available = status == RoomStatus.AVAILABLE;
 
-        if (room == null) {
-            Label[] labels = {
-                    roomNumberLabel, roomTypeLabel, roomStatusLabel,
-                    capacityLabel, viewLabel, priceLabel
-            };
+        markCleanedButton.setDisable(!cleaning && !maintenance);
+        markCleanedButton.setText(maintenance ? "Finish Maintenance" : "Mark as Cleaned");
+        maintenanceButton.setDisable(!cleaning && !available);
+        editRoomButton.setDisable(r == null || !isAdmin());
+        deleteRoomButton.setDisable(r == null || !isAdmin() || status == RoomStatus.OCCUPIED);
 
-            for (Label label : labels) {
-                label.setText("—");
-            }
+        if (r == null) {
+            Label[] labels = {roomNumberLabel, roomTypeLabel, roomStatusLabel,
+                    capacityLabel, viewLabel, priceLabel};
+
+            for (Label label : labels) label.setText("—");
 
             messageLabel.setText("Select a room.");
             return;
         }
 
-        roomNumberLabel.setText(String.valueOf(room.getRoomNumber()));
-        roomTypeLabel.setText(getRoomType(room));
-        roomStatusLabel.setText(getStatusName(room.getStatus()));
-        capacityLabel.setText(String.valueOf(room.getMaxGuests()));
-        viewLabel.setText(String.valueOf(room.getViewType()));
-        priceLabel.setText(room.getBasePrice() + " EGP / night");
+        roomNumberLabel.setText(String.valueOf(r.getRoomNumber()));
+        roomTypeLabel.setText(getRoomType(r));
+        roomStatusLabel.setText(getStatusName(status));
+        capacityLabel.setText(String.valueOf(r.getMaxGuests()));
+        viewLabel.setText(String.valueOf(r.getViewType()));
+        priceLabel.setText(r.getBasePrice() + " EGP / night");
 
-        RoomStatus status = room.getStatus();
-
-        if (isAdmin()) {
-            editRoomButton.setDisable(false);
-            deleteRoomButton.setDisable(status == RoomStatus.OCCUPIED);
-        }
-
-        if (status == RoomStatus.UNDER_CLEANING) {
-            markCleanedButton.setDisable(false);
-            maintenanceButton.setDisable(false);
+        if (cleaning)
             messageLabel.setText("Cleaning or maintenance required.");
-
-        } else if (status == RoomStatus.UNDER_MAINTAINANCE) {
-            markCleanedButton.setText("Finish Maintenance");
-            markCleanedButton.setDisable(false);
+        else if (maintenance)
             messageLabel.setText("Finish maintenance when the room is ready.");
-
-        } else if (status == RoomStatus.AVAILABLE) {
-            maintenanceButton.setDisable(false);
+        else if (available)
             messageLabel.setText("Room is available.");
-
-        } else {
+        else
             messageLabel.setText("No manual status change allowed.");
-        }
     }
-
-    // ==================== STATUS ACTIONS ====================
 
     @FXML
     private void handleMarkCleaned() {
@@ -268,120 +218,78 @@ public class RoomsController {
     }
 
     private void changeRoomStatus(RoomStatus newStatus) {
-        Room selected = roomsTable.getSelectionModel().getSelectedItem();
-
-        if (selected == null) {
-            return;
-        }
+        Room selected = selectedRoom();
+        if (selected == null) return;
 
         try {
-            Room room = roomManager.findRoomById(selected.getRoomId());
+            Room r = findRoom(selected);
+            if (r == null) return;
 
-            if (room == null) {
-                showError("Room not found.");
-                loadRooms();
-                return;
-            }
+            RoomStatus status = r.getStatus();
 
-            if (room.getStatus() != selected.getStatus()) {
+            if (status != selected.getStatus()) {
                 showError("Room status has changed. Please select it again.");
                 loadRooms();
                 return;
             }
 
-            RoomStatus status = room.getStatus();
+            boolean allowed = newStatus == RoomStatus.AVAILABLE
+                    && (status == RoomStatus.UNDER_CLEANING || status == RoomStatus.UNDER_MAINTAINANCE)
+                    || newStatus == RoomStatus.UNDER_MAINTAINANCE
+                    && (status == RoomStatus.AVAILABLE || status == RoomStatus.UNDER_CLEANING);
 
-            boolean canMakeAvailable = newStatus == RoomStatus.AVAILABLE
-                    && (status == RoomStatus.UNDER_CLEANING
-                    || status == RoomStatus.UNDER_MAINTAINANCE);
+            if (!allowed) return;
 
-            boolean canStartMaintenance = newStatus == RoomStatus.UNDER_MAINTAINANCE
-                    && (status == RoomStatus.AVAILABLE
-                    || status == RoomStatus.UNDER_CLEANING);
-
-            if (!canMakeAvailable && !canStartMaintenance) {
-                return;
-            }
-
-            roomManager.updateRoomStatus(room.getRoomId(), newStatus);
-            loadRooms();
-
-            CustomAlert.success(
-                    roomsTable.getScene().getWindow(),
-                    "Room Updated",
-                    "Room " + room.getRoomNumber()
-                            + " status: " + getStatusName(newStatus),
-                    "OK"
-            );
+            roomManager.updateRoomStatus(r.getRoomId(), newStatus);
+            success("Room Updated", "Room " + r.getRoomNumber()
+                    + " status: " + getStatusName(newStatus));
 
         } catch (Exception e) {
             showError(e.getMessage());
         }
     }
 
-    // ==================== ADD & EDIT ====================
-
     @FXML
     private void handleAddRoom() {
-        if (isAdmin()) {
-            openRoomForm(null);
-        }
+        openRoomForm(null);
     }
 
     @FXML
     private void handleEditRoom() {
-        if (!isAdmin()) {
-            return;
-        }
-
-        Room selected = roomsTable.getSelectionModel().getSelectedItem();
-
-        if (selected != null) {
-            openRoomForm(selected);
-        }
+        if (!isAdmin()) return;
+        Room r = selectedRoom();
+        if (r != null) openRoomForm(r);
     }
 
-    private void openRoomForm(Room selectedRoom) {
-        if (!isAdmin()) {
-            return;
-        }
+    private void openRoomForm(Room selected) {
+        if (!isAdmin()) return;
 
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/fxml/admin/room-form.fxml"));
 
-            Parent root = loader.load();
+            Scene scene = new Scene(loader.load(), 570, 650);
             RoomFormController controller = loader.getController();
-
             controller.setAdmin(currentAdmin);
 
-            if (selectedRoom == null) {
+            if (selected == null) {
                 controller.setupAddMode();
-
             } else {
-                Room room = roomManager.findRoomById(selectedRoom.getRoomId());
-
-                if (room == null) {
-                    showError("Room not found.");
-                    loadRooms();
-                    return;
-                }
-
-                controller.setupEditMode(room);
+                Room r = findRoom(selected);
+                if (r == null) return;
+                controller.setupEditMode(r);
             }
 
             Stage stage = new Stage();
             stage.initOwner(roomsTable.getScene().getWindow());
             stage.initModality(Modality.WINDOW_MODAL);
-            stage.setTitle(selectedRoom == null ? "Add New Room" : "Edit Room");
-            stage.setScene(new Scene(root, 570, 650));
+            stage.setTitle(selected == null ? "Add New Room" : "Edit Room");
+            stage.setScene(scene);
             stage.setResizable(false);
             stage.centerOnScreen();
             stage.showAndWait();
 
-            if (controller.isSaved()) {
-                loadRooms();
-            }
+            if (controller.isSaved()) loadRooms();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -389,81 +297,50 @@ public class RoomsController {
         }
     }
 
-    // ==================== DELETE ROOM ====================
-
     @FXML
     private void handleDeleteRoom() {
-        if (!isAdmin()) {
-            return;
-        }
+        if (!isAdmin()) return;
 
-        Room selected = roomsTable.getSelectionModel().getSelectedItem();
-
-        if (selected == null) {
-            return;
-        }
+        Room selected = selectedRoom();
+        if (selected == null) return;
 
         try {
-            Room room = roomManager.findRoomById(selected.getRoomId());
+            Room r = findRoom(selected);
+            if (r == null) return;
 
-            if (room == null) {
-                showError("Room not found.");
-                loadRooms();
-                return;
-            }
-
-            if (room.getStatus() == RoomStatus.OCCUPIED) {
+            if (r.getStatus() == RoomStatus.OCCUPIED) {
                 showError("Occupied rooms cannot be deleted.");
                 loadRooms();
                 return;
             }
 
-            if (hasReservations(room)) {
-                showError("This room cannot be deleted because "
-                        + "it is linked to existing reservations.");
+            if (hasReservations(r)) {
+                showError("This room cannot be deleted because it is linked to existing reservations.");
                 return;
             }
 
             boolean confirmed = CustomAlert.confirm(
-                    roomsTable.getScene().getWindow(),
-                    "Confirm Room Deletion",
-                    "Are you sure you want to delete Room "
-                            + room.getRoomNumber() + "?",
-                    "Delete"
-            );
+                    roomsTable.getScene().getWindow(), "Confirm Room Deletion",
+                    "Are you sure you want to delete Room " + r.getRoomNumber() + "?",
+                    "Delete");
 
-            if (!confirmed || !isAdmin()) {
-                return;
-            }
+            if (!confirmed || !isAdmin()) return;
 
-            // Recheck after confirmation
-            room = roomManager.findRoomById(selected.getRoomId());
+            r = findRoom(selected);
+            if (r == null) return;
 
-            if (room == null) {
-                showError("Room not found.");
-                loadRooms();
-                return;
-            }
-
-            if (room.getStatus() == RoomStatus.OCCUPIED || hasReservations(room)) {
+            if (r.getStatus() == RoomStatus.OCCUPIED || hasReservations(r)) {
                 showError("The room can no longer be deleted.");
                 loadRooms();
                 return;
             }
 
-            if (!roomManager.deleteRoom(room.getRoomId())) {
+            if (!roomManager.deleteRoom(r.getRoomId())) {
                 showError("Could not delete the room.");
                 return;
             }
 
-            loadRooms();
-
-            CustomAlert.success(
-                    roomsTable.getScene().getWindow(),
-                    "Room Deleted",
-                    "Room " + room.getRoomNumber() + " was deleted successfully.",
-                    "OK"
-            );
+            success("Room Deleted", "Room " + r.getRoomNumber() + " was deleted successfully.");
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -471,65 +348,48 @@ public class RoomsController {
         }
     }
 
-    // ==================== HELPERS ====================
-
-    private boolean hasReservations(Room room) {
-        for (Reservation reservation : reservationManager.findAllReservations()) {
-            if (reservation.getRoom() != null
-                    && reservation.getRoom().getRoomId() == room.getRoomId()) {
-                return true;
-            }
+    private Room findRoom(Room selected) {
+        Room r = roomManager.findRoomById(selected.getRoomId());
+        if (r == null) {
+            showError("Room not found.");
+            loadRooms();
         }
+        return r;
+    }
+
+    private boolean hasReservations(Room r) {
+        for (Reservation reservation : reservationManager.findAllReservations())
+            if (reservation.getRoom() != null
+                    && reservation.getRoom().getRoomId() == r.getRoomId())
+                return true;
 
         return false;
     }
 
-    private String getRoomType(Room room) {
-        if (room instanceof SingleRoom) {
-            return "Single";
-        }
-
-        if (room instanceof DoubleRoom) {
-            return "Double";
-        }
-
-        if (room instanceof SuiteRoom) {
-            return "Suite";
-        }
-
-        if (room instanceof VIPRoom) {
-            return "VIP";
-        }
-
+    private String getRoomType(Room r) {
+        if (r instanceof SingleRoom) return "Single";
+        if (r instanceof DoubleRoom) return "Double";
+        if (r instanceof SuiteRoom) return "Suite";
+        if (r instanceof VIPRoom) return "VIP";
         return "Unknown";
     }
 
     private String getStatusName(RoomStatus status) {
-        if (status == RoomStatus.AVAILABLE) {
-            return "Available";
-        }
-
-        if (status == RoomStatus.OCCUPIED) {
-            return "Occupied";
-        }
-
-        if (status == RoomStatus.UNDER_CLEANING) {
-            return "Under Cleaning";
-        }
-
-        if (status == RoomStatus.UNDER_MAINTAINANCE) {
-            return "Maintenance";
-        }
-
+        if (status == RoomStatus.AVAILABLE) return "Available";
+        if (status == RoomStatus.OCCUPIED) return "Occupied";
+        if (status == RoomStatus.UNDER_CLEANING) return "Under Cleaning";
+        if (status == RoomStatus.UNDER_MAINTAINANCE) return "Maintenance";
         return "Unknown";
+    }
+
+    private void success(String title, String message) {
+        loadRooms();
+        CustomAlert.success(roomsTable.getScene().getWindow(), title, message, "OK");
     }
 
     private void showError(String message) {
         CustomAlert.error(
-                roomsTable.getScene() == null
-                        ? null : roomsTable.getScene().getWindow(),
-                "Error",
-                message == null ? "An error occurred." : message
-        );
+                roomsTable.getScene() == null ? null : roomsTable.getScene().getWindow(),
+                "Error", message == null ? "An error occurred." : message);
     }
 }
