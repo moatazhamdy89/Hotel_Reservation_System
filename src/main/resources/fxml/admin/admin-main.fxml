@@ -1,189 +1,155 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="gui.controller.admin.AdminMainController"
-            prefWidth="1050" prefHeight="650"
-            stylesheets="@../../css/admin.css"
-            style="-fx-background-color:#FCF7F3;">
+<BorderPane prefHeight="650" prefWidth="1050" style="-fx-background-color:#FCF7F3;" stylesheets="@../../css/admin.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.controller.admin.AdminMainController">
 
     <!-- SIDEBAR -->
     <left>
-        <VBox prefWidth="210" minWidth="210" maxWidth="210"
-              spacing="8" styleClass="admin-sidebar">
+        <VBox maxWidth="210" minWidth="210" prefWidth="210" spacing="8" styleClass="admin-sidebar">
 
             <padding>
-                <Insets top="15" bottom="20" left="8" right="8"/>
+                <Insets bottom="20" left="8" right="8" top="15" />
             </padding>
 
             <!-- HOTEL LOGO -->
             <VBox alignment="CENTER" spacing="2">
-                <ImageView fitWidth="220" fitHeight="200"
-                           preserveRatio="true" smooth="true">
+                <ImageView fitHeight="134.0" fitWidth="179.0" preserveRatio="true" smooth="true">
                     <image>
-                        <Image url="@../../images/hotel-logo-white.png"/>
+                        <Image url="@../../images/hotel-logo-white.png" />
                     </image>
+               <VBox.margin>
+                  <Insets right="10.0" />
+               </VBox.margin>
                 </ImageView>
 
-                <Label text="Administrator" styleClass="admin-role-label"/>
+                <Label styleClass="admin-role-label" text="Administrator" />
 
                 <padding>
-                    <Insets bottom="15"/>
+                    <Insets bottom="15" />
                 </padding>
             </VBox>
 
             <!-- NAVIGATION -->
-            <ScrollPane fitToWidth="true"
-                        hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
-                        VBox.vgrow="ALWAYS" minHeight="0"
-                        styleClass="admin-nav-scroll">
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minHeight="0" styleClass="admin-nav-scroll" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
 
                 <content>
                     <VBox spacing="8">
 
                         <!-- DASHBOARD -->
-                        <Button fx:id="dashboardButton" text="Dashboard"
-                                onAction="#openDashboard"
-                                prefHeight="43" minHeight="43"
-                                maxWidth="Infinity" styleClass="admin-nav-active">
+                        <Button fx:id="dashboardButton" maxWidth="Infinity" minHeight="43" onAction="#openDashboard" prefHeight="43" styleClass="admin-nav-active" text="Dashboard">
                             <graphic>
-                                <ImageView fitWidth="22" fitHeight="22" preserveRatio="true">
+                                <ImageView fitHeight="22" fitWidth="22" preserveRatio="true">
                                     <image>
-                                        <Image url="@../../images/icons/dashboard.png"/>
+                                        <Image url="@../../images/icons/dashboard.png" />
                                     </image>
                                 </ImageView>
                             </graphic>
                         </Button>
 
                         <!-- ROOMS -->
-                        <Button fx:id="roomsButton" text="Rooms"
-                                onAction="#openRooms"
-                                prefHeight="43" minHeight="43"
-                                maxWidth="Infinity" styleClass="admin-nav-button">
+                        <Button fx:id="roomsButton" maxWidth="Infinity" minHeight="43" onAction="#openRooms" prefHeight="43" styleClass="admin-nav-button" text="Rooms">
                             <graphic>
-                                <ImageView fitWidth="22" fitHeight="22" preserveRatio="true">
+                                <ImageView fitHeight="22" fitWidth="22" preserveRatio="true">
                                     <image>
-                                        <Image url="@../../images/icons/room1-active.png"/>
+                                        <Image url="@../../images/icons/room1-active.png" />
                                     </image>
                                 </ImageView>
                             </graphic>
                         </Button>
 
                         <!-- RESERVATIONS -->
-                        <Button fx:id="reservationsButton" text="Reservations"
-                                onAction="#openReservations"
-                                prefHeight="43" minHeight="43"
-                                maxWidth="Infinity" styleClass="admin-nav-button">
+                        <Button fx:id="reservationsButton" maxWidth="Infinity" minHeight="43" onAction="#openReservations" prefHeight="43" styleClass="admin-nav-button" text="Reservations">
                             <graphic>
-                                <ImageView fitWidth="22" fitHeight="22" preserveRatio="true">
+                                <ImageView fitHeight="22" fitWidth="22" preserveRatio="true">
                                     <image>
-                                        <Image url="@../../images/icons/reservations.png"/>
+                                        <Image url="@../../images/icons/reservations.png" />
                                     </image>
                                 </ImageView>
                             </graphic>
                         </Button>
 
                         <!-- EVENTS -->
-                        <Button fx:id="eventsButton" text="Events"
-                                onAction="#openEvents"
-                                prefHeight="43" minHeight="43"
-                                maxWidth="Infinity" styleClass="admin-nav-button">
+                        <Button fx:id="eventsButton" maxWidth="Infinity" minHeight="43" onAction="#openEvents" prefHeight="43" styleClass="admin-nav-button" text="Events">
                             <graphic>
-                                <ImageView fitWidth="22" fitHeight="22"
-                                           preserveRatio="true" smooth="true">
+                                <ImageView fitHeight="22" fitWidth="22" preserveRatio="true" smooth="true">
                                     <image>
-                                        <Image url="@../../images/icons/sidebar-icons/events.png"/>
+                                        <Image url="@../../images/icons/sidebar-icons/events.png" />
                                     </image>
                                 </ImageView>
                             </graphic>
                         </Button>
 
                         <!-- INVOICES -->
-                        <Button fx:id="invoicesButton" text="Invoices"
-                                onAction="#openInvoices"
-                                prefHeight="43" minHeight="43"
-                                maxWidth="Infinity" styleClass="admin-nav-button">
+                        <Button fx:id="invoicesButton" maxWidth="Infinity" minHeight="43" onAction="#openInvoices" prefHeight="43" styleClass="admin-nav-button" text="Invoices">
                             <graphic>
-                                <ImageView fitWidth="22" fitHeight="22" preserveRatio="true">
+                                <ImageView fitHeight="22" fitWidth="22" preserveRatio="true">
                                     <image>
-                                        <Image url="@../../images/icons/invoice1.png"/>
+                                        <Image url="@../../images/icons/invoice1.png" />
                                     </image>
                                 </ImageView>
                             </graphic>
                         </Button>
 
                         <!-- SERVICES -->
-                        <Button fx:id="servicesButton" text="Services"
-                                onAction="#openServices"
-                                prefHeight="43" minHeight="43"
-                                maxWidth="Infinity" styleClass="admin-nav-button">
+                        <Button fx:id="servicesButton" maxWidth="Infinity" minHeight="43" onAction="#openServices" prefHeight="43" styleClass="admin-nav-button" text="Services">
                             <graphic>
-                                <ImageView fitWidth="22" fitHeight="22"
-                                           preserveRatio="true" smooth="true">
+                                <ImageView fitHeight="22" fitWidth="22" preserveRatio="true" smooth="true">
                                     <image>
-                                        <Image url="@../../images/icons/sidebar-icons/services.png"/>
+                                        <Image url="@../../images/icons/sidebar-icons/services.png" />
                                     </image>
                                 </ImageView>
                             </graphic>
                         </Button>
 
                         <!-- USERS -->
-                        <Button fx:id="usersButton" text="Users"
-                                onAction="#openUsers"
-                                prefHeight="43" minHeight="43"
-                                maxWidth="Infinity" styleClass="admin-nav-button">
+                        <Button fx:id="usersButton" maxWidth="Infinity" minHeight="43" onAction="#openUsers" prefHeight="43" styleClass="admin-nav-button" text="Users">
                             <graphic>
-                                <ImageView fitWidth="22" fitHeight="22" preserveRatio="true">
+                                <ImageView fitHeight="22" fitWidth="22" preserveRatio="true">
                                     <image>
-                                        <Image url="@../../images/icons/guests.png"/>
+                                        <Image url="@../../images/icons/guests.png" />
                                     </image>
                                 </ImageView>
                             </graphic>
                         </Button>
 
                         <!-- STAFF REGISTRATION -->
-                        <Button fx:id="staffButton" text="Staff Registration"
-                                onAction="#openStaffRegistration"
-                                prefHeight="43" minHeight="43"
-                                maxWidth="Infinity" styleClass="admin-nav-button">
+                        <Button fx:id="staffButton" maxWidth="Infinity" minHeight="43" onAction="#openStaffRegistration" prefHeight="43" styleClass="admin-nav-button" text="Staff Registration">
                             <graphic>
-                                <ImageView fitWidth="22" fitHeight="22" preserveRatio="true">
+                                <ImageView fitHeight="22" fitWidth="22" preserveRatio="true">
                                     <image>
-                                        <Image url="@../../images/icons/staff-registration.png"/>
+                                        <Image url="@../../images/icons/staff-registration.png" />
                                     </image>
                                 </ImageView>
                             </graphic>
                         </Button>
 
                         <!-- HOTEL REVIEWS -->
-                        <Button fx:id="reviewsButton" text="Hotel Reviews"
-                                onAction="#openReviews"
-                                prefHeight="43" minHeight="43"
-                                maxWidth="Infinity" styleClass="admin-nav-button">
+                        <Button fx:id="reviewsButton" maxWidth="Infinity" minHeight="43" onAction="#openReviews" prefHeight="43" styleClass="admin-nav-button" text="Hotel Reviews">
                             <graphic>
-                                <ImageView fitWidth="22" fitHeight="22" preserveRatio="true">
+                                <ImageView fitHeight="22" fitWidth="22" preserveRatio="true">
                                     <image>
-                                        <Image url="@../../images/icons/reviews.png"/>
+                                        <Image url="@../../images/icons/reviews.png" />
                                     </image>
                                 </ImageView>
                             </graphic>
                         </Button>
 
                         <!-- MY PROFILE -->
-                        <Button fx:id="profileButton" text="My Profile"
-                                onAction="#openProfile"
-                                prefHeight="43" minHeight="43"
-                                maxWidth="Infinity" styleClass="admin-nav-button">
+                        <Button fx:id="profileButton" maxWidth="Infinity" minHeight="43" onAction="#openProfile" prefHeight="43" styleClass="admin-nav-button" text="My Profile">
                             <graphic>
-                                <ImageView fitWidth="22" fitHeight="22" preserveRatio="true">
+                                <ImageView fitHeight="22" fitWidth="22" preserveRatio="true">
                                     <image>
-                                        <Image url="@../../images/icons/my-profile.png"/>
+                                        <Image url="@../../images/icons/my-profile.png" />
                                     </image>
                                 </ImageView>
                             </graphic>
@@ -193,16 +159,14 @@
                 </content>
             </ScrollPane>
 
-            <Separator/>
+            <Separator />
 
             <!-- LOGOUT -->
-            <Button text="Logout" onAction="#logout"
-                    prefHeight="43" minHeight="43"
-                    maxWidth="Infinity" styleClass="admin-nav-button">
+            <Button maxWidth="Infinity" minHeight="43" onAction="#logout" prefHeight="43" styleClass="admin-nav-button" text="Logout">
                 <graphic>
-                    <ImageView fitWidth="22" fitHeight="22" preserveRatio="true">
+                    <ImageView fitHeight="22" fitWidth="22" preserveRatio="true">
                         <image>
-                            <Image url="@../../images/icons/logout.png"/>
+                            <Image url="@../../images/icons/logout.png" />
                         </image>
                     </ImageView>
                 </graphic>
@@ -213,7 +177,7 @@
 
     <!-- MAIN CONTENT -->
     <center>
-        <StackPane fx:id="contentArea" styleClass="admin-content-area"/>
+        <StackPane fx:id="contentArea" styleClass="admin-content-area" />
     </center>
 
 </BorderPane>
