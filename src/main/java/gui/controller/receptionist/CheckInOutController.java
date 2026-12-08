@@ -130,7 +130,15 @@ public class CheckInOutController {
 
     @FXML
     private void refresh() {
-        loadReservations();
+        try {
+            if (currentReceptionist != null && currentReceptionist.isLoggedIn()) {
+                currentReceptionist.autoCheckOut();
+            }
+
+            loadReservations();
+        } catch (Exception e) {
+            showError(e.getMessage());
+        }
     }
 
     private void showReservationDetails(Reservation r) {
@@ -171,8 +179,8 @@ public class CheckInOutController {
                 message = "Check-in available.";
             }
         } else if (r.getStatus() == ReservationStatus.CHECKED_IN) {
-            if (today.isBefore(r.getCheckInDate()) || today.isAfter(r.getCheckOutDate()))
-                message = "Check-out must be within the reservation period.";
+            if (today.isBefore(r.getCheckInDate()))
+                message = "Check-out cannot be before check-in date.";
             else if (r.getRoom().getStatus() != RoomStatus.OCCUPIED)
                 message = "Room is not occupied.";
             else {

@@ -1,3 +1,4 @@
+
 package gui.controller.shared;
 
 import com.hotel.enums.ReservationStatus;
@@ -5,7 +6,6 @@ import com.hotel.manager.ReservationManager;
 import com.hotel.model.Reservation;
 import com.hotel.model.User;
 import gui.utils.CustomAlert;
-
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -29,9 +29,8 @@ public class ReservationsController {
     @FXML private TextField searchField;
     @FXML private ComboBox<String> statusFilter;
     @FXML private DatePicker dateFilter;
-    @FXML private Button refreshButton;
-
     @FXML private TableView<Reservation> reservationsTable;
+
     @FXML private TableColumn<Reservation, String> idColumn, guestColumn,
             roomColumn, checkInColumn, checkOutColumn, statusColumn;
 
@@ -39,12 +38,9 @@ public class ReservationsController {
             nightsLabel, depositAmountLabel, depositStatusLabel;
 
     public void setUser(User user) {
-        if (user != null) {
+        if (user != null)
             welcomeLabel.setText("Welcome, " + user.getFirstName() + " " + user.getLastName());
-        }
     }
-
-    // ==================== INITIALIZATION ====================
 
     @FXML
     private void initialize() {
@@ -66,12 +62,12 @@ public class ReservationsController {
         checkOutColumn.setCellValueFactory(d -> new SimpleStringProperty(formatDate(d.getValue().getCheckOutDate())));
         statusColumn.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getStatus().name()));
 
-        idColumn.setComparator((first, second) ->
-                Integer.compare(Integer.parseInt(first.replace("#", "")),
-                        Integer.parseInt(second.replace("#", ""))));
+        idColumn.setComparator((a, b) -> Integer.compare(
+                Integer.parseInt(a.replace("#", "")),
+                Integer.parseInt(b.replace("#", ""))));
 
-        checkInColumn.setComparator(this::compareDates);
-        checkOutColumn.setComparator(this::compareDates);
+        checkInColumn.setComparator((a, b) -> compareDates(a, b));
+        checkOutColumn.setComparator((a, b) -> compareDates(a, b));
 
         statusColumn.setCellFactory(column -> new TableCell<Reservation, String>() {
             @Override
@@ -81,13 +77,9 @@ public class ReservationsController {
                 setText(null);
                 setStyle("");
 
-                if (empty || status == null) {
-                    return;
-                }
+                if (empty || status == null) return;
 
-                setText(status.replace("_", " "));
                 String color;
-
                 switch (status) {
                     case "CONFIRMED": color = "#278050"; break;
                     case "PENDING": color = "#B68A35"; break;
@@ -97,19 +89,17 @@ public class ReservationsController {
                     default: color = "#102344";
                 }
 
+                setText(status.replace("_", " "));
                 setStyle("-fx-text-fill:" + color + ";-fx-font-weight:bold;");
             }
         });
     }
 
-    // ==================== FILTERS ====================
-
     private void setupFilters() {
         statusFilter.getItems().add("All Statuses");
 
-        for (ReservationStatus status : ReservationStatus.values()) {
+        for (ReservationStatus status : ReservationStatus.values())
             statusFilter.getItems().add(status.name().replace("_", " "));
-        }
 
         statusFilter.setValue("All Statuses");
 
@@ -122,29 +112,24 @@ public class ReservationsController {
         String search = searchField.getText();
         search = search == null ? "" : search.trim().toLowerCase(Locale.ROOT);
 
-        String selectedStatus = statusFilter.getValue();
-        LocalDate selectedDate = dateFilter.getValue();
+        String status = statusFilter.getValue();
+        LocalDate date = dateFilter.getValue();
         List<Reservation> results = new ArrayList<>();
 
         for (Reservation r : allReservations) {
-            String id = "#" + r.getReservationId();
-            String guest = getGuestName(r).toLowerCase(Locale.ROOT);
-            String room = String.valueOf(r.getRoom().getRoomNumber());
-            String status = r.getStatus().name().replace("_", " ");
+            boolean matchesSearch =
+                    ("#" + r.getReservationId()).contains(search)
+                            || getGuestName(r).toLowerCase(Locale.ROOT).contains(search)
+                            || String.valueOf(r.getRoom().getRoomNumber()).contains(search);
 
-            boolean matchesSearch = id.contains(search)
-                    || guest.contains(search) || room.contains(search);
+            boolean matchesStatus = status == null
+                    || status.equals("All Statuses")
+                    || r.getStatus().name().replace("_", " ").equals(status);
 
-            boolean matchesStatus = selectedStatus == null
-                    || selectedStatus.equals("All Statuses")
-                    || status.equals(selectedStatus);
+            boolean matchesDate = date == null || date.equals(r.getCheckInDate());
 
-            boolean matchesDate = selectedDate == null
-                    || selectedDate.equals(r.getCheckInDate());
-
-            if (matchesSearch && matchesStatus && matchesDate) {
+            if (matchesSearch && matchesStatus && matchesDate)
                 results.add(r);
-            }
         }
 
         reservationsTable.getSelectionModel().clearSelection();
@@ -162,22 +147,19 @@ public class ReservationsController {
         applyFilters();
     }
 
-    // ==================== LOAD RESERVATIONS ====================
-
     private void loadReservations() {
         try {
             allReservations = reservationManager.findAllReservations();
             applyFilters();
             reservationsTable.setPlaceholder(new Label("No matching reservations."));
+
         } catch (Exception e) {
             allReservations.clear();
             reservationsTable.getSelectionModel().clearSelection();
             reservationsTable.getItems().clear();
-
             resultsLabel.setText("Unable to load data");
             showReservationDetails(null);
             reservationsTable.setPlaceholder(new Label("Could not load reservations."));
-
             e.printStackTrace();
 
             CustomAlert.error(
@@ -194,18 +176,13 @@ public class ReservationsController {
         loadReservations();
     }
 
-    // ==================== RESERVATION DETAILS ====================
-
     private void showReservationDetails(Reservation r) {
         if (r == null) {
-            Label[] labels = {
-                    guestNameLabel, roomLabel, bookingDateLabel,
-                    nightsLabel, depositAmountLabel, depositStatusLabel
-            };
+            Label[] labels = {guestNameLabel, roomLabel, bookingDateLabel,
+                    nightsLabel, depositAmountLabel, depositStatusLabel};
 
-            for (Label label : labels) {
+            for (Label label : labels)
                 label.setText("—");
-            }
 
             depositStatusLabel.setStyle("");
             return;
@@ -216,19 +193,13 @@ public class ReservationsController {
         bookingDateLabel.setText(formatDate(r.getBookingDate()));
         nightsLabel.setText(r.calculateNights() + " Nights");
 
-        depositAmountLabel.setText(r.getDepositAmount() == null
-                ? "—"
+        depositAmountLabel.setText(r.getDepositAmount() == null ? "—"
                 : String.format(Locale.ENGLISH, "EGP %,.2f", r.getDepositAmount()));
 
         boolean paid = r.isDepositPaid();
-
         depositStatusLabel.setText(paid ? "Paid" : "Not Paid");
-        depositStatusLabel.setStyle(paid
-                ? "-fx-text-fill:#278050;"
-                : "-fx-text-fill:#B94A48;");
+        depositStatusLabel.setStyle(paid ? "-fx-text-fill:#278050;" : "-fx-text-fill:#B94A48;");
     }
-
-    // ==================== UTILITIES ====================
 
     private String getGuestName(Reservation r) {
         return r.getGuest().getFirstName() + " " + r.getGuest().getLastName();
@@ -239,17 +210,9 @@ public class ReservationsController {
     }
 
     private int compareDates(String first, String second) {
-        if (first.equals(second)) {
-            return 0;
-        }
-
-        if (first.equals("—")) {
-            return 1;
-        }
-
-        if (second.equals("—")) {
-            return -1;
-        }
+        if (first.equals(second)) return 0;
+        if (first.equals("—")) return 1;
+        if (second.equals("—")) return -1;
 
         return LocalDate.parse(first, dateFormatter)
                 .compareTo(LocalDate.parse(second, dateFormatter));

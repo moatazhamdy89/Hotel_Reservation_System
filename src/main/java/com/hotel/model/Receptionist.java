@@ -8,6 +8,8 @@ import com.hotel.utils.PasswordHasher;
 import com.hotel.utils.Validation;
 import com.hotel.manager.InvoiceManager;
 import com.hotel.manager.ServiceOrderManager;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 import jakarta.persistence.*;
 
@@ -253,6 +255,28 @@ public class Receptionist extends User {
 
         new InvoiceManager().createRoomInvoice(savedReservation, order);
 
+    }
+    public void autoCheckOut() {
+        requireLoggedIn();
+
+        LocalDate today = LocalDate.now();
+        LocalTime now = LocalTime.now();
+
+        ReservationManager manager = new ReservationManager();
+
+        for (Reservation r : manager.findAllReservations()) {
+            if (r.getStatus() == ReservationStatus.CHECKED_IN
+                    && (r.getCheckOutDate().isBefore(today)
+                    || (r.getCheckOutDate().equals(today)
+                    && !now.isBefore(LocalTime.of(12, 0))))) {
+
+                try {
+                    checkOutGuest(r);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        }
     }
 
 
