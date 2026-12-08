@@ -125,12 +125,23 @@ public class AdminMainController {
             contentArea.getChildren().setAll(page);
             setActiveButton(selectedButton);
 
-        } catch (IOException e) {
+        } catch (ClassCastException e) {
             e.printStackTrace();
+
             CustomAlert.error(
                     contentArea.getScene() == null
                             ? null : contentArea.getScene().getWindow(),
-                    "Page Error", "Could not load page.");
+                    "Page Error",
+                    "Invalid page type.");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+
+            CustomAlert.error(
+                    contentArea.getScene() == null
+                            ? null : contentArea.getScene().getWindow(),
+                    "Page Error",
+                    "Could not load page.");
         }
     }
 

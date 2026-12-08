@@ -105,6 +105,16 @@ public class ReceptionistMainController {
             contentArea.getChildren().setAll(page);
             setActiveButton(selectedButton);
 
+        } catch (ClassCastException e) {
+            e.printStackTrace();
+
+            CustomAlert.error(
+                    contentArea.getScene() == null
+                            ? null : contentArea.getScene().getWindow(),
+                    "Page Error",
+                    "Invalid page type."
+            );
+
         } catch (Exception e) {
             e.printStackTrace();
 

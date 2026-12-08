@@ -137,6 +137,10 @@ public class SceneManager {
 
             switchScene(root);
 
+        } catch (ClassCastException e) {
+            throw new RuntimeException(
+                    "Invalid object type in FXML: " + fxmlPath, e);
+
         } catch (IOException e) {
             throw new RuntimeException(
                     "Failed to load FXML: " + fxmlPath, e);
