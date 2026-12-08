@@ -5,7 +5,7 @@ import com.hotel.model.User;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-        import javafx.scene.layout.GridPane;
+import javafx.scene.layout.GridPane;
 
 public class RegisterAdminController {
 
@@ -25,20 +25,17 @@ public class RegisterAdminController {
         this.currentAdmin = currentAdmin;
     }
 
-    // ==================== INITIALIZATION ====================
-
     @FXML
     public void initialize() {
         genderComboBox.getItems().setAll("Male", "Female");
         roleComboBox.getItems().setAll("Admin", "Receptionist");
         shiftComboBox.getItems().setAll("Morning", "Evening", "Night");
 
-        roleComboBox.valueProperty().addListener((obs, oldValue, newValue) -> {
-            boolean isReceptionist = "Receptionist".equals(newValue);
+        roleComboBox.valueProperty().addListener((obs, old, value) -> {
+            boolean receptionist = "Receptionist".equals(value);
 
-            receptionistFields.setVisible(isReceptionist);
-            receptionistFields.setManaged(isReceptionist);
-
+            receptionistFields.setVisible(receptionist);
+            receptionistFields.setManaged(receptionist);
             messageLabel.setText("");
         });
 
@@ -47,15 +44,13 @@ public class RegisterAdminController {
         receptionistFields.setManaged(false);
     }
 
-    // ==================== REGISTRATION ====================
-
     @FXML
     private void handleRegister() {
         try {
             messageLabel.setText("");
 
             if (currentAdmin == null) {
-                showError("Please login as an admin first.");
+                showMessage("Please login as an admin first.", false);
                 return;
             }
 
@@ -68,96 +63,85 @@ public class RegisterAdminController {
             String password = passwordField.getText();
             String confirmPassword = confirmPasswordField.getText();
 
-            if (role == null
-                    || firstName.isEmpty()
-                    || lastName.isEmpty()
-                    || nationalID.isEmpty()
-                    || gender == null
-                    || ageField.getText().isBlank()
-                    || email.isEmpty()
-                    || password.isBlank()
-                    || confirmPassword.isBlank()) {
+            String[] required = {
+                    firstName, lastName, nationalID, email,
+                    ageField.getText(), password, confirmPassword
+            };
 
-                showError("Please fill in all fields.");
+            if (role == null || gender == null) {
+                showMessage("Please fill in all fields.", false);
                 return;
             }
 
+            for (String value : required) {
+                if (value.isBlank()) {
+                    showMessage("Please fill in all fields.", false);
+                    return;
+                }
+            }
+
             if (!nationalID.matches("[0-9]{14}")) {
-                showError("National ID must contain 14 digits.");
+                showMessage("National ID must contain 14 digits.", false);
                 return;
             }
 
             if (!password.equals(confirmPassword)) {
-                showError("Passwords do not match.");
+                showMessage("Passwords do not match.", false);
                 return;
             }
 
             int age = Integer.parseInt(ageField.getText().trim());
 
             if (age <= 0) {
-                showError("Please enter a valid age.");
+                showMessage("Please enter a valid age.", false);
                 return;
             }
 
-            if ("Admin".equals(role)) {
+            int adminId = currentAdmin.getUserID();
 
-                userManager.registerAdmin(
-                        currentAdmin.getUserID(),
-                        nationalID, firstName, lastName,
-                        gender, age, email, password
-                );
+            if ("Admin".equals(role)) {
+                userManager.registerAdmin(adminId, nationalID,
+                        firstName, lastName, gender, age, email, password);
 
             } else if ("Receptionist".equals(role)) {
-
                 String phone = phoneField.getText().trim();
                 String shift = shiftComboBox.getValue();
 
                 if (phone.isEmpty() || shift == null) {
-                    showError("Please enter phone number and select shift.");
+                    showMessage("Please enter phone number and select shift.", false);
                     return;
                 }
 
-                
-                userManager.registerReceptionist(
-                        currentAdmin.getUserID(),
-                        nationalID, firstName, lastName,
-                        gender, age, email, password,
-                        phone, shift
-                );
+                userManager.registerReceptionist(adminId, nationalID,
+                        firstName, lastName, gender, age, email, password,
+                        phone, shift);
 
             } else {
-                showError("Please select a valid role.");
+                showMessage("Please select a valid role.", false);
                 return;
             }
 
             clearFields();
-            showSuccess(role + " registered successfully!");
+            showMessage(role + " registered successfully!", true);
 
         } catch (NumberFormatException e) {
-            showError("Please enter a valid age.");
+            showMessage("Please enter a valid age.", false);
 
         } catch (IllegalArgumentException | SecurityException e) {
-            showError(e.getMessage());
+            showMessage(e.getMessage(), false);
 
         } catch (Exception e) {
-            showError("Registration failed.");
+            showMessage("Registration failed.", false);
             e.printStackTrace();
         }
     }
 
-    // ==================== MESSAGES ====================
+    private void showMessage(String message, boolean success) {
+        String color = success ? "#27864b" : "#c0392b";
 
-    private void showError(String message) {
-        messageLabel.setStyle("-fx-text-fill: #c0392b; -fx-font-size: 12px;");
+        messageLabel.setStyle("-fx-text-fill: " + color + "; -fx-font-size: 12px;");
         messageLabel.setText(message);
     }
-
-    private void showSuccess(String message) {
-        messageLabel.setStyle("-fx-text-fill: #27864b; -fx-font-size: 12px;");
-        messageLabel.setText(message);
-    }
-
-    // ==================== CLEAR FIELDS ====================
 
     private void clearFields() {
         TextField[] fields = {
@@ -166,9 +150,8 @@ public class RegisterAdminController {
                 confirmPasswordField, phoneField
         };
 
-        for (TextField field : fields) {
+        for (TextField field : fields)
             field.clear();
-        }
 
         genderComboBox.setValue(null);
         shiftComboBox.setValue(null);

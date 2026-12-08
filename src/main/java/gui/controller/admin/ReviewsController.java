@@ -5,10 +5,11 @@ import com.hotel.model.Review;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ReviewsController {
 
@@ -21,10 +22,7 @@ public class ReviewsController {
 
     @FXML private TableColumn<Review, Integer> ratingColumn;
 
-    private final ObservableList<Review> reviews =
-            FXCollections.observableArrayList();
-
-    private FilteredList<Review> filteredReviews;
+    private final List<Review> reviews = new ArrayList<>();
 
     @FXML
     public void initialize() {
@@ -46,8 +44,7 @@ public class ReviewsController {
 
         ratingFilter.setValue("All Ratings");
 
-        filteredReviews = new FilteredList<>(reviews, r -> true);
-        reviewsTable.setItems(filteredReviews);
+        reviewsTable.setItems(FXCollections.observableArrayList());
 
         searchField.textProperty().addListener(
                 (obs, old, value) -> applyFilters());
@@ -60,7 +57,9 @@ public class ReviewsController {
 
     private void loadReviews() {
         try {
-            reviews.setAll(Review.findAllReviews());
+            reviews.clear();
+            reviews.addAll(Review.findAllReviews());
+            applyFilters();
 
         } catch (Exception e) {
             reviewsTable.setPlaceholder(new Label("Failed to load reviews."));
@@ -77,7 +76,9 @@ public class ReviewsController {
         String search = searchField.getText().trim().toLowerCase();
         String rating = ratingFilter.getValue();
 
-        filteredReviews.setPredicate(review -> {
+        List<Review> filtered = new ArrayList<>();
+
+        for (Review review : reviews) {
             boolean matchesSearch =
                     getGuestName(review).toLowerCase().contains(search);
 
@@ -85,7 +86,11 @@ public class ReviewsController {
                     || rating.equals("All Ratings")
                     || review.getRating() == Character.getNumericValue(rating.charAt(0));
 
-            return matchesSearch && matchesRating;
-        });
+            if (matchesSearch && matchesRating)
+                filtered.add(review);
+        }
+
+        reviewsTable.getItems().setAll(filtered);
+        reviewsTable.sort();
     }
 }

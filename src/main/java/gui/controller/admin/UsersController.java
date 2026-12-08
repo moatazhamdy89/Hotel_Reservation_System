@@ -4,14 +4,14 @@ import com.hotel.manager.UserManager;
 import com.hotel.manager.ReservationManager;
 import com.hotel.manager.EventBookingManager;
 import com.hotel.model.*;
-        import gui.utils.CustomAlert;
+import gui.utils.CustomAlert;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-        import java.util.ArrayList;
+import java.util.ArrayList;
 import java.util.List;
 
 public class UsersController {
@@ -37,8 +37,6 @@ public class UsersController {
 
     @FXML private Button deleteButton;
 
-    // ==================== INITIALIZATION ====================
-
     @FXML
     private void initialize() {
         setupTable();
@@ -47,10 +45,10 @@ public class UsersController {
         roleFilter.setValue("All Roles");
 
         searchField.textProperty().addListener(
-                (obs, oldValue, newValue) -> applyFilters());
+                (obs, old, value) -> applyFilters());
 
         usersTable.getSelectionModel().selectedItemProperty()
-                .addListener((obs, oldValue, newValue) -> showUserDetails(newValue));
+                .addListener((obs, old, user) -> showUserDetails(user));
 
         showUserDetails(null);
     }
@@ -64,15 +62,12 @@ public class UsersController {
         return currentAdmin != null && currentAdmin.isLoggedIn();
     }
 
-    // ==================== TABLE ====================
-
     private void setupTable() {
         idColumn.setCellValueFactory(d ->
                 new SimpleStringProperty("#" + d.getValue().getUserID()));
 
         nameColumn.setCellValueFactory(d ->
-                new SimpleStringProperty(d.getValue().getFirstName()
-                        + " " + d.getValue().getLastName()));
+                new SimpleStringProperty(getFullName(d.getValue())));
 
         roleColumn.setCellValueFactory(d ->
                 new SimpleStringProperty(getRole(d.getValue())));
@@ -88,34 +83,22 @@ public class UsersController {
                 setText(null);
                 setStyle("");
 
-                if (empty || role == null) {
-                    return;
-                }
+                if (empty || role == null) return;
 
                 setText(role);
-                String color;
 
-                if (role.equals("Admin")) {
-                    color = "#B17B25";
-                } else if (role.equals("Receptionist")) {
-                    color = "#2878B5";
-                } else {
-                    color = "#278050";
-                }
+                String color = role.equals("Admin") ? "#B17B25"
+                        : role.equals("Receptionist") ? "#2878B5"
+                        : "#278050";
 
                 setStyle("-fx-text-fill: " + color + ";-fx-font-weight: bold;");
             }
         });
     }
 
-    // ==================== LOAD USERS ====================
-
     private void loadUsers() {
         if (!isAdmin()) {
-            allUsers = new ArrayList<>();
-            usersTable.getItems().clear();
-            resultsLabel.setText("Access denied.");
-            showUserDetails(null);
+            resetUsers("Access denied.");
             return;
         }
 
@@ -124,45 +107,39 @@ public class UsersController {
             applyFilters();
 
         } catch (Exception e) {
-            allUsers = new ArrayList<>();
-            usersTable.getItems().clear();
-            resultsLabel.setText("Unable to load users.");
-            showUserDetails(null);
-
-
+            resetUsers("Unable to load users.");
             e.printStackTrace();
             showError(e.getMessage());
         }
     }
 
-    // ==================== FILTERS ====================
+    private void resetUsers(String message) {
+        allUsers = new ArrayList<>();
+        usersTable.getItems().clear();
+        resultsLabel.setText(message);
+        showUserDetails(null);
+    }
 
     @FXML
     private void applyFilters() {
-        if (!isAdmin()) {
-            return;
-        }
+        if (!isAdmin()) return;
 
         String search = searchField.getText().trim().toLowerCase();
         String role = roleFilter.getValue();
         List<User> results = new ArrayList<>();
 
         for (User user : allUsers) {
-            String id = "#" + user.getUserID();
-            String name = (user.getFirstName() + " " + user.getLastName()).toLowerCase();
-            String email = user.getEmail().toLowerCase();
-
-            boolean matchesSearch = id.contains(search)
-                    || name.contains(search)
-                    || email.contains(search);
+            boolean matchesSearch =
+                    ("#" + user.getUserID()).contains(search)
+                            || getFullName(user).toLowerCase().contains(search)
+                            || user.getEmail().toLowerCase().contains(search);
 
             boolean matchesRole = role == null
                     || role.equals("All Roles")
                     || role.equals(getRole(user));
 
-            if (matchesSearch && matchesRole) {
+            if (matchesSearch && matchesRole)
                 results.add(user);
-            }
         }
 
         usersTable.getSelectionModel().clearSelection();
@@ -183,8 +160,6 @@ public class UsersController {
         loadUsers();
     }
 
-    // ==================== USER DETAILS ====================
-
     private void showUserDetails(User user) {
         deleteButton.setDisable(true);
         extraCaption.setText("Additional Information");
@@ -196,16 +171,15 @@ public class UsersController {
                     emailLabel, phoneLabel, extraValueLabel
             };
 
-            for (Label label : labels) {
+            for (Label label : labels)
                 label.setText("—");
-            }
 
             messageLabel.setText("Select a user.");
             return;
         }
 
         userIdLabel.setText("#" + user.getUserID());
-        fullNameLabel.setText(user.getFirstName() + " " + user.getLastName());
+        fullNameLabel.setText(getFullName(user));
         roleLabel.setText(getRole(user));
         nationalIdLabel.setText(user.getNationalID());
         ageLabel.setText(String.valueOf(user.getAge()));
@@ -215,20 +189,22 @@ public class UsersController {
         phoneLabel.setText("—");
         extraValueLabel.setText("—");
 
-        if (user instanceof Guest guest) {
+        if (user instanceof Guest) {
+            Guest guest = (Guest) user;
+
             phoneLabel.setText(guest.getPhone());
             extraCaption.setText("Nationality");
             extraValueLabel.setText(guest.getNationality());
 
-        } else if (user instanceof Receptionist receptionist) {
+        } else if (user instanceof Receptionist) {
+            Receptionist receptionist = (Receptionist) user;
+
             phoneLabel.setText(receptionist.getPhone());
             extraCaption.setText("Shift");
             extraValueLabel.setText(receptionist.getShift());
         }
 
-        if (!isAdmin()) {
-            return;
-        }
+        if (!isAdmin()) return;
 
         boolean ownAccount = user.getUserID() == currentAdmin.getUserID();
 
@@ -239,19 +215,13 @@ public class UsersController {
                 : "Manage the selected user.");
     }
 
-    // ==================== DELETE USER ====================
-
     @FXML
     private void handleDelete() {
-        if (!isAdmin()) {
-            return;
-        }
+        if (!isAdmin()) return;
 
         User selected = usersTable.getSelectionModel().getSelectedItem();
 
-        if (selected == null) {
-            return;
-        }
+        if (selected == null) return;
 
         try {
             User user = userManager.findUserById(selected.getUserID());
@@ -267,7 +237,6 @@ public class UsersController {
                 return;
             }
 
-
             String bookingError =
                     "This guest cannot be deleted because they have a booking history.";
 
@@ -279,15 +248,10 @@ public class UsersController {
             boolean confirmed = CustomAlert.confirm(
                     usersTable.getScene().getWindow(),
                     "Delete User",
-                    "Are you sure you want to delete "
-                            + user.getFirstName() + " "
-                            + user.getLastName() + "?",
-                    "Delete"
-            );
+                    "Are you sure you want to delete " + getFullName(user) + "?",
+                    "Delete");
 
-            if (!confirmed || !isAdmin()) {
-                return;
-            }
+            if (!confirmed || !isAdmin()) return;
 
             if (user instanceof Guest && hasBookings(user)) {
                 showError(bookingError);
@@ -305,8 +269,7 @@ public class UsersController {
                     usersTable.getScene().getWindow(),
                     "User Deleted",
                     "User deleted successfully.",
-                    "OK"
-            );
+                    "OK");
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -314,36 +277,30 @@ public class UsersController {
         }
     }
 
-    // ==================== HELPERS ====================
-
     private boolean hasBookings(User user) {
         for (Reservation reservation : reservationManager.findAllReservations()) {
-            if (reservation.getGuest().getUserID() == user.getUserID()) {
+            if (reservation.getGuest() != null
+                    && reservation.getGuest().getUserID() == user.getUserID())
                 return true;
-            }
         }
 
         for (EventBooking booking : eventBookingManager.findAllBookings()) {
-            if (booking.getGuest().getUserID() == user.getUserID()) {
+            if (booking.getGuest() != null
+                    && booking.getGuest().getUserID() == user.getUserID())
                 return true;
-            }
         }
 
         return false;
     }
 
+    private String getFullName(User user) {
+        return user.getFirstName() + " " + user.getLastName();
+    }
+
     private String getRole(User user) {
-        if (user instanceof Admin) {
-            return "Admin";
-        }
-
-        if (user instanceof Receptionist) {
-            return "Receptionist";
-        }
-
-        if (user instanceof Guest) {
-            return "Guest";
-        }
+        if (user instanceof Admin) return "Admin";
+        if (user instanceof Receptionist) return "Receptionist";
+        if (user instanceof Guest) return "Guest";
 
         return "Unknown";
     }
@@ -353,7 +310,6 @@ public class UsersController {
                 usersTable.getScene() == null
                         ? null : usersTable.getScene().getWindow(),
                 "Error",
-                message == null ? "An error occurred." : message
-        );
+                message == null ? "An error occurred." : message);
     }
 }

@@ -13,7 +13,7 @@ import javafx.beans.value.ObservableValue;
 import javafx.util.Duration;
 import javafx.scene.chart.*;
 
-        import java.time.LocalDate;
+import java.time.LocalDate;
 import java.math.BigDecimal;
 import java.time.Month;
 import java.time.format.TextStyle;
@@ -25,16 +25,11 @@ public class DashboardController {
     private final DashboardManager dashboardManager = new DashboardManager();
 
     @FXML private Label welcomeLabel, dateLabel;
-
-    // Main KPIs
     @FXML private Label revenueLabel, ratingLabel, reviewsLabel;
     @FXML private Label occupancyLabel, occupiedRoomsLabel;
-
-    // Daily KPIs
     @FXML private Label checkOutsLabel, checkInsLabel;
     @FXML private Label newBookingsLabel, cancellationsLabel;
 
-    // Charts
     @FXML private PieChart roomStatusChart;
     @FXML private BarChart<String, Number> roomTypeChart;
     @FXML private LineChart<String, Number> annualRevenueChart;
@@ -48,89 +43,72 @@ public class DashboardController {
         refresh();
     }
 
-    // ==================== REFRESH ====================
-
     @FXML
     private void refresh() {
         try {
             LocalDate today = LocalDate.now();
             dashboardManager.setReportDate(today);
 
-            DateTimeFormatter formatter =
-                    DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy", Locale.ENGLISH);
+            dateLabel.setText(today.format(
+                    DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy", Locale.ENGLISH)));
 
-            dateLabel.setText(today.format(formatter));
-
-            loadMainKPIs();
-            loadDailyKPIs();
+            loadKPIs();
             loadRoomStatusChart();
             loadRoomTypeChart();
             loadAnnualRevenueChart();
 
         } catch (Exception e) {
             e.printStackTrace();
-            showError("Could not load dashboard.");
+
+            CustomAlert.error(
+                    dateLabel.getScene() == null
+                            ? null : dateLabel.getScene().getWindow(),
+                    "Error", "Could not load dashboard.");
         }
     }
 
-    // ==================== MAIN KPIs ====================
-
-    private void loadMainKPIs() {
+    private void loadKPIs() {
         revenueLabel.setText(String.format(Locale.US, "%,.2f",
                 dashboardManager.calculateTotalRevenue()));
 
-        long totalReviews = dashboardManager.calculateTotalReviews();
+        long reviews = dashboardManager.calculateTotalReviews();
 
-        if (totalReviews == 0) {
-            ratingLabel.setText("—");
-            reviewsLabel.setText("No reviews yet");
-        } else {
-            ratingLabel.setText(String.format(Locale.US, "%.1f / 5",
-                    dashboardManager.calculateAverageGuestRating()));
+        ratingLabel.setText(reviews == 0 ? "—" :
+                String.format(Locale.US, "%.1f / 5",
+                        dashboardManager.calculateAverageGuestRating()));
 
-            reviewsLabel.setText("Based on " + totalReviews + " reviews");
-        }
+        reviewsLabel.setText(reviews == 0 ? "No reviews yet" :
+                "Based on " + reviews + " reviews");
 
         occupancyLabel.setText(String.format(Locale.US, "%.1f%%",
                 dashboardManager.calculateOccupancyRate()));
 
-        int occupiedRooms = dashboardManager.calculateRoomsCountByStatus(RoomStatus.OCCUPIED);
-        int totalRooms = 0;
+        int occupied = dashboardManager.calculateRoomsCountByStatus(RoomStatus.OCCUPIED);
+        int total = 0;
 
-        for (RoomStatus status : RoomStatus.values()) {
-            totalRooms += dashboardManager.calculateRoomsCountByStatus(status);
-        }
+        for (RoomStatus status : RoomStatus.values())
+            total += dashboardManager.calculateRoomsCountByStatus(status);
 
-        occupiedRoomsLabel.setText(occupiedRooms + " of " + totalRooms + " rooms occupied");
-    }
+        occupiedRoomsLabel.setText(occupied + " of " + total + " rooms occupied");
 
-    // ==================== DAILY KPIs ====================
-
-    private void loadDailyKPIs() {
         checkOutsLabel.setText(String.valueOf(dashboardManager.calculateCheckOutsCount()));
         checkInsLabel.setText(String.valueOf(dashboardManager.calculateCheckInsCount()));
         newBookingsLabel.setText(String.valueOf(dashboardManager.calculateNewBookingsCount()));
         cancellationsLabel.setText(String.valueOf(dashboardManager.calculateCancellationsCount()));
     }
 
-    // ==================== PIE CHART ====================
-
     private void loadRoomStatusChart() {
         roomStatusChart.getData().clear();
+        roomStatusChart.setAnimated(false);
 
         RoomStatus[] statuses = {
-                RoomStatus.OCCUPIED,
-                RoomStatus.AVAILABLE,
-                RoomStatus.UNDER_CLEANING,
-                RoomStatus.UNDER_MAINTAINANCE
+                RoomStatus.OCCUPIED, RoomStatus.AVAILABLE,
+                RoomStatus.UNDER_CLEANING, RoomStatus.UNDER_MAINTAINANCE
         };
-
 
         String[] names = {
                 "Occupied", "Available", "Under Cleaning", "Maintenance"
         };
-
-        roomStatusChart.setAnimated(false);
 
         int total = 0;
 
@@ -146,14 +124,11 @@ public class DashboardController {
         for (PieChart.Data data : roomStatusChart.getData()) {
             double percentage = total == 0 ? 0 : data.getPieValue() * 100 / total;
 
-            String message = data.getName() + " rooms\n"
-                    + String.format(Locale.US, "%.1f%% of all rooms", percentage);
-
-            installChartTooltip(data.nodeProperty(), message);
+            installChartTooltip(data.nodeProperty(),
+                    data.getName() + " rooms\n" +
+                            String.format(Locale.US, "%.1f%% of all rooms", percentage));
         }
     }
-
-    // ==================== BAR CHART ====================
 
     private void loadRoomTypeChart() {
         roomTypeChart.setAnimated(false);
@@ -167,6 +142,7 @@ public class DashboardController {
 
         for (String type : types) {
             int count = dashboardManager.calculateBookingsByRoomType(type, year);
+
             XYChart.Data<String, Number> data = new XYChart.Data<>(type, count);
 
             installChartTooltip(data.nodeProperty(),
@@ -177,8 +153,6 @@ public class DashboardController {
 
         roomTypeChart.getData().add(series);
     }
-
-    // ==================== LINE CHART ====================
 
     private void loadAnnualRevenueChart() {
         annualRevenueChart.setAnimated(false);
@@ -193,22 +167,20 @@ public class DashboardController {
 
         for (int i = 0; i < 12; i++) {
             Month month = Month.of(i + 1);
-            String name = month.getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
 
-            XYChart.Data<String, Number> point = new XYChart.Data<>(name, monthly[i]);
+            XYChart.Data<String, Number> point = new XYChart.Data<>(
+                    month.getDisplayName(TextStyle.SHORT, Locale.ENGLISH), monthly[i]);
 
-            String message = month.getDisplayName(TextStyle.FULL, Locale.ENGLISH)
-                    + " " + year + "\n"
-                    + String.format(Locale.US, "EGP %,.2f", monthly[i]);
+            installChartTooltip(point.nodeProperty(),
+                    month.getDisplayName(TextStyle.FULL, Locale.ENGLISH)
+                            + " " + year + "\n"
+                            + String.format(Locale.US, "EGP %,.2f", monthly[i]));
 
-            installChartTooltip(point.nodeProperty(), message);
             series.getData().add(point);
         }
 
         annualRevenueChart.getData().add(series);
     }
-
-    // ==================== CHART TOOLTIPS ====================
 
     private void installChartTooltip(ObservableValue<Node> nodeProperty, String message) {
         Tooltip tooltip = new Tooltip(message);
@@ -218,32 +190,20 @@ public class DashboardController {
         tooltip.setHideDelay(Duration.millis(100));
         tooltip.setShowDuration(Duration.seconds(15));
 
-        if (nodeProperty.getValue() != null) {
+        if (nodeProperty.getValue() != null)
             attachTooltip(nodeProperty.getValue(), tooltip);
-        }
 
         nodeProperty.addListener((obs, oldNode, newNode) -> {
-            if (oldNode != null) {
+            if (oldNode != null)
                 Tooltip.uninstall(oldNode, tooltip);
-            }
 
-            if (newNode != null) {
+            if (newNode != null)
                 attachTooltip(newNode, tooltip);
-            }
         });
     }
 
     private void attachTooltip(Node node, Tooltip tooltip) {
         Tooltip.install(node, tooltip);
         node.getStyleClass().add("dashboard-interactive-chart-item");
-    }
-
-    private void showError(String message) {
-        CustomAlert.error(
-                dateLabel.getScene() == null
-                        ? null : dateLabel.getScene().getWindow(),
-                "Error",
-                message
-        );
     }
 }
