@@ -1,4 +1,3 @@
-
 package gui.controller.receptionist;
 
 import com.hotel.manager.UserManager;
@@ -27,15 +26,16 @@ public class GuestsController {
     @FXML private Label resultsLabel;
     @FXML private TableView<Guest> guestsTable;
 
-    @FXML private TableColumn<Guest, String> idColumn, nameColumn;
-    @FXML private TableColumn<Guest, String> phoneColumn, emailColumn;
-    @FXML private TableColumn<Guest, String> nationalityColumn;
+    @FXML private TableColumn<Guest, String> idColumn, nameColumn,
+            phoneColumn, emailColumn, nationalityColumn;
 
-    @FXML private Label guestNameLabel, nationalIdLabel, emailLabel;
-    @FXML private Label phoneLabel, nationalityLabel, genderLabel;
-    @FXML private Label ageLabel, reservationsCountLabel, guestIdLabel;
+    @FXML private Label guestNameLabel, nationalIdLabel, emailLabel,
+            phoneLabel, nationalityLabel, genderLabel,
+            ageLabel, reservationsCountLabel, guestIdLabel;
 
     @FXML private Button historyButton;
+
+    // ==================== INITIALIZATION ====================
 
     @FXML
     private void initialize() {
@@ -45,40 +45,30 @@ public class GuestsController {
                 (obs, oldValue, newValue) -> applySearch());
 
         guestsTable.getSelectionModel().selectedItemProperty()
-                .addListener((obs, oldValue, newValue) ->
-                        showGuestDetails(newValue));
+                .addListener((obs, oldValue, newValue) -> showGuestDetails(newValue));
 
         showGuestDetails(null);
         loadGuests();
     }
 
     private void setupTable() {
-        idColumn.setCellValueFactory(data ->
-                new SimpleStringProperty("#" + data.getValue().getUserID()));
-
-        nameColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(getFullName(data.getValue())));
-
-        phoneColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(data.getValue().getPhone()));
-
-        emailColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(data.getValue().getEmail()));
-
-        nationalityColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(data.getValue().getNationality()));
+        idColumn.setCellValueFactory(d -> new SimpleStringProperty("#" + d.getValue().getUserID()));
+        nameColumn.setCellValueFactory(d -> new SimpleStringProperty(getFullName(d.getValue())));
+        phoneColumn.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getPhone()));
+        emailColumn.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getEmail()));
+        nationalityColumn.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getNationality()));
     }
+
+    // ==================== LOAD & SEARCH ====================
 
     private void loadGuests() {
         try {
             allGuests = userManager.findAllGuests();
             applySearch();
-
         } catch (Exception e) {
             allGuests = new ArrayList<>();
             guestsTable.getSelectionModel().clearSelection();
             guestsTable.getItems().clear();
-
             resultsLabel.setText("Unable to load guests.");
             showGuestDetails(null);
             showError(e.getMessage());
@@ -101,7 +91,6 @@ public class GuestsController {
                     || matches(guest.getPhone(), search)
                     || matches(guest.getEmail(), search)
                     || matches(guest.getNationality(), search)) {
-
                 results.add(guest);
             }
         }
@@ -114,6 +103,8 @@ public class GuestsController {
     private boolean matches(String value, String search) {
         return value != null && value.toLowerCase().contains(search);
     }
+
+    // ==================== GUEST DETAILS ====================
 
     private void showGuestDetails(Guest guest) {
         historyButton.setDisable(true);
@@ -129,7 +120,6 @@ public class GuestsController {
             for (Label label : labels) {
                 label.setText("—");
             }
-
             return;
         }
 
@@ -143,73 +133,49 @@ public class GuestsController {
         guestIdLabel.setText("#" + guest.getUserID());
 
         try {
-            guestReservations = reservationManager.findReservationsByGuest(
-                    guest.getUserID());
-
-            reservationsCountLabel.setText(
-                    String.valueOf(guestReservations.size()));
-
+            guestReservations = reservationManager.findReservationsByGuest(guest.getUserID());
+            reservationsCountLabel.setText(String.valueOf(guestReservations.size()));
             historyButton.setDisable(guestReservations.isEmpty());
-
         } catch (Exception e) {
             reservationsCountLabel.setText("—");
             showError(e.getMessage());
         }
     }
 
+    // ==================== RESERVATION HISTORY ====================
+
     @FXML
     private void viewReservationHistory() {
         Guest guest = guestsTable.getSelectionModel().getSelectedItem();
 
-        if (guest == null)
+        if (guest == null) {
             return;
+        }
 
         TableView<Reservation> historyTable = new TableView<>();
 
-        TableColumn<Reservation, String> reservationId =
-                new TableColumn<>("Reservation ID");
-
-        reservationId.setCellValueFactory(data ->
-                new SimpleStringProperty(
-                        "#" + data.getValue().getReservationId()));
-
+        TableColumn<Reservation, String> reservationId = new TableColumn<>("Reservation ID");
         TableColumn<Reservation, String> room = new TableColumn<>("Room");
-
-        room.setCellValueFactory(data ->
-                new SimpleStringProperty(String.valueOf(
-                        data.getValue().getRoom().getRoomNumber())));
-
         TableColumn<Reservation, String> checkIn = new TableColumn<>("Check-in");
-
-        checkIn.setCellValueFactory(data ->
-                new SimpleStringProperty(
-                        data.getValue().getCheckInDate().toString()));
-
         TableColumn<Reservation, String> checkOut = new TableColumn<>("Check-out");
-
-        checkOut.setCellValueFactory(data ->
-                new SimpleStringProperty(
-                        data.getValue().getCheckOutDate().toString()));
-
         TableColumn<Reservation, String> status = new TableColumn<>("Status");
 
-        status.setCellValueFactory(data ->
-                new SimpleStringProperty(data.getValue().getStatus().name()));
+        reservationId.setCellValueFactory(d -> new SimpleStringProperty("#" + d.getValue().getReservationId()));
+        room.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().getRoom().getRoomNumber())));
+        checkIn.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCheckInDate().toString()));
+        checkOut.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCheckOutDate().toString()));
+        status.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getStatus().name()));
 
-        historyTable.getColumns().addAll(
-                reservationId, room, checkIn, checkOut, status);
-
+        historyTable.getColumns().addAll(reservationId, room, checkIn, checkOut, status);
         historyTable.setItems(FXCollections.observableArrayList(guestReservations));
         historyTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         historyTable.setPrefHeight(350);
 
         Dialog<Void> dialog = new Dialog<>();
-
         dialog.setTitle("Reservation History");
-        dialog.setHeaderText(getFullName(guest)
-                + " - " + guestReservations.size() + " reservations");
-
+        dialog.setHeaderText(getFullName(guest) + " - " + guestReservations.size() + " reservations");
         dialog.initOwner(guestsTable.getScene().getWindow());
+
         dialog.getDialogPane().setContent(historyTable);
         dialog.getDialogPane().setPrefWidth(750);
         dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
@@ -217,15 +183,13 @@ public class GuestsController {
         dialog.showAndWait();
     }
 
+    // ==================== UTILITIES ====================
+
     private String getFullName(Guest guest) {
         return guest.getFirstName() + " " + guest.getLastName();
     }
 
     private void showError(String message) {
-        CustomAlert.error(
-                guestsTable.getScene().getWindow(),
-                "Error",
-                message
-        );
+        CustomAlert.error(guestsTable.getScene().getWindow(), "Error", message);
     }
 }

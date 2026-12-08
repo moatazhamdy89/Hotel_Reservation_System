@@ -1,4 +1,3 @@
-
 package gui.controller.receptionist;
 
 import com.hotel.model.Receptionist;
@@ -8,34 +7,17 @@ import javafx.scene.control.Label;
 public class ProfileController {
 
     // Profile Header
-
-    @FXML private Label initialsLabel;
-    @FXML private Label headerName;
-    @FXML private Label headerRole;
-    @FXML private Label headerId;
-    @FXML private Label headerShift;
-
+    @FXML private Label initialsLabel, headerName, headerRole;
+    @FXML private Label headerId, headerShift;
 
     // Personal Information
-
-    @FXML private Label fullName;
-    @FXML private Label nationalId;
-    @FXML private Label gender;
-    @FXML private Label age;
-
+    @FXML private Label fullName, nationalId, gender, age;
 
     // Contact Information
-
-    @FXML private Label email;
-    @FXML private Label phone;
-
+    @FXML private Label email, phone;
 
     // Employment Information
-
-    @FXML private Label userId;
-    @FXML private Label role;
-    @FXML private Label shift;
-
+    @FXML private Label userId, role, shift;
 
     public void setReceptionist(Receptionist receptionist) {
 
@@ -45,73 +27,33 @@ public class ProfileController {
 
         String firstName = receptionist.getFirstName();
         String lastName = receptionist.getLastName();
-
         String name = firstName + " " + lastName;
-
+        String id = "#" + receptionist.getUserID();
 
         // Profile Header
-
-        initialsLabel.setText(
-                getInitials(firstName, lastName)
-        );
-
+        initialsLabel.setText(getInitials(firstName, lastName));
         headerName.setText(name);
-
         headerRole.setText("Receptionist");
-
-        headerId.setText(
-                "Employee ID: #" + receptionist.getUserID()
-        );
-
-        headerShift.setText(
-                receptionist.getShift() + " Shift"
-        );
-
+        headerId.setText("Employee ID: " + id);
+        headerShift.setText(receptionist.getShift() + " Shift");
 
         // Personal Information
-
         fullName.setText(name);
-
-        nationalId.setText(
-                receptionist.getNationalID()
-        );
-
-        gender.setText(
-                receptionist.getGender()
-        );
-
-        age.setText(
-                receptionist.getAge() + " years"
-        );
-
+        nationalId.setText(receptionist.getNationalID());
+        gender.setText(receptionist.getGender());
+        age.setText(receptionist.getAge() + " years");
 
         // Contact Information
-
-        email.setText(
-                receptionist.getEmail()
-        );
-
-        phone.setText(
-                receptionist.getPhone()
-        );
-
+        email.setText(receptionist.getEmail());
+        phone.setText(receptionist.getPhone());
 
         // Employment Information
-
-        userId.setText(
-                "#" + receptionist.getUserID()
-        );
-
+        userId.setText(id);
         role.setText("Receptionist");
-
-        shift.setText(
-                receptionist.getShift()
-        );
+        shift.setText(receptionist.getShift());
     }
 
-
     private String getInitials(String firstName, String lastName) {
-
         String first = firstName.trim();
         String last = lastName.trim();
 
