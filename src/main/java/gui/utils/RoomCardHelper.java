@@ -8,7 +8,11 @@ import javafx.scene.layout.*;
 import java.util.Locale;
 
 public class RoomCardHelper {
-    public static HBox createRoomCard(Room room, java.util.function.Consumer<Button> onReserve) {
+    public interface ReserveAction {
+        void reserve(Button button);
+    }
+
+    public static HBox createRoomCard(Room room, ReserveAction onReserve) {
         String type = typeName(room);
 
         StackPane picture = new StackPane();
@@ -51,7 +55,7 @@ public class RoomCardHelper {
         Button reserve = new Button("Reserve");
         reserve.getStyleClass().add("reserve-button");
         reserve.setPrefSize(115, 38);
-        reserve.setOnAction(e -> onReserve.accept(reserve));
+        reserve.setOnAction(e -> onReserve.reserve(reserve));
 
         VBox right = new VBox(20, price, reserve);
         right.setAlignment(Pos.CENTER_RIGHT);

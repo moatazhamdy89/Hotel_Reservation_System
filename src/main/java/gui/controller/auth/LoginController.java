@@ -6,7 +6,6 @@ import com.hotel.model.*;
 import gui.navigation.SceneManager;
 import gui.utils.PasswordHelper;
 
-import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
@@ -30,16 +29,28 @@ public class LoginController {
 
     @FXML
     private void initialize() {
-        background.fitWidthProperty().bind(root.widthProperty());
-        background.fitHeightProperty().bind(root.heightProperty());
+
+        background.setFitWidth(root.getWidth());
+        background.setFitHeight(root.getHeight());
+
+        root.widthProperty().addListener(
+                (observable, oldValue, newValue) -> {
+                    background.setFitWidth(newValue.doubleValue());
+                });
+
+        root.heightProperty().addListener(
+                (observable, oldValue, newValue) -> {
+                    background.setFitHeight(newValue.doubleValue());
+                });
 
         PasswordHelper.setup(passwordField, visiblePassword);
 
         emailField.setOnAction(e -> {
-            if (visiblePassword.isVisible())
+            if (visiblePassword.isVisible()) {
                 visiblePassword.requestFocus();
-            else
+            } else {
                 passwordField.requestFocus();
+            }
         });
 
         passwordField.setOnAction(e -> loginButton.fire());
@@ -48,18 +59,24 @@ public class LoginController {
 
     @FXML
     private void togglePassword() {
-        PasswordHelper.toggle(passwordField, visiblePassword, eyeIcon);
+        PasswordHelper.toggle(
+                passwordField, visiblePassword, eyeIcon);
     }
 
     public User login(String email, String password) {
+
         if (email == null || password == null
-                || email.isBlank() || password.isBlank())
+                || email.isBlank() || password.isBlank()) {
             return null;
+        }
 
         for (User user : userManager.findAllUsers()) {
+
             if (email.trim().equalsIgnoreCase(user.getEmail())) {
-                if (user.login(email, password))
+
+                if (user.login(email, password)) {
                     return user;
+                }
 
                 return null;
             }
@@ -70,27 +87,21 @@ public class LoginController {
 
     @FXML
     private void handleLogin() {
+
         String email = emailField.getText().trim();
         String password = passwordField.getText();
 
         if (email.isBlank() || password.isBlank()) {
-            message.setText("Please enter your email and password.");
+            message.setText(
+                    "Please enter your email and password.");
             return;
         }
 
         loginButton.setDisable(true);
-        message.setText("Checking your account...");
 
-        Task<User> task = new Task<>() {
-            @Override
-            protected User call() {
-                return login(email, password);
-            }
-        };
+        try {
 
-        task.setOnSucceeded(e -> {
-            loginButton.setDisable(false);
-            User user = task.getValue();
+            User user = login(email, password);
 
             if (user == null) {
                 message.setText("Invalid email or password.");
@@ -105,35 +116,42 @@ public class LoginController {
             passwordField.clear();
             message.setText("");
 
-            if (user instanceof Guest)
+            if (user instanceof Guest) {
+
                 sceneManager.openGuestHome((Guest) user);
 
-            else if (user instanceof Receptionist)
-                sceneManager.openReceptionistHome((Receptionist) user);
+            } else if (user instanceof Receptionist) {
 
-            else if (user instanceof Admin)
+                sceneManager.openReceptionistHome(
+                        (Receptionist) user);
+
+            } else if (user instanceof Admin) {
+
                 sceneManager.openAdminHome((Admin) user);
 
-            else
+            } else {
+
                 message.setText("Welcome, " + user.getFirstName()
                         + "! Role: " + user.getRole());
-        });
+            }
 
-        task.setOnFailed(e -> {
-            loginButton.setDisable(false);
+        } catch (Exception e) {
+
             message.setText("Login failed. Please try again.");
-            task.getException().printStackTrace();
-        });
+            e.printStackTrace();
 
-        Thread thread = new Thread(task);
-        thread.setDaemon(true);
-        thread.start();
+        } finally {
+
+            loginButton.setDisable(false);
+        }
     }
 
     @FXML
     private void openRegister() {
+
         if (sceneManager == null) {
-            message.setText("Navigation error. Please try again.");
+            message.setText(
+                    "Navigation error. Please try again.");
             return;
         }
 

@@ -4,7 +4,6 @@ import com.hotel.manager.InvoiceManager;
 import com.hotel.model.*;
 import com.hotel.enums.ReservationStatus;
 import com.hotel.enums.EventBookingStatus;
-import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
@@ -14,7 +13,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import gui.utils.CustomAlert;
+import gui.utils.PageAction;
 import java.math.BigDecimal;
+import java.net.URL;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -60,52 +61,43 @@ public class MyInvoicesController {
         searchButton.setDisable(true);
         invoicesContainer.getChildren().clear();
         int guestId = currentGuest.getUserID();
-        Task<List<Invoice>> task = new Task<>() {
-            @Override
-            protected List<Invoice> call() {
-                List<Invoice> result = new ArrayList<>();
-                for (Invoice invoice :
-                        invoiceManager.findAllInvoices()) {
-                    if (invoice instanceof RoomInvoice roomInvoice) {
-                        Reservation reservation =
-                                roomInvoice.getReservation();
-                        if (reservation.getGuest().getUserID() == guestId
-                                && reservation.getStatus()
-                                == ReservationStatus.CHECKED_OUT) {
-                            result.add(roomInvoice);
-                        }
-                    }
-                    else if (invoice instanceof EventInvoice eventInvoice) {
-                        EventBooking booking =
-                                eventInvoice.getEventBooking();
-                        if (booking.getGuest() != null
-                                && booking.getGuest().getUserID() == guestId) {
-                            result.add(eventInvoice);
-                        }
+        try {
+            List<Invoice> result = new ArrayList<>();
+            for (Invoice invoice :
+                    invoiceManager.findAllInvoices()) {
+                if (invoice instanceof RoomInvoice roomInvoice) {
+                    Reservation reservation =
+                            roomInvoice.getReservation();
+                    if (reservation.getGuest().getUserID() == guestId
+                            && reservation.getStatus()
+                            == ReservationStatus.CHECKED_OUT) {
+                        result.add(roomInvoice);
                     }
                 }
-                result.sort(
-                        Comparator.comparingInt(
-                                Invoice::getInvoiceId).reversed()
-                );
-                return result;
+                else if (invoice instanceof EventInvoice eventInvoice) {
+                    EventBooking booking =
+                            eventInvoice.getEventBooking();
+                    if (booking.getGuest() != null
+                            && booking.getGuest().getUserID() == guestId) {
+                        result.add(eventInvoice);
+                    }
+                }
             }
-        };
-        task.setOnSucceeded(e -> {
-            invoices = task.getValue();
-            setVisible(loadingContainer, false);
-            searchButton.setDisable(false);
+            Collections.sort(result, new Comparator<Invoice>() {
+                @Override
+                public int compare(Invoice first, Invoice second) {
+                    return Integer.compare(second.getInvoiceId(), first.getInvoiceId());
+                }
+            });
+            invoices = result;
             displayInvoices();
-        });
-        task.setOnFailed(e -> {
+        } catch (Exception e) {
+            showError("Could not load your invoices.");
+            e.printStackTrace();
+        } finally {
             setVisible(loadingContainer, false);
             searchButton.setDisable(false);
-            showError("Could not load your invoices.");
-            task.getException().printStackTrace();
-        });
-        Thread thread = new Thread(task);
-        thread.setDaemon(true);
-        thread.start();
+        }
     }
 
     private boolean matchesFilters(Invoice invoice) {
@@ -242,7 +234,7 @@ public class MyInvoicesController {
         picture.setPrefSize(125, 160);
         picture.setMaxSize(125, 160);
         picture.getStyleClass().add("invoice-room-image");
-        var url = getClass().getResource(imagePath);
+        URL url = getClass().getResource(imagePath);
         if (url != null) {
             ImageView image = new ImageView(
                     new Image(url.toExternalForm()));
@@ -297,14 +289,15 @@ public class MyInvoicesController {
         if (order == null || order.getItems().isEmpty()) {
             return "No additional services";
         }
-        StringJoiner names = new StringJoiner(", ");
-        for (var item : order.getItems()) {
-            names.add(
-                    item.getService().getServiceName()
-                            + " x" + item.getQuantity()
-            );
+        String names = "";
+        for (ServiceOrderItem item : order.getItems()) {
+            if (!names.isEmpty()) {
+                names += ", ";
+            }
+            names += item.getService().getServiceName()
+                    + " x" + item.getQuantity();
         }
-        return names.toString();
+        return names;
     }
 
     private void payInvoice(Invoice invoice) {
@@ -322,7 +315,7 @@ public class MyInvoicesController {
             BorderPane guestRoot = (BorderPane)
                     invoicesContainer.getScene().getRoot();
             Node invoicesPage = guestRoot.getCenter();
-            Runnable returnToInvoices = () -> {
+            PageAction returnToInvoices = () -> {
                 guestRoot.setCenter(invoicesPage);
                 loadInvoices();
             };

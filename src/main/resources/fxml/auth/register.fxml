@@ -70,6 +70,7 @@
 
                             <!-- First name -->
                             <VBox spacing="3"
+                                  alignment="BOTTOM_LEFT"
                                   GridPane.columnIndex="0"
                                   GridPane.rowIndex="0">
 
@@ -88,6 +89,7 @@
 
                             <!-- Last name -->
                             <VBox spacing="3"
+                                  alignment="BOTTOM_LEFT"
                                   GridPane.columnIndex="1"
                                   GridPane.rowIndex="0">
 
@@ -106,6 +108,7 @@
 
                             <!-- Email -->
                             <VBox spacing="3"
+                                  alignment="BOTTOM_LEFT"
                                   GridPane.columnIndex="0"
                                   GridPane.rowIndex="1">
 
@@ -124,6 +127,7 @@
 
                             <!-- Phone -->
                             <VBox spacing="3"
+                                  alignment="BOTTOM_LEFT"
                                   GridPane.columnIndex="1"
                                   GridPane.rowIndex="1">
 
@@ -142,6 +146,7 @@
 
                             <!-- National ID -->
                             <VBox spacing="3"
+                                  alignment="BOTTOM_LEFT"
                                   GridPane.columnIndex="0"
                                   GridPane.rowIndex="2">
 
@@ -160,6 +165,7 @@
 
                             <!-- Birth date -->
                             <VBox spacing="3"
+                                  alignment="BOTTOM_LEFT"
                                   GridPane.columnIndex="1"
                                   GridPane.rowIndex="2">
 
@@ -178,6 +184,7 @@
 
                             <!-- Nationality -->
                             <VBox spacing="3"
+                                  alignment="BOTTOM_LEFT"
                                   GridPane.columnIndex="0"
                                   GridPane.rowIndex="3">
 
@@ -196,6 +203,7 @@
 
                             <!-- Gender -->
                             <VBox spacing="3"
+                                  alignment="BOTTOM_LEFT"
                                   GridPane.columnIndex="1"
                                   GridPane.rowIndex="3">
 
@@ -214,6 +222,7 @@
 
                             <!-- Password -->
                             <VBox spacing="3"
+                                  alignment="BOTTOM_LEFT"
                                   GridPane.columnIndex="0"
                                   GridPane.rowIndex="4">
 
@@ -264,6 +273,7 @@
 
                             <!-- Confirm password -->
                             <VBox spacing="3"
+                                  alignment="BOTTOM_LEFT"
                                   GridPane.columnIndex="1"
                                   GridPane.rowIndex="4">
 

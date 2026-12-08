@@ -7,7 +7,6 @@ import gui.utils.CustomAlert;
 import gui.utils.RoomCardHelper;
 import gui.utils.SidebarHelper;
 
-import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -17,8 +16,6 @@ import javafx.scene.layout.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
-import java.util.concurrent.Callable;
-import java.util.function.Consumer;
 
 public class GuestMainController {
 
@@ -74,10 +71,16 @@ public class GuestMainController {
     private void loadRooms() {
         statusLabel.setText("Loading rooms from database...");
 
-        runTask(roomManager::findAllRooms, rooms -> {
-            allRooms = rooms;
+        setBusy(true);
+        try {
+            allRooms = roomManager.findAllRooms();
             showAllRooms();
-        });
+        } catch (Exception e) {
+            statusLabel.setText("Operation failed.");
+            showReservationError("Operation failed.", e);
+        } finally {
+            setBusy(false);
+        }
     }
 
     @FXML
@@ -108,13 +111,13 @@ public class GuestMainController {
     }
 
     private Class<? extends Room> typeClass(String type) {
-        return switch (type) {
-            case "Single" -> SingleRoom.class;
-            case "Double" -> DoubleRoom.class;
-            case "Suite" -> SuiteRoom.class;
-            case "VIP" -> VIPRoom.class;
-            default -> null;
-        };
+        switch (type) {
+            case "Single": return SingleRoom.class;
+            case "Double": return DoubleRoom.class;
+            case "Suite": return SuiteRoom.class;
+            case "VIP": return VIPRoom.class;
+            default: return null;
+        }
     }
 
     private boolean validDates() {
@@ -151,25 +154,32 @@ public class GuestMainController {
 
         statusLabel.setText("Checking availability...");
 
-        runTask(() -> {
+        setBusy(true);
+        try {
             List<Room> matches = new ArrayList<>();
 
-            List<String> types = "All Types".equals(selected)
-                    ? List.of("Single", "Double", "Suite", "VIP")
-                    : List.of(selected);
+            String[] types;
+            if ("All Types".equals(selected)) {
+                types = new String[]{"Single", "Double", "Suite", "VIP"};
+            } else {
+                types = new String[]{selected};
+            }
 
             for (String type : types) {
                 Room match = findRoom(type, in, out, guests);
                 if (match != null) matches.add(match);
             }
 
-            return matches;
 
-        }, matches -> {
             statusLabel.setText(matches.size()
                     + " matching room type(s) available.");
             displayRooms(matches);
-        });
+        } catch (Exception e) {
+            statusLabel.setText("Operation failed.");
+            showReservationError("Operation failed.", e);
+        } finally {
+            setBusy(false);
+        }
     }
 
     private void reserveType(Room room, Button reserveButton) {
@@ -194,19 +204,29 @@ public class GuestMainController {
         reserveButton.setText("Checking...");
         statusLabel.setText("Finding an available " + type + " room...");
 
-        runTask(() -> findRoom(type, in, out, guests), matched -> {
-            if (matched == null) {
-                statusLabel.setText("No matching " + type + " room available.");
-                new Alert(Alert.AlertType.INFORMATION,
-                        "No " + type + " room is available.")
-                        .showAndWait();
-                return;
-            }
+        Room matched;
+        setBusy(true);
+        try {
+            matched = findRoom(type, in, out, guests);
+        } catch (Exception e) {
+            statusLabel.setText("Operation failed.");
+            showReservationError("Operation failed.", e);
+            return;
+        } finally {
+            setBusy(false);
+            reserveButton.setText("Reserve");
+        }
 
-            statusLabel.setText(type + " room available.");
-            openReservationDetails(matched, in, out, guests);
+        if (matched == null) {
+            statusLabel.setText("No matching " + type + " room available.");
+            new Alert(Alert.AlertType.INFORMATION,
+                    "No " + type + " room is available.")
+                    .showAndWait();
+            return;
+        }
 
-        }, () -> reserveButton.setText("Reserve"));
+        statusLabel.setText(type + " room available.");
+        openReservationDetails(matched, in, out, guests);
     }
 
     private void openReservationDetails(Room matched, LocalDate in,
@@ -219,10 +239,10 @@ public class GuestMainController {
             ReservationDetailsController controller = loader.getController();
 
             controller.setPaymentContext(
-                    guestRoot, currentGuest, this::showMyReservations);
+                    guestRoot, currentGuest, () -> showMyReservations());
 
             controller.setReservationData(
-                    matched, in, out, guests, this::showBooking);
+                    matched, in, out, guests, () -> showBooking());
 
             guestRoot.setCenter(page);
             highlightNavigation("Book a Room");
@@ -241,7 +261,7 @@ public class GuestMainController {
     @FXML
     private void showMyReservations() {
         openPage("my-reservations", "My Reservations",
-                (MyReservationsController controller) -> controller.setGuestData(currentGuest, this::showBooking));
+                (MyReservationsController controller) -> controller.setGuestData(currentGuest, () -> showBooking()));
     }
 
     @FXML
@@ -274,12 +294,12 @@ public class GuestMainController {
                 (MyProfileController controller) -> controller.setGuest(currentGuest));
     }
 
-    private <T> void openPage(String file, String title, Consumer<T> setup) {
+    private <T> void openPage(String file, String title, PageSetup<T> setup) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(
                     "/fxml/guest/" + file + ".fxml"));
             Node page = loader.load();
-            setup.accept(loader.getController());
+            setup.setup(loader.getController());
             guestRoot.setCenter(page);
             highlightNavigation(title);
         } catch (Exception e) {
@@ -287,42 +307,8 @@ public class GuestMainController {
         }
     }
 
-    private <T> void runTask(Callable<T> work, Consumer<T> success) {
-        runTask(work, success, () -> {});
-    }
-
-    private <T> void runTask(Callable<T> work, Consumer<T> success,
-                             Runnable cleanup) {
-        setBusy(true);
-
-        Task<T> task = new Task<>() {
-            @Override
-            protected T call() throws Exception {
-                return work.call();
-            }
-        };
-
-        task.setOnSucceeded(e -> {
-            setBusy(false);
-            cleanup.run();
-            success.accept(task.getValue());
-        });
-
-        task.setOnFailed(e -> {
-            setBusy(false);
-            cleanup.run();
-            statusLabel.setText("Operation failed.");
-            showReservationError("Operation failed.", task.getException());
-        });
-
-        task.setOnCancelled(e -> {
-            setBusy(false);
-            cleanup.run();
-        });
-
-        Thread thread = new Thread(task);
-        thread.setDaemon(true);
-        thread.start();
+    private interface PageSetup<T> {
+        void setup(T controller);
     }
 
     private void setBusy(boolean busy) {
@@ -371,25 +357,34 @@ public class GuestMainController {
     }
 
     private void updateSidebarIcon(Button button, boolean active) {
-        String fileName = switch (button.getText()) {
-            case "Book a Room" ->
-                    active ? "rooms-active.png" : "rooms1.png";
-            case "My Reservations" ->
-                    active ? "reservations-active.png" : "reservations.png";
-            case "My Invoices" ->
-                    active ? "invoices-active.png" : "invoices1.png";
-            case "Services" ->
-                    active ? "services-active.png" : "services.png";
-            case "Events" ->
-                    active ? "events-active.png" : "events.png";
-            case "Reviews" ->
-                    active ? "reviews-active.png" : "reviews.png";
-            case "My Profile" ->
-                    active ? "my-profile-active.png" : "my-profile.png";
-            case "Logout" ->
-                    active ? "logout-active.png" : "logout.png";
-            default -> null;
-        };
+        String fileName;
+        switch (button.getText()) {
+            case "Book a Room":
+                fileName = active ? "rooms-active.png" : "rooms1.png";
+                break;
+            case "My Reservations":
+                fileName = active ? "reservations-active.png" : "reservations.png";
+                break;
+            case "My Invoices":
+                fileName = active ? "invoices-active.png" : "invoices1.png";
+                break;
+            case "Services":
+                fileName = active ? "services-active.png" : "services.png";
+                break;
+            case "Events":
+                fileName = active ? "events-active.png" : "events.png";
+                break;
+            case "Reviews":
+                fileName = active ? "reviews-active.png" : "reviews.png";
+                break;
+            case "My Profile":
+                fileName = active ? "my-profile-active.png" : "my-profile.png";
+                break;
+            case "Logout":
+                fileName = active ? "logout-active.png" : "logout.png";
+                break;
+            default: fileName = null;
+        }
 
         if (fileName == null) return;
 

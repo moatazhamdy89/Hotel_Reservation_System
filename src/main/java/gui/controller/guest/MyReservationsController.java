@@ -6,7 +6,6 @@ import com.hotel.model.Guest;
 import com.hotel.model.Reservation;
 
 import gui.utils.CustomAlert;
-import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -33,7 +32,11 @@ public class MyReservationsController {
     private List<Reservation> reservations = new ArrayList<>();
 
     private Guest currentGuest;
-    private Runnable onBrowseRooms;
+    private BrowseRoomsAction onBrowseRooms;
+
+    public interface BrowseRoomsAction {
+        void run();
+    }
     private boolean loading;
 
     private final DateTimeFormatter formatter =
@@ -58,7 +61,7 @@ public class MyReservationsController {
         });
     }
 
-    public void setGuestData(Guest guest, Runnable onBrowseRooms) {
+    public void setGuestData(Guest guest, BrowseRoomsAction onBrowseRooms) {
         this.currentGuest = guest;
         this.onBrowseRooms = onBrowseRooms;
         loadReservations();
@@ -69,18 +72,22 @@ public class MyReservationsController {
 
         int guestId = currentGuest.getUserID();
 
-        runTask(() -> {
+        setLoading(true);
+        setVisible(errorLabel, false);
+        try {
             List<Reservation> result = new ArrayList<>();
             for (Reservation r : manager.findAllReservations()) {
                 if (r.getGuest() != null && r.getGuest().getUserID() == guestId)
                     result.add(r);
             }
             result.sort((a, b) -> Integer.compare(b.getReservationId(), a.getReservationId()));
-            return result;
-        }, result -> {
             reservations = result;
             displayReservations();
-        });
+        } catch (Exception e) {
+            showLoadError(e);
+        } finally {
+            setLoading(false);
+        }
     }
 
     private void displayReservations() {
@@ -190,11 +197,17 @@ public class MyReservationsController {
         BigDecimal paid = r.isDepositPaid()
                 ? r.getDepositAmount() : BigDecimal.ZERO;
 
-        String remaining = switch (status) {
-            case CANCELLED -> "Not Applicable";
-            case CHECKED_OUT -> "See Final Invoice";
-            default -> money(total.subtract(paid));
-        };
+        String remaining;
+        switch (status) {
+            case CANCELLED:
+                remaining = "Not Applicable";
+                break;
+            case CHECKED_OUT:
+                remaining = "See Final Invoice";
+                break;
+            default:
+                remaining = money(total.subtract(paid));
+        }
 
         VBox prices = new VBox(12,
                 priceRow("Total Stay Cost", money(total), "price-value"),
@@ -237,58 +250,41 @@ public class MyReservationsController {
         int id = r.getReservationId();
         int guestId = currentGuest.getUserID();
 
-        runTask(() -> {
+        boolean success = false;
+        setLoading(true);
+        setVisible(errorLabel, false);
+        try {
             Reservation saved = manager.findReservationById(id);
-
-            return saved != null && saved.getGuest() != null
+            success = saved != null && saved.getGuest() != null
                     && saved.getGuest().getUserID() == guestId
                     && manager.cancelReservation(id);
 
-        }, success -> {
-            if (success) {
-                loadReservations();
-            } else {
+            if (!success) {
                 errorLabel.setText("Unable to cancel this reservation.");
                 setVisible(errorLabel, true);
             }
-        });
+        } catch (Exception e) {
+            showLoadError(e);
+        } finally {
+            setLoading(false);
+        }
+
+        if (success) loadReservations();
     }
 
-    private <T> void runTask(java.util.concurrent.Callable<T> work,
-                             java.util.function.Consumer<T> onSuccess) {
-        setLoading(true);
-        setVisible(errorLabel, false);
-
-        Task<T> task = new Task<>() {
-            @Override
-            protected T call() throws Exception {
-                return work.call();
-            }
-        };
-
-        task.setOnSucceeded(e -> {
-            setLoading(false);
-            onSuccess.accept(task.getValue());
-        });
-
-        task.setOnFailed(e -> {
-            setLoading(false);
-            errorLabel.setText("Something went wrong. Please try again.");
-            setVisible(errorLabel, true);
-            task.getException().printStackTrace();
-        });
-
-        Thread thread = new Thread(task);
-        thread.setDaemon(true);
-        thread.start();
+    private void showLoadError(Exception e) {
+        errorLabel.setText("Something went wrong. Please try again.");
+        setVisible(errorLabel, true);
+        e.printStackTrace();
     }
 
     private void setLoading(boolean value) {
         loading = value;
         setVisible(loadingContainer, value);
 
-        for (Control control : List.of(refreshButton, allFilter,
-                upcomingFilter, completedFilter, cancelledFilter))
+        Control[] controls = {refreshButton, allFilter,
+                upcomingFilter, completedFilter, cancelledFilter};
+        for (Control control : controls)
             control.setDisable(value);
 
         reservationsContainer.setDisable(value);

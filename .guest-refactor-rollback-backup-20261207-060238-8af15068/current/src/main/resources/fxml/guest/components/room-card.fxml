@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<HBox xmlns:fx="http://javafx.com/fxml" fx:controller="gui.controller.guest.components.RoomCardController"
+      spacing="18" alignment="CENTER_LEFT" styleClass="guest-room-card">
+    <StackPane minWidth="205" minHeight="145" prefWidth="205" prefHeight="145"
+               maxWidth="205" maxHeight="145" styleClass="room-image-placeholder">
+        <ImageView fx:id="roomImage" fitWidth="205" fitHeight="145" preserveRatio="false"/>
+        <Label fx:id="imageFallback" wrapText="true" visible="false" managed="false"/>
+    </StackPane>
+    <VBox spacing="12" HBox.hgrow="ALWAYS">
+        <Label fx:id="roomTitle" wrapText="true" styleClass="room-title"/>
+        <Label fx:id="description" wrapText="true" styleClass="room-description"/>
+        <Label fx:id="details" wrapText="true" styleClass="room-details"/>
+    </VBox>
+    <VBox spacing="20" alignment="CENTER_RIGHT" prefWidth="170">
+        <Label fx:id="price" wrapText="true" styleClass="room-price"/>
+        <Button fx:id="reserveButton" text="Reserve" prefWidth="115" prefHeight="38"
+                onAction="#reserve" styleClass="reserve-button"/>
+    </VBox>
+</HBox>

@@ -6,7 +6,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
-import javafx.scene.control.TextFormatter;
 import javafx.scene.layout.*;
 import javafx.stage.*;
 
@@ -64,10 +63,11 @@ public final class CustomAlert {
 
         input.getStyleClass().add("alert-input");
 
-        input.setTextFormatter(new TextFormatter<String>(
-                change -> change.getControlNewText().length() <= 255
-                        ? change : null
-        ));
+        input.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue.length() > 255) {
+                input.setText(oldValue);
+            }
+        });
 
         boolean confirmed = show(
                 owner, title, message, buttonText,
@@ -225,12 +225,9 @@ public final class CustomAlert {
 
         if (input != null) {
 
-            actionButton.disableProperty().bind(
-                    javafx.beans.binding.Bindings.createBooleanBinding(
-                            () -> input.getText().trim().isEmpty(),
-                            input.textProperty()
-                    )
-            );
+            actionButton.setDisable(input.getText().trim().isEmpty());
+            input.textProperty().addListener((observable, oldValue, newValue) ->
+                    actionButton.setDisable(newValue.trim().isEmpty()));
 
             Label hint = new Label("Maximum 255 characters");
             hint.getStyleClass().add("alert-footer");

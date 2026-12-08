@@ -8,7 +8,13 @@ import javafx.scene.image.ImageView;
 public class PasswordHelper {
 
     public static void setup(PasswordField hidden, TextField visible) {
-        visible.textProperty().bindBidirectional(hidden.textProperty());
+        visible.setText(hidden.getText());
+        hidden.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newValue.equals(visible.getText())) visible.setText(newValue);
+        });
+        visible.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newValue.equals(hidden.getText())) hidden.setText(newValue);
+        });
 
         visible.setVisible(false);
         visible.setManaged(false);
