@@ -1,158 +1,280 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.DatePicker?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 
-<StackPane fx:id="root" prefHeight="650" prefWidth="1050" styleClass="register-root" stylesheets="@../../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.controller.auth.RegisterController">
+<StackPane fx:id="root"
+           prefHeight="650"
+           prefWidth="1050"
+           styleClass="register-root"
+           stylesheets="@../../css/style.css"
+           xmlns="http://javafx.com/javafx/26"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="gui.controller.auth.RegisterController">
 
     <children>
 
         <!-- Background -->
+
         <ImageView fx:id="background" preserveRatio="false">
             <image>
-                <Image url="@../../images/register.png" />
+                <Image url="@../../images/register.png"/>
             </image>
         </ImageView>
 
-        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="900.0" maxWidth="950.0" styleClass="register-scroll" vbarPolicy="NEVER" StackPane.alignment="CENTER_RIGHT">
+        <!-- Registration Content -->
+
+        <ScrollPane fitToWidth="true"
+                    fitToHeight="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="NEVER"
+                    maxWidth="800"
+                    styleClass="register-scroll"
+                    StackPane.alignment="CENTER_RIGHT">
 
             <content>
 
-                <VBox alignment="CENTER" maxHeight="900.0" maxWidth="935.0" prefHeight="664.0" prefWidth="935.0" spacing="15">
+                <VBox alignment="CENTER"
+                      fillWidth="true"
+                      spacing="15">
 
                     <padding>
-                        <Insets bottom="25" left="25" right="25" top="25" />
+                        <Insets top="25" bottom="25"
+                                left="25" right="25"/>
                     </padding>
 
-                    <!-- Hotel logo -->
+                    <!-- Hotel Logo -->
+
                     <ImageView fitWidth="150" preserveRatio="true">
-
                         <image>
-                            <Image url="@../../images/hotel-logo.png" />
+                            <Image url="@../../images/hotel-logo.png"/>
                         </image>
-                  <VBox.margin>
-                     <Insets left="300.0" />
-                  </VBox.margin>
-
                     </ImageView>
 
-                    <!-- Registration card -->
-                    <VBox alignment="CENTER" maxHeight="700.0" maxWidth="800.0" prefHeight="527.0" prefWidth="419.0" spacing="18" styleClass="register-card">
+                    <!-- Registration Card -->
 
-                        <Label styleClass="register-title" text="Create a New Account" />
+                    <VBox alignment="CENTER"
+                          maxWidth="650"
+                          fillWidth="true"
+                          spacing="18"
+                          styleClass="register-card">
+
+                        <Label styleClass="register-title"
+                               text="Create a New Account"/>
 
                         <GridPane hgap="15" vgap="13">
 
                             <columnConstraints>
-                                <ColumnConstraints percentWidth="50" />
-                                <ColumnConstraints percentWidth="50" />
+                                <ColumnConstraints percentWidth="50"/>
+                                <ColumnConstraints percentWidth="50"/>
                             </columnConstraints>
 
-                            <!-- First name -->
-                            <VBox alignment="BOTTOM_LEFT" spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <!-- First Name -->
 
-                                <Label fx:id="firstNameError" managed="false" styleClass="field-error" visible="false" wrapText="true" />
+                            <VBox alignment="BOTTOM_LEFT"
+                                  spacing="3"
+                                  GridPane.columnIndex="0"
+                                  GridPane.rowIndex="0">
 
-                                <TextField fx:id="firstName" maxWidth="Infinity" promptText="First Name" styleClass="register-field" />
+                                <Label fx:id="firstNameError"
+                                       managed="false"
+                                       visible="false"
+                                       wrapText="true"
+                                       styleClass="field-error"/>
+
+                                <TextField fx:id="firstName"
+                                           maxWidth="Infinity"
+                                           promptText="First Name"
+                                           styleClass="register-field"/>
 
                             </VBox>
 
-                            <!-- Last name -->
-                            <VBox alignment="BOTTOM_LEFT" spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <!-- Last Name -->
 
-                                <Label fx:id="lastNameError" managed="false" styleClass="field-error" visible="false" wrapText="true" />
+                            <VBox alignment="BOTTOM_LEFT"
+                                  spacing="3"
+                                  GridPane.columnIndex="1"
+                                  GridPane.rowIndex="0">
 
-                                <TextField fx:id="lastName" maxWidth="Infinity" promptText="Last Name" styleClass="register-field" />
+                                <Label fx:id="lastNameError"
+                                       managed="false"
+                                       visible="false"
+                                       wrapText="true"
+                                       styleClass="field-error"/>
+
+                                <TextField fx:id="lastName"
+                                           maxWidth="Infinity"
+                                           promptText="Last Name"
+                                           styleClass="register-field"/>
 
                             </VBox>
 
                             <!-- Email -->
-                            <VBox alignment="BOTTOM_LEFT" spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="1">
 
-                                <Label fx:id="emailError" managed="false" styleClass="field-error" visible="false" wrapText="true" />
+                            <VBox alignment="BOTTOM_LEFT"
+                                  spacing="3"
+                                  GridPane.columnIndex="0"
+                                  GridPane.rowIndex="1">
 
-                                <TextField fx:id="email" maxWidth="Infinity" promptText="Email" styleClass="register-field" />
+                                <Label fx:id="emailError"
+                                       managed="false"
+                                       visible="false"
+                                       wrapText="true"
+                                       styleClass="field-error"/>
+
+                                <TextField fx:id="email"
+                                           maxWidth="Infinity"
+                                           promptText="Email"
+                                           styleClass="register-field"/>
 
                             </VBox>
 
                             <!-- Phone -->
-                            <VBox alignment="BOTTOM_LEFT" spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="1">
 
-                                <Label fx:id="phoneError" managed="false" styleClass="field-error" visible="false" wrapText="true" />
+                            <VBox alignment="BOTTOM_LEFT"
+                                  spacing="3"
+                                  GridPane.columnIndex="1"
+                                  GridPane.rowIndex="1">
 
-                                <TextField fx:id="phone" maxWidth="Infinity" promptText="Phone Number" styleClass="register-field" />
+                                <Label fx:id="phoneError"
+                                       managed="false"
+                                       visible="false"
+                                       wrapText="true"
+                                       styleClass="field-error"/>
+
+                                <TextField fx:id="phone"
+                                           maxWidth="Infinity"
+                                           promptText="Phone Number"
+                                           styleClass="register-field"/>
 
                             </VBox>
 
                             <!-- National ID -->
-                            <VBox alignment="BOTTOM_LEFT" spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="2">
 
-                                <Label fx:id="nationalIdError" managed="false" styleClass="field-error" visible="false" wrapText="true" />
+                            <VBox alignment="BOTTOM_LEFT"
+                                  spacing="3"
+                                  GridPane.columnIndex="0"
+                                  GridPane.rowIndex="2">
 
-                                <TextField fx:id="nationalId" maxWidth="Infinity" promptText="National ID (14 digits)" styleClass="register-field" />
+                                <Label fx:id="nationalIdError"
+                                       managed="false"
+                                       visible="false"
+                                       wrapText="true"
+                                       styleClass="field-error"/>
+
+                                <TextField fx:id="nationalId"
+                                           maxWidth="Infinity"
+                                           promptText="National ID (14 digits)"
+                                           styleClass="register-field"/>
 
                             </VBox>
 
-                            <!-- Birth date -->
-                            <VBox alignment="BOTTOM_LEFT" spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                            <!-- Birth Date -->
 
-                                <Label fx:id="birthDateError" managed="false" styleClass="field-error" visible="false" wrapText="true" />
+                            <VBox alignment="BOTTOM_LEFT"
+                                  spacing="3"
+                                  GridPane.columnIndex="1"
+                                  GridPane.rowIndex="2">
 
-                                <DatePicker fx:id="birthDate" maxWidth="Infinity" promptText="Date of Birth" styleClass="register-field" />
+                                <Label fx:id="birthDateError"
+                                       managed="false"
+                                       visible="false"
+                                       wrapText="true"
+                                       styleClass="field-error"/>
+
+                                <DatePicker fx:id="birthDate"
+                                            maxWidth="Infinity"
+                                            promptText="Date of Birth"
+                                            styleClass="register-field"/>
 
                             </VBox>
 
                             <!-- Nationality -->
-                            <VBox alignment="BOTTOM_LEFT" spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="3">
 
-                                <Label fx:id="nationalityError" managed="false" styleClass="field-error" visible="false" wrapText="true" />
+                            <VBox alignment="BOTTOM_LEFT"
+                                  spacing="3"
+                                  GridPane.columnIndex="0"
+                                  GridPane.rowIndex="3">
 
-                                <TextField fx:id="nationality" maxWidth="Infinity" promptText="Nationality" styleClass="register-field" />
+                                <Label fx:id="nationalityError"
+                                       managed="false"
+                                       visible="false"
+                                       wrapText="true"
+                                       styleClass="field-error"/>
+
+                                <TextField fx:id="nationality"
+                                           maxWidth="Infinity"
+                                           promptText="Nationality"
+                                           styleClass="register-field"/>
 
                             </VBox>
 
                             <!-- Gender -->
-                            <VBox alignment="BOTTOM_LEFT" spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="3">
 
-                                <Label fx:id="genderError" managed="false" styleClass="field-error" visible="false" wrapText="true" />
+                            <VBox alignment="BOTTOM_LEFT"
+                                  spacing="3"
+                                  GridPane.columnIndex="1"
+                                  GridPane.rowIndex="3">
 
-                                <ComboBox fx:id="gender" maxWidth="Infinity" promptText="Gender" styleClass="register-field" />
+                                <Label fx:id="genderError"
+                                       managed="false"
+                                       visible="false"
+                                       wrapText="true"
+                                       styleClass="field-error"/>
+
+                                <ComboBox fx:id="gender"
+                                          maxWidth="Infinity"
+                                          promptText="Gender"
+                                          styleClass="register-field"/>
 
                             </VBox>
 
                             <!-- Password -->
-                            <VBox alignment="BOTTOM_LEFT" spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="4">
 
-                                <Label fx:id="passwordError" managed="false" styleClass="field-error" visible="false" wrapText="true" />
+                            <VBox alignment="BOTTOM_LEFT"
+                                  spacing="3"
+                                  GridPane.columnIndex="0"
+                                  GridPane.rowIndex="4">
+
+                                <Label fx:id="passwordError"
+                                       managed="false"
+                                       visible="false"
+                                       wrapText="true"
+                                       styleClass="field-error"/>
 
                                 <StackPane>
 
-                                    <PasswordField fx:id="password" maxWidth="Infinity" prefHeight="42" promptText="Password" styleClass="register-field,password-input" />
+                                    <PasswordField fx:id="password"
+                                                   maxWidth="Infinity"
+                                                   prefHeight="42"
+                                                   promptText="Password"
+                                                   styleClass="register-field,password-input"/>
 
-                                    <TextField fx:id="visiblePassword" managed="false" maxWidth="Infinity" prefHeight="42" promptText="Password" styleClass="register-field,password-input" visible="false" />
+                                    <TextField fx:id="visiblePassword"
+                                               managed="false"
+                                               visible="false"
+                                               maxWidth="Infinity"
+                                               prefHeight="42"
+                                               promptText="Password"
+                                               styleClass="register-field,password-input"/>
 
-                                    <ImageView fx:id="passwordEyeIcon" fitHeight="19" fitWidth="19" onMouseClicked="#togglePassword" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" StackPane.alignment="CENTER_RIGHT">
+                                    <ImageView fx:id="passwordEyeIcon"
+                                               fitHeight="19"
+                                               fitWidth="19"
+                                               preserveRatio="true"
+                                               pickOnBounds="true"
+                                               onMouseClicked="#togglePassword"
+                                               style="-fx-cursor: hand;"
+                                               StackPane.alignment="CENTER_RIGHT">
 
                                         <image>
-                                            <Image url="@../../images/eye-off.png" />
+                                            <Image url="@../../images/eye-off.png"/>
                                         </image>
 
                                         <StackPane.margin>
-                                            <Insets right="12" />
+                                            <Insets right="12"/>
                                         </StackPane.margin>
 
                                     </ImageView>
@@ -161,25 +283,50 @@
 
                             </VBox>
 
-                            <!-- Confirm password -->
-                            <VBox alignment="BOTTOM_LEFT" spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                            <!-- Confirm Password -->
 
-                                <Label fx:id="confirmPasswordError" managed="false" styleClass="field-error" visible="false" wrapText="true" />
+                            <VBox alignment="BOTTOM_LEFT"
+                                  spacing="3"
+                                  GridPane.columnIndex="1"
+                                  GridPane.rowIndex="4">
+
+                                <Label fx:id="confirmPasswordError"
+                                       managed="false"
+                                       visible="false"
+                                       wrapText="true"
+                                       styleClass="field-error"/>
 
                                 <StackPane>
 
-                                    <PasswordField fx:id="confirmPassword" maxWidth="Infinity" prefHeight="42" promptText="Confirm Password" styleClass="register-field,password-input" />
+                                    <PasswordField fx:id="confirmPassword"
+                                                   maxWidth="Infinity"
+                                                   prefHeight="42"
+                                                   promptText="Confirm Password"
+                                                   styleClass="register-field,password-input"/>
 
-                                    <TextField fx:id="visibleConfirmPassword" managed="false" maxWidth="Infinity" prefHeight="42" promptText="Confirm Password" styleClass="register-field,password-input" visible="false" />
+                                    <TextField fx:id="visibleConfirmPassword"
+                                               managed="false"
+                                               visible="false"
+                                               maxWidth="Infinity"
+                                               prefHeight="42"
+                                               promptText="Confirm Password"
+                                               styleClass="register-field,password-input"/>
 
-                                    <ImageView fx:id="confirmPasswordEyeIcon" fitHeight="19" fitWidth="19" onMouseClicked="#toggleConfirmPassword" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" StackPane.alignment="CENTER_RIGHT">
+                                    <ImageView fx:id="confirmPasswordEyeIcon"
+                                               fitHeight="19"
+                                               fitWidth="19"
+                                               preserveRatio="true"
+                                               pickOnBounds="true"
+                                               onMouseClicked="#toggleConfirmPassword"
+                                               style="-fx-cursor: hand;"
+                                               StackPane.alignment="CENTER_RIGHT">
 
                                         <image>
-                                            <Image url="@../../images/eye-off.png" />
+                                            <Image url="@../../images/eye-off.png"/>
                                         </image>
 
                                         <StackPane.margin>
-                                            <Insets right="12" />
+                                            <Insets right="12"/>
                                         </StackPane.margin>
 
                                     </ImageView>
@@ -187,44 +334,43 @@
                                 </StackPane>
 
                             </VBox>
-                     <rowConstraints>
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                     </rowConstraints>
 
                         </GridPane>
 
-                        <!-- Register button -->
-                        <Button fx:id="registerButton" maxWidth="Infinity" onAction="#handleRegister" styleClass="register-button" text="Register" />
+                        <!-- Register Button -->
 
-                        <Label fx:id="message" styleClass="register-message" wrapText="true" />
+                        <Button fx:id="registerButton"
+                                maxWidth="Infinity"
+                                onAction="#handleRegister"
+                                styleClass="register-button"
+                                text="Register"/>
 
-                        <!-- Login link -->
+                        <Label fx:id="message"
+                               styleClass="register-message"
+                               wrapText="true"/>
+
+                        <!-- Login Link -->
+
                         <HBox alignment="CENTER" spacing="5">
 
-                            <Label style="-fx-text-fill: #102443;                                           -fx-font-size: 13px;" text="Already have an account?" />
+                            <Label text="Already have an account?"
+                                   style="-fx-text-fill: #102443; -fx-font-size: 13px;"/>
 
-                            <Button onAction="#openLogin" styleClass="register-link" text="Login" />
+                            <Button text="Login"
+                                    onAction="#openLogin"
+                                    styleClass="register-link"/>
 
                         </HBox>
-                  <padding>
-                     <Insets right="200.0" />
-                  </padding>
-                  <VBox.margin>
-                     <Insets left="300.0" />
-                  </VBox.margin>
 
                     </VBox>
 
                 </VBox>
 
             </content>
-         <StackPane.margin>
-            <Insets right="300.0" top="100.0" />
-         </StackPane.margin>
+
+            <StackPane.margin>
+                <Insets right="30"/>
+            </StackPane.margin>
 
         </ScrollPane>
 

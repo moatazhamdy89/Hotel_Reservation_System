@@ -15,6 +15,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.Screen;
+import javafx.geometry.Rectangle2D;
 
 import java.io.IOException;
 import java.net.URL;
@@ -27,64 +29,47 @@ public class SceneManager {
     private Receptionist currentReceptionist;
     private Admin currentAdmin;
 
-
     public SceneManager(Stage stage) {
         this.stage = stage;
     }
-
-
-    // ==================== GUEST ====================
 
     public Guest getCurrentGuest() {
         return currentGuest;
     }
 
     public void openGuestHome(Guest guest) {
-
-        this.currentGuest = guest;
-        this.currentReceptionist = null;
-        this.currentAdmin = null;
+        currentGuest = guest;
+        currentReceptionist = null;
+        currentAdmin = null;
 
         switchToFXML("/fxml/guest/guest-main.fxml");
     }
-
-
-    // ==================== RECEPTIONIST ====================
 
     public Receptionist getCurrentReceptionist() {
         return currentReceptionist;
     }
 
     public void openReceptionistHome(Receptionist receptionist) {
-
-        this.currentReceptionist = receptionist;
-        this.currentGuest = null;
-        this.currentAdmin = null;
+        currentReceptionist = receptionist;
+        currentGuest = null;
+        currentAdmin = null;
 
         switchToFXML("/fxml/receptionist/receptionist-main.fxml");
     }
-
-
-    // ==================== ADMIN ====================
 
     public Admin getCurrentAdmin() {
         return currentAdmin;
     }
 
     public void openAdminHome(Admin admin) {
-
-        this.currentAdmin = admin;
-        this.currentGuest = null;
-        this.currentReceptionist = null;
+        currentAdmin = admin;
+        currentGuest = null;
+        currentReceptionist = null;
 
         switchToFXML("/fxml/admin/admin-main.fxml");
     }
 
-
-    // ==================== LOGOUT ====================
-
     public void logout() {
-
         currentGuest = null;
         currentReceptionist = null;
         currentAdmin = null;
@@ -92,104 +77,69 @@ public class SceneManager {
         switchToFXML("/fxml/auth/login.fxml");
     }
 
-
-    // ==================== SCENE ====================
-
     public void switchScene(Parent root) {
+        Rectangle2D screen = Screen.getPrimary().getVisualBounds();
 
-        Scene scene = new Scene(root, 1050, 650);
+        Scene scene = new Scene(root,
+                screen.getWidth(), screen.getHeight());
 
         scene.getStylesheets().add(
-                getClass().getResource(
-                        "/css/style.css"
-                ).toExternalForm()
+                getClass().getResource("/css/style.css").toExternalForm()
         );
 
         stage.setScene(scene);
+        stage.setMaximized(true);
         stage.show();
     }
 
-
-    // ==================== FXML NAVIGATION ====================
-
     public void switchToFXML(String fxmlPath) {
-
         try {
-
             URL location = getClass().getResource(fxmlPath);
 
-            if (location == null) {
-
-                throw new IOException(
-                        "FXML file not found: " + fxmlPath
-                );
-            }
+            if (location == null)
+                throw new IOException("FXML file not found: " + fxmlPath);
 
             FXMLLoader loader = new FXMLLoader(location);
-
             Parent root = loader.load();
 
             Object controller = loader.getController();
 
+            if (controller instanceof WelcomeController) {
+                ((WelcomeController) controller).setSceneManager(this);
 
-            // Welcome Controller
+            } else if (controller instanceof LoginController) {
+                ((LoginController) controller).setSceneManager(this);
 
-            if (controller instanceof WelcomeController welcomeController) {
+            } else if (controller instanceof RegisterController) {
+                ((RegisterController) controller).setSceneManager(this);
 
-                welcomeController.setSceneManager(this);
-            }
-
-
-            // Login Controller
-
-            if (controller instanceof LoginController loginController) {
-
-                loginController.setSceneManager(this);
-            }
-
-
-            // Register Controller
-
-            if (controller instanceof RegisterController registerController) {
-
-                registerController.setSceneManager(this);
-            }
-
-
-            // Guest Main Controller
-
-            if (controller instanceof GuestMainController guestController) {
+            } else if (controller instanceof GuestMainController) {
+                GuestMainController guestController =
+                        (GuestMainController) controller;
 
                 guestController.setSceneManager(this);
                 guestController.setGuest(currentGuest);
-            }
 
-
-            // Receptionist Main Controller
-
-            if (controller instanceof ReceptionistMainController receptionistController) {
+            } else if (controller instanceof ReceptionistMainController) {
+                ReceptionistMainController receptionistController =
+                        (ReceptionistMainController) controller;
 
                 receptionistController.setSceneManager(this);
                 receptionistController.setReceptionist(currentReceptionist);
-            }
 
-
-            // Admin Main Controller
-
-            if (controller instanceof AdminMainController adminController) {
+            } else if (controller instanceof AdminMainController) {
+                AdminMainController adminController =
+                        (AdminMainController) controller;
 
                 adminController.setSceneManager(this);
                 adminController.setAdmin(currentAdmin);
             }
 
-
             switchScene(root);
 
         } catch (IOException e) {
-
             throw new RuntimeException(
-                    "Failed to load FXML: " + fxmlPath, e
-            );
+                    "Failed to load FXML: " + fxmlPath, e);
         }
     }
 }
