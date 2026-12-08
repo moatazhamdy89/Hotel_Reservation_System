@@ -247,8 +247,13 @@ public class GuestMainController {
             guestRoot.setCenter(page);
             highlightNavigation("Book a Room");
 
+        } catch (ClassCastException e) {
+            showReservationError(
+                    "Invalid reservation controller type.", e);
+
         } catch (Exception e) {
-            showReservationError("Could not open reservation details.", e);
+            showReservationError(
+                    "Could not open reservation details.", e);
         }
     }
 
@@ -294,16 +299,27 @@ public class GuestMainController {
                 (MyProfileController controller) -> controller.setGuest(currentGuest));
     }
 
-    private <T> void openPage(String file, String title, PageSetup<T> setup) {
+    private <T> void openPage(String file, String title,
+                              PageSetup<T> setup) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(
-                    "/fxml/guest/" + file + ".fxml"));
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/fxml/guest/" + file + ".fxml"));
+
             Node page = loader.load();
+
             setup.setup(loader.getController());
+
             guestRoot.setCenter(page);
             highlightNavigation(title);
+
+        } catch (ClassCastException e) {
+            showReservationError(
+                    "Invalid controller type for " + title + ".", e);
+
         } catch (Exception e) {
-            showReservationError("Could not open " + title + ".", e);
+            showReservationError(
+                    "Could not open " + title + ".", e);
         }
     }
 
