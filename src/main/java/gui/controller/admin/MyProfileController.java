@@ -8,38 +8,25 @@ import java.util.Locale;
 
 public class MyProfileController {
 
-    @FXML private Label initials;
-    @FXML private Label fullName;
-    @FXML private Label adminId;
+    @FXML private Label initials, fullName, adminId;
 
-    @FXML private Label firstName;
-    @FXML private Label lastName;
-    @FXML private Label gender;
-    @FXML private Label age;
-    @FXML private Label nationalId;
+    @FXML private Label firstName, lastName, gender,
+            age, nationalId;
 
-    @FXML private Label email;
-    @FXML private Label userId;
-    @FXML private Label role;
+    @FXML private Label email, userId, role;
 
     public void setAdmin(Admin admin) {
-
         if (admin == null || !admin.isLoggedIn()) {
-            throw new IllegalArgumentException(
-                    "Please log in first."
-            );
+            throw new IllegalArgumentException("Please log in first.");
         }
 
-        initials.setText(
-                initial(admin.getFirstName())
-                        + initial(admin.getLastName())
-        );
+        String id = String.valueOf(admin.getUserID());
 
-        fullName.setText(
-                admin.getFirstName() + " " + admin.getLastName()
-        );
+        initials.setText(initial(admin.getFirstName())
+                + initial(admin.getLastName()));
 
-        adminId.setText("Admin #" + admin.getUserID());
+        fullName.setText(admin.getFirstName() + " " + admin.getLastName());
+        adminId.setText("Admin #" + id);
 
         set(firstName, admin.getFirstName());
         set(lastName, admin.getLastName());
@@ -48,22 +35,16 @@ public class MyProfileController {
         set(nationalId, admin.getNationalID());
 
         set(email, admin.getEmail());
-        set(userId, String.valueOf(admin.getUserID()));
+        set(userId, id);
         set(role, admin.getRole());
     }
 
     private void set(Label label, String value) {
-
-        label.setText(
-                value == null || value.isBlank() ? "—" : value
-        );
+        label.setText(value == null || value.isBlank() ? "—" : value);
     }
 
     private String initial(String value) {
-
         return value == null || value.isBlank()
-                ? ""
-                : value.substring(0, 1)
-                .toUpperCase(Locale.ROOT);
+                ? "" : value.substring(0, 1).toUpperCase(Locale.ROOT);
     }
 }

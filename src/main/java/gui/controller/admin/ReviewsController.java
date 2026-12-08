@@ -1,6 +1,7 @@
 package gui.controller.admin;
 
 import com.hotel.model.Review;
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.collections.FXCollections;
@@ -13,13 +14,12 @@ public class ReviewsController {
 
     @FXML private TextField searchField;
     @FXML private ComboBox<String> ratingFilter;
-
     @FXML private TableView<Review> reviewsTable;
 
-    @FXML private TableColumn<Review, String> guestNameColumn;
+    @FXML private TableColumn<Review, String> guestNameColumn,
+            commentColumn, dateColumn;
+
     @FXML private TableColumn<Review, Integer> ratingColumn;
-    @FXML private TableColumn<Review, String> commentColumn;
-    @FXML private TableColumn<Review, String> dateColumn;
 
     private final ObservableList<Review> reviews =
             FXCollections.observableArrayList();
@@ -28,49 +28,32 @@ public class ReviewsController {
 
     @FXML
     public void initialize() {
+        guestNameColumn.setCellValueFactory(d ->
+                new SimpleStringProperty(getGuestName(d.getValue())));
 
-        guestNameColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(
-                        getGuestName(data.getValue())
-                ));
+        ratingColumn.setCellValueFactory(d ->
+                new SimpleIntegerProperty(d.getValue().getRating()).asObject());
 
-        ratingColumn.setCellValueFactory(data ->
-                new SimpleIntegerProperty(
-                        data.getValue().getRating()
-                ).asObject());
+        commentColumn.setCellValueFactory(d ->
+                new SimpleStringProperty(d.getValue().getComment()));
 
-        commentColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(
-                        data.getValue().getComment()
-                ));
-
-        dateColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(
-                        data.getValue().getDate().toString()
-                ));
+        dateColumn.setCellValueFactory(d ->
+                new SimpleStringProperty(d.getValue().getDate().toString()));
 
         ratingFilter.getItems().setAll(
-                "All Ratings",
-                "5 Stars",
-                "4 Stars",
-                "3 Stars",
-                "2 Stars",
-                "1 Star"
-        );
+                "All Ratings", "5 Stars", "4 Stars",
+                "3 Stars", "2 Stars", "1 Star");
 
         ratingFilter.setValue("All Ratings");
 
         filteredReviews = new FilteredList<>(reviews, r -> true);
-
         reviewsTable.setItems(filteredReviews);
 
         searchField.textProperty().addListener(
-                (obs, oldValue, newValue) -> applyFilters()
-        );
+                (obs, old, value) -> applyFilters());
 
         ratingFilter.valueProperty().addListener(
-                (obs, oldValue, newValue) -> applyFilters()
-        );
+                (obs, old, value) -> applyFilters());
 
         loadReviews();
     }
@@ -80,37 +63,27 @@ public class ReviewsController {
             reviews.setAll(Review.findAllReviews());
 
         } catch (Exception e) {
-            reviewsTable.setPlaceholder(
-                    new Label("Failed to load reviews.")
-            );
-
+            reviewsTable.setPlaceholder(new Label("Failed to load reviews."));
             e.printStackTrace();
         }
     }
 
     private String getGuestName(Review review) {
-
         return review.getReservation().getGuest().getFirstName()
-                + " "
-                + review.getReservation().getGuest().getLastName();
+                + " " + review.getReservation().getGuest().getLastName();
     }
 
     private void applyFilters() {
-
         String search = searchField.getText().trim().toLowerCase();
-
-        String selectedRating = ratingFilter.getValue();
+        String rating = ratingFilter.getValue();
 
         filteredReviews.setPredicate(review -> {
+            boolean matchesSearch =
+                    getGuestName(review).toLowerCase().contains(search);
 
-            boolean matchesSearch = getGuestName(review)
-                    .toLowerCase().contains(search);
-
-            boolean matchesRating =
-                    selectedRating == null
-                            || selectedRating.equals("All Ratings")
-                            || review.getRating() ==
-                            Character.getNumericValue(selectedRating.charAt(0));
+            boolean matchesRating = rating == null
+                    || rating.equals("All Ratings")
+                    || review.getRating() == Character.getNumericValue(rating.charAt(0));
 
             return matchesSearch && matchesRating;
         });

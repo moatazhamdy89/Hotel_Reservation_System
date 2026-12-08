@@ -1,4 +1,3 @@
-
 package gui.controller.admin;
 
 import com.hotel.enums.EventBookingStatus;
@@ -6,14 +5,14 @@ import com.hotel.manager.EventBookingManager;
 import com.hotel.manager.InvoiceManager;
 import com.hotel.manager.UserManager;
 import com.hotel.model.*;
-import gui.utils.CustomAlert;
+        import gui.utils.CustomAlert;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-import java.time.format.DateTimeFormatter;
+        import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 public class EventBookingsController {
@@ -36,54 +35,38 @@ public class EventBookingsController {
 
     @FXML private TableView<EventBooking> bookingsTable;
 
-    @FXML private TableColumn<EventBooking, String> idColumn;
-    @FXML private TableColumn<EventBooking, String> guestColumn;
-    @FXML private TableColumn<EventBooking, String> hallColumn;
-    @FXML private TableColumn<EventBooking, String> startColumn;
-    @FXML private TableColumn<EventBooking, String> statusColumn;
+    @FXML private TableColumn<EventBooking, String> idColumn,
+            guestColumn, hallColumn, startColumn, statusColumn;
 
-    @FXML private Label bookingIdLabel;
-    @FXML private Label guestNameLabel;
-    @FXML private Label hallNameLabel;
-    @FXML private Label startDateLabel;
-    @FXML private Label endDateLabel;
-    @FXML private Label rentalPriceLabel;
-    @FXML private Label depositAmountLabel;
-    @FXML private Label depositStatusLabel;
-    @FXML private Label bookingStatusLabel;
-    @FXML private Label invoiceStatusLabel;
-    @FXML private Label remainingAmountLabel;
-    @FXML private Label cancellationReasonLabel;
-    @FXML private Label messageLabel;
+    @FXML private Label bookingIdLabel, guestNameLabel,
+            hallNameLabel, startDateLabel, endDateLabel,
+            rentalPriceLabel, depositAmountLabel, depositStatusLabel,
+            bookingStatusLabel, invoiceStatusLabel, remainingAmountLabel,
+            cancellationReasonLabel, messageLabel;
 
     @FXML private Button cancelButton;
 
+    // ==================== INITIALIZATION ====================
+
     @FXML
     private void initialize() {
-
         setupTable();
 
         statusFilter.getItems().setAll(
-                "All Statuses", "Pending",
-                "Confirmed", "Cancelled"
-        );
+                "All Statuses", "Pending", "Confirmed", "Cancelled");
 
         statusFilter.setValue("All Statuses");
 
         searchField.textProperty().addListener(
-                (obs, old, value) -> applyFilters()
-        );
+                (obs, old, value) -> applyFilters());
 
-        bookingsTable.getSelectionModel()
-                .selectedItemProperty().addListener(
-                        (obs, old, booking) -> showDetails(booking)
-                );
+        bookingsTable.getSelectionModel().selectedItemProperty()
+                .addListener((obs, old, booking) -> showDetails(booking));
 
         showDetails(null);
     }
 
     public void setAdmin(Admin admin) {
-
         currentAdmin = admin;
 
         if (isAdmin()) {
@@ -96,40 +79,35 @@ public class EventBookingsController {
         return currentAdmin != null && currentAdmin.isLoggedIn();
     }
 
-    // Table
+    // ==================== TABLE ====================
 
     private void setupTable() {
-
         idColumn.setCellValueFactory(d ->
-                new SimpleStringProperty(
-                        "#" + d.getValue().getBookingId()));
+                new SimpleStringProperty("#" + d.getValue().getBookingId()));
 
         guestColumn.setCellValueFactory(d ->
-                new SimpleStringProperty(
-                        getGuestName(d.getValue())));
+                new SimpleStringProperty(getGuestName(d.getValue())));
 
         hallColumn.setCellValueFactory(d ->
-                new SimpleStringProperty(
-                        d.getValue().getHall().getHallName()));
+                new SimpleStringProperty(d.getValue().getHall().getHallName()));
 
         startColumn.setCellValueFactory(d ->
-                new SimpleStringProperty(
-                        d.getValue().getStartDateTime().format(formatter)));
+                new SimpleStringProperty(d.getValue().getStartDateTime().format(formatter)));
 
         statusColumn.setCellValueFactory(d ->
                 new SimpleStringProperty(getStatus(d.getValue())));
 
         statusColumn.setCellFactory(col -> new TableCell<>() {
-
             @Override
             protected void updateItem(String status, boolean empty) {
-
                 super.updateItem(status, empty);
 
                 setText(empty ? null : status);
                 setStyle("");
 
-                if (empty || status == null) return;
+                if (empty || status == null) {
+                    return;
+                }
 
                 String color = switch (status) {
                     case "Confirmed" -> "#278050";
@@ -138,63 +116,55 @@ public class EventBookingsController {
                     default -> "#102344";
                 };
 
-                setStyle("-fx-text-fill:" + color
-                        + "; -fx-font-weight:bold;");
+                setStyle("-fx-text-fill:" + color + "; -fx-font-weight:bold;");
             }
         });
     }
 
-    // Load Bookings
+    // ==================== LOAD BOOKINGS ====================
+
 
     private void loadBookings() {
-
-        if (!isAdmin()) return;
+        if (!isAdmin()) {
+            return;
+        }
 
         try {
-
             guestNames.clear();
 
             for (User user : userManager.findAllUsers()) {
-                guestNames.put(
-                        user.getUserID(),
-                        user.getFirstName() + " " + user.getLastName()
-                );
+                guestNames.put(user.getUserID(),
+                        user.getFirstName() + " " + user.getLastName());
             }
 
             allBookings = eventManager.findAllBookings();
-
             applyFilters();
 
         } catch (Exception e) {
-
             allBookings = new ArrayList<>();
             applyFilters();
             showError(e.getMessage());
         }
     }
 
-    // Search and Filters
+    // ==================== FILTERS ====================
 
     @FXML
     private void applyFilters() {
-
         String search = searchField.getText().trim().toLowerCase();
         String status = statusFilter.getValue();
 
         List<EventBooking> filtered = new ArrayList<>();
 
         for (EventBooking booking : allBookings) {
-
             boolean matchesSearch =
                     ("#" + booking.getBookingId()).contains(search)
                             || getGuestName(booking).toLowerCase().contains(search)
-                            || booking.getHall().getHallName()
-                            .toLowerCase().contains(search);
+                            || booking.getHall().getHallName().toLowerCase().contains(search);
 
-            boolean matchesStatus =
-                    status == null
-                            || status.equals("All Statuses")
-                            || status.equals(getStatus(booking));
+            boolean matchesStatus = status == null
+                    || status.equals("All Statuses")
+                    || status.equals(getStatus(booking));
 
             if (matchesSearch && matchesStatus) {
                 filtered.add(booking);
@@ -202,10 +172,7 @@ public class EventBookingsController {
         }
 
         bookingsTable.getSelectionModel().clearSelection();
-
-        bookingsTable.setItems(
-                FXCollections.observableArrayList(filtered));
-
+        bookingsTable.setItems(FXCollections.observableArrayList(filtered));
         resultsLabel.setText(filtered.size() + " booking(s) found");
 
         showDetails(null);
@@ -223,30 +190,24 @@ public class EventBookingsController {
         loadBookings();
     }
 
-    // Booking Details
+    // ==================== BOOKING DETAILS ====================
 
     private void showDetails(EventBooking booking) {
-
         cancelButton.setDisable(true);
-
         invoiceStatusLabel.setText("—");
         remainingAmountLabel.setText("—");
 
         if (booking == null) {
-
             for (Label label : List.of(
-                    bookingIdLabel, guestNameLabel,
-                    hallNameLabel, startDateLabel,
-                    endDateLabel, rentalPriceLabel,
+                    bookingIdLabel, guestNameLabel, hallNameLabel,
+                    startDateLabel, endDateLabel, rentalPriceLabel,
                     depositAmountLabel, depositStatusLabel,
                     bookingStatusLabel, cancellationReasonLabel)) {
 
                 label.setText("—");
             }
 
-            messageLabel.setText(
-                    "Select a booking to view its details.");
-
+            messageLabel.setText("Select a booking to view its details.");
             return;
         }
 
@@ -254,67 +215,53 @@ public class EventBookingsController {
         guestNameLabel.setText(getGuestName(booking));
         hallNameLabel.setText(booking.getHall().getHallName());
 
-        startDateLabel.setText(
-                booking.getStartDateTime().format(formatter));
+        startDateLabel.setText(booking.getStartDateTime().format(formatter));
+        endDateLabel.setText(booking.getEndDateTime().format(formatter));
 
-        endDateLabel.setText(
-                booking.getEndDateTime().format(formatter));
-
-        rentalPriceLabel.setText(
-                booking.getHall().getRentalPrice() + " EGP");
-
-        depositAmountLabel.setText(
-                booking.getDepositAmount() + " EGP");
-
-        depositStatusLabel.setText(
-                booking.isDepositPaid() ? "Paid" : "Unpaid");
-
+        rentalPriceLabel.setText(booking.getHall().getRentalPrice() + " EGP");
+        depositAmountLabel.setText(booking.getDepositAmount() + " EGP");
+        depositStatusLabel.setText(booking.isDepositPaid() ? "Paid" : "Unpaid");
         bookingStatusLabel.setText(getStatus(booking));
 
-        cancellationReasonLabel.setText(
-                booking.getCancellationReason() == null
-                        ? "—" : booking.getCancellationReason());
+        cancellationReasonLabel.setText(booking.getCancellationReason() == null
+                ? "—" : booking.getCancellationReason());
 
-        if (!isAdmin()) return;
+        if (!isAdmin()) {
+            return;
+        }
 
         try {
-
             EventInvoice invoice =
-                    invoiceManager.findEventInvoiceByBookingId(
-                            booking.getBookingId());
+                    invoiceManager.findEventInvoiceByBookingId(booking.getBookingId());
 
             boolean paid = invoice != null && invoice.isPaid();
+            EventBookingStatus status = booking.getStatus();
 
-            if (invoice == null) {
+            invoiceStatusLabel.setText(invoice == null
+                    ? "Not Created" : paid ? "Paid" : "Unpaid");
 
-                invoiceStatusLabel.setText("Not Created");
-
-            } else {
-
-                invoiceStatusLabel.setText(paid ? "Paid" : "Unpaid");
-
-                if (booking.getStatus() != EventBookingStatus.CANCELLED) {
-                    remainingAmountLabel.setText(
-                            paid ? "0 EGP"
-                                    : invoice.getRemainingAmount() + " EGP");
-                }
+            if (invoice != null && status != EventBookingStatus.CANCELLED) {
+                remainingAmountLabel.setText(paid
+                        ? "0 EGP" : invoice.getRemainingAmount() + " EGP");
             }
 
-            switch (booking.getStatus()) {
 
+            boolean canCancel = !paid
+                    && (status == EventBookingStatus.PENDING
+                    || status == EventBookingStatus.CONFIRMED);
+
+            cancelButton.setDisable(!canCancel);
+
+            switch (status) {
                 case PENDING:
-                    cancelButton.setDisable(paid);
                     messageLabel.setText("Waiting for deposit payment.");
                     break;
 
                 case CONFIRMED:
-                    cancelButton.setDisable(paid);
-
-                    messageLabel.setText(
-                            invoice == null ? "Invoice not found."
-                                    : paid ? "This booking is fully paid."
-                                    : "Booking confirmed. Waiting for remaining payment."
-                    );
+                    messageLabel.setText(invoice == null
+                            ? "Invoice not found."
+                            : paid ? "This booking is fully paid."
+                            : "Booking confirmed. Waiting for remaining payment.");
                     break;
 
                 case CANCELLED:
@@ -333,15 +280,15 @@ public class EventBookingsController {
         }
     }
 
-    // Cancel Booking
+    // ==================== CANCEL BOOKING ====================
 
     @FXML
     private void handleCancelBooking() {
+        if (!isAdmin()) {
+            return;
+        }
 
-        if (!isAdmin()) return;
-
-        EventBooking selected =
-                bookingsTable.getSelectionModel().getSelectedItem();
+        EventBooking selected = bookingsTable.getSelectionModel().getSelectedItem();
 
         if (selected == null) {
             showError("Please select a booking first.");
@@ -349,9 +296,7 @@ public class EventBookingsController {
         }
 
         try {
-
-            EventBooking booking = eventManager.findBookingById(
-                    selected.getBookingId());
+            EventBooking booking = eventManager.findBookingById(selected.getBookingId());
 
             if (booking == null) {
                 showError("Booking not found.");
@@ -367,8 +312,7 @@ public class EventBookingsController {
             }
 
             EventInvoice invoice =
-                    invoiceManager.findEventInvoiceByBookingId(
-                            booking.getBookingId());
+                    invoiceManager.findEventInvoiceByBookingId(booking.getBookingId());
 
             if (invoice != null && invoice.isPaid()) {
                 showError("Fully paid bookings cannot be cancelled.");
@@ -377,7 +321,9 @@ public class EventBookingsController {
 
             String reason = getCancellationReason();
 
-            if (reason == null || !isAdmin()) return;
+            if (reason == null || !isAdmin()) {
+                return;
+            }
 
             boolean confirmed = CustomAlert.confirm(
                     bookingsTable.getScene().getWindow(),
@@ -388,11 +334,11 @@ public class EventBookingsController {
                     "Cancel Booking"
             );
 
-            if (!confirmed || !isAdmin()) return;
+            if (!confirmed || !isAdmin()) {
+                return;
+            }
 
-            if (!eventManager.cancelBooking(
-                    booking.getBookingId(), reason)) {
-
+            if (!eventManager.cancelBooking(booking.getBookingId(), reason)) {
                 showError("Unable to cancel booking.");
                 return;
             }
@@ -411,10 +357,7 @@ public class EventBookingsController {
         }
     }
 
-    // Cancellation Dialog
-
     private String getCancellationReason() {
-
         return CustomAlert.input(
                 bookingsTable.getScene().getWindow(),
                 "Cancel Event Booking",
@@ -422,23 +365,21 @@ public class EventBookingsController {
                 "Continue"
         );
     }
-    // Helpers
+
+    // ==================== HELPERS ====================
 
     private String getGuestName(EventBooking booking) {
-
         if (booking.getGuest() != null) {
             return guestNames.getOrDefault(
-                    booking.getGuest().getUserID(),
-                    "Unknown Guest");
+                    booking.getGuest().getUserID(), "Unknown Guest");
         }
 
+
         return booking.getExternalClientName() == null
-                ? "Unknown Client"
-                : booking.getExternalClientName();
+                ? "Unknown Client" : booking.getExternalClientName();
     }
 
     private String getStatus(EventBooking booking) {
-
         return switch (booking.getStatus()) {
             case PENDING -> "Pending";
             case CONFIRMED -> "Confirmed";
@@ -448,7 +389,6 @@ public class EventBookingsController {
     }
 
     private void showError(String message) {
-
         CustomAlert.error(
                 bookingsTable.getScene() == null
                         ? null : bookingsTable.getScene().getWindow(),

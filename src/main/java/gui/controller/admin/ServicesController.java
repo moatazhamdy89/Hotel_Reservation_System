@@ -12,11 +12,16 @@ import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-import java.math.BigDecimal;
+        import java.math.BigDecimal;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 public class ServicesController {
+
+    private final ServiceOrderManager manager = new ServiceOrderManager();
+
+    private final DateTimeFormatter formatter =
+            DateTimeFormatter.ofPattern("dd MMM yyyy HH:mm", Locale.ENGLISH);
 
     @FXML private TextField serviceSearchField, orderSearchField;
     @FXML private Label serviceResultsLabel, orderResultsLabel;
@@ -24,31 +29,23 @@ public class ServicesController {
     @FXML private TableView<Service> servicesTable;
     @FXML private TableView<ServiceOrder> ordersTable;
 
-    @FXML private TableColumn<Service, String> serviceIdColumn;
-    @FXML private TableColumn<Service, String> serviceNameColumn;
-    @FXML private TableColumn<Service, String> priceColumn;
-    @FXML private TableColumn<Service, String> dayColumn;
-    @FXML private TableColumn<Service, String> startTimeColumn;
-    @FXML private TableColumn<Service, String> statusColumn;
+    @FXML private TableColumn<Service, String> serviceIdColumn,
+            serviceNameColumn, priceColumn, dayColumn,
+            startTimeColumn, statusColumn;
 
-    @FXML private TableColumn<ServiceOrder, String> orderIdColumn;
-    @FXML private TableColumn<ServiceOrder, String> reservationIdColumn;
-    @FXML private TableColumn<ServiceOrder, String> guestNameColumn;
-    @FXML private TableColumn<ServiceOrder, String> orderTimeColumn;
-    @FXML private TableColumn<ServiceOrder, String> totalAmountColumn;
+    @FXML private TableColumn<ServiceOrder, String> orderIdColumn,
+            reservationIdColumn, guestNameColumn,
+            orderTimeColumn, totalAmountColumn;
 
-    @FXML private Label serviceIdLabel, serviceNameLabel;
-    @FXML private Label statusLabel, dayLabel, startTimeLabel;
-    @FXML private Label priceLabel, descriptionLabel, serviceMessageLabel;
+    @FXML private Label serviceIdLabel, serviceNameLabel,
+            statusLabel, dayLabel, startTimeLabel,
+            priceLabel, descriptionLabel, serviceMessageLabel;
 
-    @FXML private Label orderIdLabel, reservationIdLabel;
-    @FXML private Label guestNameLabel, orderTimeLabel;
-    @FXML private Label totalAmountLabel, bookedServicesLabel;
+    @FXML private Label orderIdLabel, reservationIdLabel,
+            guestNameLabel, orderTimeLabel,
+            totalAmountLabel, bookedServicesLabel;
 
-    private final ServiceOrderManager manager = new ServiceOrderManager();
-
-    private final DateTimeFormatter formatter =
-            DateTimeFormatter.ofPattern("dd MMM yyyy HH:mm", Locale.ENGLISH);
+    // ==================== INITIALIZATION ====================
 
     @FXML
     private void initialize() {
@@ -65,23 +62,14 @@ public class ServicesController {
         loadOrders();
     }
 
-    // ================= AVAILABLE SERVICES =================
+    // ==================== SERVICES TABLE ====================
 
     private void setupServicesTable() {
-        serviceIdColumn.setCellValueFactory(c ->
-                text(c.getValue().getServiceId()));
-
-        serviceNameColumn.setCellValueFactory(c ->
-                text(c.getValue().getServiceName()));
-
-        priceColumn.setCellValueFactory(c ->
-                text(c.getValue().getPrice()));
-
-        dayColumn.setCellValueFactory(c ->
-                text(c.getValue().getServiceDay()));
-
-        startTimeColumn.setCellValueFactory(c ->
-                text(c.getValue().getStartTime()));
+        serviceIdColumn.setCellValueFactory(c -> text(c.getValue().getServiceId()));
+        serviceNameColumn.setCellValueFactory(c -> text(c.getValue().getServiceName()));
+        priceColumn.setCellValueFactory(c -> text(c.getValue().getPrice()));
+        dayColumn.setCellValueFactory(c -> text(c.getValue().getServiceDay()));
+        startTimeColumn.setCellValueFactory(c -> text(c.getValue().getStartTime()));
 
         statusColumn.setCellValueFactory(c ->
                 text(c.getValue().isAvailable() ? "Available" : "Unavailable"));
@@ -105,8 +93,7 @@ public class ServicesController {
 
     private void loadServices() {
         FilteredList<Service> services = new FilteredList<>(
-                FXCollections.observableArrayList(
-                        manager.findAvailableServices()));
+                FXCollections.observableArrayList(manager.findAvailableServices()));
 
         SortedList<Service> sorted = new SortedList<>(services);
         sorted.comparatorProperty().bind(servicesTable.comparatorProperty());
@@ -127,13 +114,15 @@ public class ServicesController {
 
     private void showServiceDetails(Service service) {
         if (service == null) {
-            serviceIdLabel.setText("—");
-            serviceNameLabel.setText("—");
-            statusLabel.setText("—");
-            dayLabel.setText("—");
-            startTimeLabel.setText("—");
-            priceLabel.setText("—");
-            descriptionLabel.setText("—");
+            Label[] labels = {
+                    serviceIdLabel, serviceNameLabel, statusLabel,
+                    dayLabel, startTimeLabel, priceLabel, descriptionLabel
+            };
+
+            for (Label label : labels) {
+                label.setText("—");
+            }
+
             serviceMessageLabel.setText("Select a service.");
             return;
         }
@@ -154,29 +143,19 @@ public class ServicesController {
         servicesTable.getSelectionModel().clearSelection();
     }
 
-    // ================= SERVICE ORDERS =================
+    // ==================== SERVICE ORDERS ====================
 
     private void setupOrdersTable() {
-        orderIdColumn.setCellValueFactory(c ->
-                text(c.getValue().getOrderId()));
-
-        reservationIdColumn.setCellValueFactory(c ->
-                text(getReservationId(c.getValue())));
-
-        guestNameColumn.setCellValueFactory(c ->
-                text(getGuestName(c.getValue())));
-
-        orderTimeColumn.setCellValueFactory(c ->
-                text(getOrderTime(c.getValue())));
-
-        totalAmountColumn.setCellValueFactory(c ->
-                text(calculateOrderTotal(c.getValue())));
+        orderIdColumn.setCellValueFactory(c -> text(c.getValue().getOrderId()));
+        reservationIdColumn.setCellValueFactory(c -> text(getReservationId(c.getValue())));
+        guestNameColumn.setCellValueFactory(c -> text(getGuestName(c.getValue())));
+        orderTimeColumn.setCellValueFactory(c -> text(getOrderTime(c.getValue())));
+        totalAmountColumn.setCellValueFactory(c -> text(calculateOrderTotal(c.getValue())));
     }
 
     private void loadOrders() {
         FilteredList<ServiceOrder> orders = new FilteredList<>(
-                FXCollections.observableArrayList(
-                        manager.findAllOrders()));
+                FXCollections.observableArrayList(manager.findAllOrders()));
 
         SortedList<ServiceOrder> sorted = new SortedList<>(orders);
         sorted.comparatorProperty().bind(ordersTable.comparatorProperty());
@@ -198,12 +177,15 @@ public class ServicesController {
 
     private void showOrderDetails(ServiceOrder order) {
         if (order == null) {
-            orderIdLabel.setText("—");
-            reservationIdLabel.setText("—");
-            guestNameLabel.setText("—");
-            orderTimeLabel.setText("—");
-            totalAmountLabel.setText("—");
-            bookedServicesLabel.setText("—");
+            Label[] labels = {
+                    orderIdLabel, reservationIdLabel, guestNameLabel,
+                    orderTimeLabel, totalAmountLabel, bookedServicesLabel
+            };
+
+            for (Label label : labels) {
+                label.setText("—");
+            }
+
             return;
         }
 
@@ -229,29 +211,28 @@ public class ServicesController {
                 services.length() == 0 ? "—" : services.toString());
     }
 
+
     @FXML
     private void clearOrderSearch() {
         orderSearchField.clear();
         ordersTable.getSelectionModel().clearSelection();
     }
 
-    // ================= HELPERS =================
+    // ==================== HELPERS ====================
 
     private String getReservationId(ServiceOrder order) {
-        if (order.getReservation() == null) return "—";
-
-        return String.valueOf(
-                order.getReservation().getReservationId());
+        return order.getReservation() == null ? "—"
+                : String.valueOf(order.getReservation().getReservationId());
     }
 
     private String getGuestName(ServiceOrder order) {
         if (order.getReservation() == null
-                || order.getReservation().getGuest() == null)
+                || order.getReservation().getGuest() == null) {
             return "—";
+        }
 
         return order.getReservation().getGuest().getFirstName()
-                + " "
-                + order.getReservation().getGuest().getLastName();
+                + " " + order.getReservation().getGuest().getLastName();
     }
 
     private String getOrderTime(ServiceOrder order) {
