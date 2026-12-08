@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="gui.controller.guest.components.EventHallCardController" prefWidth="300" maxWidth="300" styleClass="hall-card">
+  <StackPane fx:id="picture" minWidth="300" minHeight="150" prefWidth="300" prefHeight="150" maxWidth="300" maxHeight="150" styleClass="hall-picture">
+    <ImageView fx:id="image" fitWidth="300" fitHeight="150" preserveRatio="true"/>
+    <Label fx:id="fallback"/>
+  </StackPane>
+  <VBox spacing="9" styleClass="hall-details">
+    <Label fx:id="name" wrapText="true" styleClass="hall-name"/>
+    <Label fx:id="hallLocation"/>
+    <Label fx:id="capacity"/>
+    <Label fx:id="price" styleClass="hall-price"/>
+    <Label fx:id="deposit"/>
+    <Button text="Book Now" maxWidth="Infinity" styleClass="hall-button" onAction="#book"/>
+  </VBox>
+</VBox>

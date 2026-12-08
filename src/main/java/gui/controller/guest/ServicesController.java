@@ -7,7 +7,6 @@ import com.hotel.model.*;
 import com.hotel.enums.ReservationStatus;
 import gui.utils.CustomAlert;
 
-import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
@@ -15,6 +14,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.Window;
 
+import java.net.URL;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.ArrayList;
@@ -38,26 +38,18 @@ public class ServicesController {
         cards.getChildren().clear();
         status.setText("Loading activities...");
 
-        Task<List<Service>> task = new Task<>() {
-            @Override
-            protected List<Service> call() {
-                return manager.findAvailableServices();
-            }
-        };
+        try {
+            List<Service> services = manager.findAvailableServices();
 
-        task.setOnSucceeded(e -> {
-            for (Service service : task.getValue()) {
+            for (Service service : services) {
                 cards.getChildren().add(createCard(service));
             }
 
-            status.setText(task.getValue().size() + " activities available");
-        });
+            status.setText(services.size() + " activities available");
 
-        task.setOnFailed(e -> status.setText("Could not load activities."));
-
-        Thread thread = new Thread(task);
-        thread.setDaemon(true);
-        thread.start();
+        } catch (Exception e) {
+            status.setText("Could not load activities.");
+        }
     }
 
     private VBox createCard(Service service) {
@@ -90,7 +82,7 @@ public class ServicesController {
         String name = service.getServiceName().trim()
                 .toLowerCase().replace(" ", "_");
 
-        var url = getClass().getResource("/images/services/" + name + ".jpg");
+        URL url = getClass().getResource("/images/services/" + name + ".jpg");
 
         if (url == null)
             url = getClass().getResource("/images/services/service_"

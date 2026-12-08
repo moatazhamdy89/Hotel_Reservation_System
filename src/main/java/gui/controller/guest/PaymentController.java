@@ -4,8 +4,8 @@ import com.hotel.model.*;
 import com.hotel.manager.*;
 import com.hotel.enums.*;
 import gui.utils.CustomAlert;
+import gui.utils.PageAction;
 
-import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.*;
@@ -13,6 +13,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 
+import java.net.URL;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
@@ -59,7 +60,7 @@ public class PaymentController {
 
     private boolean processingPayment, paymentCompleted;
 
-    private Runnable backAction, onPaymentSuccess;
+    private PageAction backAction, onPaymentSuccess;
 
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.ENGLISH);
 
@@ -67,7 +68,7 @@ public class PaymentController {
 
     @FXML
     public void initialize() {
-        var logo = getClass().getResource("/images/instapay-logo.png");
+        URL logo = getClass().getResource("/images/instapay-logo.png");
         if (logo != null)
             instapayLogo.setImage(new Image(logo.toExternalForm()));
         else
@@ -95,7 +96,7 @@ public class PaymentController {
                                 int guests, Guest guest, String roomType,
                                 Image image, BigDecimal total,
                                 BigDecimal deposit, BigDecimal remaining,
-                                Runnable backAction) {
+                                PageAction backAction) {
         this.invoice = null;
         this.eventBooking = null;
         this.accommodation = accommodation;
@@ -104,7 +105,7 @@ public class PaymentController {
         resetPaymentForm();
     }
 
-    public void setEventPaymentData(EventBooking booking, Runnable backAction) {
+    public void setEventPaymentData(EventBooking booking, PageAction backAction) {
         this.eventBooking = booking;
         this.invoice = null;
         this.backAction = backAction;
@@ -125,7 +126,7 @@ public class PaymentController {
         resetPaymentForm();
     }
 
-    public void setEventInvoiceData(EventInvoice invoice, Runnable backAction) {
+    public void setEventInvoiceData(EventInvoice invoice, PageAction backAction) {
         setEventPaymentData(invoice.getEventBooking(), backAction);
         this.invoice = invoice;
         total = invoice.getTotalAmount();
@@ -137,7 +138,7 @@ public class PaymentController {
         updatePaymentMode();
     }
 
-    public void setInvoiceData(RoomInvoice invoice, Runnable backAction) {
+    public void setInvoiceData(RoomInvoice invoice, PageAction backAction) {
         this.invoice = invoice;
         this.eventBooking = null;
         this.backAction = backAction;
@@ -181,7 +182,7 @@ public class PaymentController {
     }
 
     private Image loadImage(String path) {
-        var url = getClass().getResource(path);
+        URL url = getClass().getResource(path);
         return url == null ? null : new Image(url.toExternalForm());
     }
 
@@ -230,7 +231,7 @@ public class PaymentController {
                 : "Pay Deposit (" + money(deposit) + ")");
     }
 
-    public void setOnPaymentSuccess(Runnable action) {
+    public void setOnPaymentSuccess(PageAction action) {
         onPaymentSuccess = action;
     }
 
@@ -259,47 +260,43 @@ public class PaymentController {
         setPaymentControlsDisabled(true);
         payDepositButton.setText("Processing...");
         clearFields();
-        Task<String> task = new Task<>() {
-            @Override
-            protected String call() {
-                if (eventBooking != null && invoice == null)
-                    return saveEventDeposit();
-                return invoice == null ? saveReservation() : settleInvoice(method);
+        String result;
+        try {
+            if (eventBooking != null && invoice == null) {
+                result = saveEventDeposit();
+            } else if (invoice == null) {
+                result = saveReservation();
+            } else {
+                result = settleInvoice(method);
             }
-        };
-        task.setOnSucceeded(e -> {
-            processingPayment = false;
-            paymentCompleted = true;
-            String title = invoice != null ? "Invoice Paid" : eventBooking != null ? "Event Booking Confirmed"
-                    : "Reservation Confirmed";
-            payDepositButton.setText(title);
-            if (invoice != null)
-                remainingLabel.setText(money(BigDecimal.ZERO));
-            paymentMessage.setStyle("-fx-text-fill: #287A45;");
-            paymentMessage.setText("Payment completed successfully.");
-            CustomAlert.success( payDepositButton.getScene().getWindow(), title + "!",
-                    task.getValue() + "\nPayment Method: " + paymentMethodName(method),
-                    "Done"
-            );
-            if (onPaymentSuccess != null)
-                onPaymentSuccess.run();
-        });
-        task.setOnFailed(e -> {
+        } catch (Exception error) {
             processingPayment = false;
             setPaymentControlsDisabled(false);
             updatePayButton();
-            Throwable error = task.getException();
-            if (error != null)
-                error.printStackTrace();
+            error.printStackTrace();
             String message = error instanceof IllegalStateException ? error.getMessage()
                     : "Could not complete the payment. Please try again.";
             showError(message);
             CustomAlert.error( payDepositButton.getScene().getWindow(), "Payment Failed", message
             );
-        });
-        Thread thread = new Thread(task, "hotel-payment");
-        thread.setDaemon(true);
-        thread.start();
+            return;
+        }
+
+        processingPayment = false;
+        paymentCompleted = true;
+        String title = invoice != null ? "Invoice Paid" : eventBooking != null ? "Event Booking Confirmed"
+                : "Reservation Confirmed";
+        payDepositButton.setText(title);
+        if (invoice != null)
+            remainingLabel.setText(money(BigDecimal.ZERO));
+        paymentMessage.setStyle("-fx-text-fill: #287A45;");
+        paymentMessage.setText("Payment completed successfully.");
+        CustomAlert.success( payDepositButton.getScene().getWindow(), title + "!",
+                result + "\nPayment Method: " + paymentMethodName(method),
+                "Done"
+        );
+        if (onPaymentSuccess != null)
+            onPaymentSuccess.run();
     }
 
     private String saveEventDeposit() {
@@ -398,8 +395,11 @@ public class PaymentController {
     }
 
     private void restrict(TextField field, String pattern) {
-        field.setTextFormatter(new TextFormatter<String>(change -> change.getControlNewText().matches(pattern)
-                ? change : null));
+        field.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newValue.matches(pattern)) {
+                field.setText(oldValue);
+            }
+        });
     }
 
     private void updatePaymentForm() {

@@ -21,6 +21,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.List;
 
 public class EventHallController {
 
@@ -43,7 +44,7 @@ public class EventHallController {
         this.guest = guest;
 
         try {
-            var halls = manager.findAllHalls();
+            List<EventHall> halls = manager.findAllHalls();
             hallsContainer.getChildren().clear();
             hallCount.setText(halls.size() + " event halls available");
 
@@ -177,8 +178,8 @@ public class EventHallController {
                 throw new IllegalArgumentException("Booking could not be saved.");
 
             PaymentController payment = loader.getController();
-            payment.setEventPaymentData(booking, this::backToHalls);
-            payment.setOnPaymentSuccess(this::backToHalls);
+            payment.setEventPaymentData(booking, () -> backToHalls());
+            payment.setOnPaymentSuccess(() -> backToHalls());
 
             guestRoot.setCenter(page);
 

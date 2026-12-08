@@ -2,7 +2,7 @@ package gui.controller.guest;
 import com.hotel.model.*;
 import com.hotel.repository.HibernateRepository;
 import gui.utils.CustomAlert;
-import javafx.concurrent.Task;
+import gui.utils.PageAction;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -33,7 +33,7 @@ public class ReservationDetailsController {
     private int guests;
     private long nights;
     private Accommodation selectedAccommodation;
-    private Runnable backAction;
+    private PageAction backAction;
     private BorderPane guestRoot;
     private Guest guest;
     private BigDecimal totalAmount;
@@ -41,7 +41,7 @@ public class ReservationDetailsController {
     private BigDecimal remainingAmount;
     private final ToggleGroup accommodationGroup = new ToggleGroup();
     private final HibernateRepository repository = new HibernateRepository();
-    private Runnable onPaymentSuccess;
+    private PageAction onPaymentSuccess;
     @FXML
     private void initialize() {
         payDepositButton.setDisable(true);
@@ -62,7 +62,7 @@ public class ReservationDetailsController {
 
     public void setPaymentContext(BorderPane guestRoot,
                                   Guest guest,
-                                  Runnable onPaymentSuccess) {
+                                  PageAction onPaymentSuccess) {
         this.guestRoot = guestRoot;
         this.guest = guest;
         this.onPaymentSuccess = onPaymentSuccess;
@@ -73,7 +73,7 @@ public class ReservationDetailsController {
             LocalDate checkIn,
             LocalDate checkOut,
             int guests,
-            Runnable backAction) {
+            PageAction backAction) {
         this.room = room;
         this.checkIn = checkIn;
         this.checkOut = checkOut;
@@ -172,22 +172,24 @@ public class ReservationDetailsController {
     }
 
     private void loadAccommodations() {
-        Task<List<Accommodation>> task = new Task<>() {
-            @Override
-            protected List<Accommodation> call() {
-                return repository.findAll(Accommodation.class);
-            }
-        };
-        task.setOnSucceeded(event -> {
-            List<Accommodation> accommodations = task.getValue();
+        try {
+            List<Accommodation> accommodations = repository.findAll(Accommodation.class);
             for (Accommodation accommodation
                     : accommodations) {
-                RadioButton radio = switch (
-                        accommodation.getType()) {
-                    case BREAKFAST -> breakfastRadio;
-                    case HALF_BOARD -> halfBoardRadio;
-                    case FULL_BOARD -> fullBoardRadio;
-                };
+                RadioButton radio;
+                switch (accommodation.getType()) {
+                    case BREAKFAST:
+                        radio = breakfastRadio;
+                        break;
+                    case HALF_BOARD:
+                        radio = halfBoardRadio;
+                        break;
+                    case FULL_BOARD:
+                        radio = fullBoardRadio;
+                        break;
+                    default:
+                        throw new IllegalStateException("Unknown accommodation type.");
+                }
                 radio.setUserData(accommodation);
                 radio.setDisable(false);
                 radio.setText(radio.getText() + " - " + money(accommodation.getPricePerNight()) + " / night");
@@ -200,20 +202,16 @@ public class ReservationDetailsController {
                 fullBoardRadio.setSelected(true);
             } else {
                 accommodationPriceLabel.setText("Unavailable");
-                CustomAlert.warning(payDepositButton.getScene().getWindow(),
+                CustomAlert.warning(guestRoot.getScene().getWindow(),
                         "Accommodation", "No accommodation options available.");
             }
-        });
-        task.setOnFailed(event -> {
+        } catch (Exception e) {
             accommodationPriceLabel.setText("Unavailable");
             payDepositButton.setDisable(true);
-            CustomAlert.error(payDepositButton.getScene().getWindow(),
+            CustomAlert.error(guestRoot.getScene().getWindow(),
                     "Accommodation Error", "Could not load accommodation options.");
-            task.getException().printStackTrace();
-        });
-        Thread thread = new Thread(task, "load-accommodations");
-        thread.setDaemon(true);
-        thread.start();
+            e.printStackTrace();
+        }
     }
 
     private void updatePrices() {

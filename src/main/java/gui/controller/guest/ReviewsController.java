@@ -1,4 +1,3 @@
-
 package gui.controller.guest;
 
 import com.hotel.manager.ReservationManager;
@@ -7,7 +6,6 @@ import com.hotel.enums.ReservationStatus;
 import gui.utils.CustomAlert;
 
 import javafx.fxml.FXML;
-import javafx.concurrent.Task;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
@@ -37,25 +35,14 @@ public class ReviewsController {
         cards.getChildren().clear();
         status.setText("Loading reviews...");
 
-        Task<Void> task = new Task<>() {
-            @Override
-            protected Void call() {
-                reviews = Review.findAllReviews();
-                stays = new ReservationManager().findAllReservations();
-                return null;
-            }
-        };
-
-        task.setOnSucceeded(e -> {
+        try {
+            reviews = Review.findAllReviews();
+            stays = new ReservationManager().findAllReservations();
             showStatistics();
             showReviews();
-        });
-
-        task.setOnFailed(e -> status.setText("Could not load reviews."));
-
-        Thread thread = new Thread(task);
-        thread.setDaemon(true);
-        thread.start();
+        } catch (Exception e) {
+            status.setText("Could not load reviews.");
+        }
     }
 
     private void showStatistics() {
@@ -145,7 +132,11 @@ public class ReviewsController {
         Button edit = new Button("Edit Review");
         edit.setStyle("-fx-background-color:#102344;-fx-text-fill:white;"
                 + "-fx-background-radius:8;-fx-padding:12 20;");
-        edit.setOnAction(e -> openEditor(List.of(review.getReservation()), review));
+        edit.setOnAction(e -> {
+            List<Reservation> reservations = new ArrayList<>();
+            reservations.add(review.getReservation());
+            openEditor(reservations, review);
+        });
 
         VBox card = new VBox(10, rating,
                 new Label(String.valueOf(review.getDate())),

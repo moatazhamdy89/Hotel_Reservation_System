@@ -2,13 +2,11 @@
 package gui.controller.auth;
 
 import com.hotel.manager.UserManager;
-import com.hotel.model.Guest;
 import com.hotel.utils.Validation;
 import gui.navigation.SceneManager;
 import gui.utils.CustomAlert;
 import gui.utils.PasswordHelper;
 
-import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
@@ -49,8 +47,19 @@ public class RegisterController {
 
     @FXML
     private void initialize() {
-        background.fitWidthProperty().bind(root.widthProperty());
-        background.fitHeightProperty().bind(root.heightProperty());
+
+        background.setFitWidth(root.getWidth());
+        background.setFitHeight(root.getHeight());
+
+        root.widthProperty().addListener(
+                (observable, oldValue, newValue) -> {
+                    background.setFitWidth(newValue.doubleValue());
+                });
+
+        root.heightProperty().addListener(
+                (observable, oldValue, newValue) -> {
+                    background.setFitHeight(newValue.doubleValue());
+                });
 
         gender.getItems().addAll("Male", "Female");
 
@@ -66,10 +75,11 @@ public class RegisterController {
         nationality.setOnAction(e -> gender.requestFocus());
 
         gender.setOnAction(e -> {
-            if (visiblePassword.isVisible())
+            if (visiblePassword.isVisible()) {
                 visiblePassword.requestFocus();
-            else
+            } else {
                 password.requestFocus();
+            }
         });
 
         password.setOnAction(e -> focusConfirmPassword());
@@ -80,24 +90,32 @@ public class RegisterController {
     }
 
     private void focusConfirmPassword() {
-        if (visibleConfirmPassword.isVisible())
+
+        if (visibleConfirmPassword.isVisible()) {
             visibleConfirmPassword.requestFocus();
-        else
+        } else {
             confirmPassword.requestFocus();
+        }
     }
 
     @FXML
     private void togglePassword() {
-        PasswordHelper.toggle(password, visiblePassword, passwordEyeIcon);
+
+        PasswordHelper.toggle(
+                password, visiblePassword, passwordEyeIcon);
     }
 
     @FXML
     private void toggleConfirmPassword() {
-        PasswordHelper.toggle(confirmPassword, visibleConfirmPassword,
+
+        PasswordHelper.toggle(
+                confirmPassword,
+                visibleConfirmPassword,
                 confirmPasswordEyeIcon);
     }
 
     private boolean validateFields() {
+
         showFieldError(firstNameError, firstName.getText().isBlank()
                 ? "First name is required" : "");
 
@@ -107,21 +125,24 @@ public class RegisterController {
         showFieldError(emailError, !Validation.isValidEmail(email.getText())
                 ? "Invalid email format" : "");
 
-        showFieldError(phoneError, !phone.getText().trim().matches("^\\+?[0-9]{11}$")
-                ? "Invalid phone number" : "");
+        showFieldError(phoneError,
+                !phone.getText().trim().matches("^\\+?[0-9]{11}$")
+                        ? "Invalid phone number" : "");
 
-        showFieldError(nationalIdError, !nationalId.getText().matches("[0-9]{14}")
-                ? "National ID must be 14 digits" : "");
+        showFieldError(nationalIdError,
+                !nationalId.getText().matches("[0-9]{14}")
+                        ? "National ID must be 14 digits" : "");
 
         LocalDate date = birthDate.getValue();
         String dateError = "";
 
-        if (date == null)
+        if (date == null) {
             dateError = "Date of birth is required";
-        else if (date.isAfter(LocalDate.now()))
+        } else if (date.isAfter(LocalDate.now())) {
             dateError = "Invalid date of birth";
-        else if (Period.between(date, LocalDate.now()).getYears() < 18)
+        } else if (Period.between(date, LocalDate.now()).getYears() < 18) {
             dateError = "You must be at least 18 years old";
+        }
 
         showFieldError(birthDateError, dateError);
 
@@ -147,8 +168,9 @@ public class RegisterController {
         };
 
         for (Label error : errors) {
-            if (error.isVisible())
+            if (error.isVisible()) {
                 return false;
+            }
         }
 
         return true;
@@ -156,10 +178,12 @@ public class RegisterController {
 
     @FXML
     private void handleRegister() {
+
         message.setText("");
 
-        if (!validateFields())
+        if (!validateFields()) {
             return;
+        }
 
         String id = nationalId.getText();
         String first = firstName.getText();
@@ -170,62 +194,56 @@ public class RegisterController {
         String nation = nationality.getText();
         String mobile = phone.getText();
 
-        int age = Period.between(birthDate.getValue(), LocalDate.now()).getYears();
+        int age = Period.between(
+                birthDate.getValue(), LocalDate.now()).getYears();
 
         registerButton.setDisable(true);
-        message.setText("Creating your account...");
 
-        Task<Guest> task = new Task<>() {
-            @Override
-            protected Guest call() {
-                return userManager.registerGuest(id, first, last,
-                        selectedGender, age, mail, pass, nation, mobile);
-            }
-        };
+        try {
 
-        task.setOnSucceeded(e -> {
-            registerButton.setDisable(false);
-            message.setText("");
+            userManager.registerGuest(
+                    id, first, last, selectedGender,
+                    age, mail, pass, nation, mobile);
 
-            CustomAlert.success(
-                    root.getScene().getWindow(),
-                    "Registration Successful!",
-                    "Your account has been created successfully."
-                            + "\n\nWelcome to Elite Hotel. "
-                            + "You can now log in and start exploring your next stay.",
-                    "Continue to Login"
-            );
+        } catch (IllegalArgumentException e) {
 
-            openLogin();
-        });
+            String text = e.getMessage();
 
-        task.setOnFailed(e -> {
-            registerButton.setDisable(false);
-            message.setText("");
-
-            Throwable error = task.getException();
-
-            if (error instanceof IllegalArgumentException) {
-                String text = error.getMessage();
-
-                if (text != null && text.contains("already registered"))
-                    showFieldError(emailError, text);
-                else
-                    message.setText(text);
+            if (text != null && text.contains("already registered")) {
+                showFieldError(emailError, text);
             } else {
-                message.setText("Registration failed. Please try again.");
-
-                if (error != null)
-                    error.printStackTrace();
+                message.setText(text);
             }
-        });
 
-        Thread thread = new Thread(task);
-        thread.setDaemon(true);
-        thread.start();
+            return;
+
+        } catch (Exception e) {
+
+            message.setText("Registration failed. Please try again.");
+            e.printStackTrace();
+            return;
+
+        } finally {
+
+            registerButton.setDisable(false);
+        }
+
+        message.setText("");
+
+        CustomAlert.success(
+                root.getScene().getWindow(),
+                "Registration Successful!",
+                "Your account has been created successfully."
+                        + "\n\nWelcome to Elite Hotel. "
+                        + "You can now log in and start exploring your next stay.",
+                "Continue to Login"
+        );
+
+        openLogin();
     }
 
     private void showFieldError(Label label, String text) {
+
         boolean hasError = text != null && !text.isEmpty();
 
         label.setText(hasError ? text : "");
