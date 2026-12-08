@@ -6,19 +6,21 @@ import com.hotel.model.ServiceOrder;
 import com.hotel.model.ServiceOrderItem;
 
 import javafx.beans.property.ReadOnlyStringWrapper;
-import javafx.collections.FXCollections;
-import javafx.collections.transformation.FilteredList;
-import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-        import java.math.BigDecimal;
+import java.math.BigDecimal;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class ServicesController {
 
     private final ServiceOrderManager manager = new ServiceOrderManager();
+
+    private List<Service> allServices;
+    private List<ServiceOrder> allOrders;
 
     private final DateTimeFormatter formatter =
             DateTimeFormatter.ofPattern("dd MMM yyyy HH:mm", Locale.ENGLISH);
@@ -45,8 +47,6 @@ public class ServicesController {
             guestNameLabel, orderTimeLabel,
             totalAmountLabel, bookedServicesLabel;
 
-    // ==================== INITIALIZATION ====================
-
     @FXML
     private void initialize() {
         setupServicesTable();
@@ -58,11 +58,18 @@ public class ServicesController {
         ordersTable.getSelectionModel().selectedItemProperty()
                 .addListener((obs, old, order) -> showOrderDetails(order));
 
-        loadServices();
-        loadOrders();
-    }
+        allServices = manager.findAvailableServices();
+        allOrders = manager.findAllOrders();
 
-    // ==================== SERVICES TABLE ====================
+        filterServices();
+        filterOrders();
+
+        serviceSearchField.textProperty().addListener(
+                (obs, old, value) -> filterServices());
+
+        orderSearchField.textProperty().addListener(
+                (obs, old, value) -> filterOrders());
+    }
 
     private void setupServicesTable() {
         serviceIdColumn.setCellValueFactory(c -> text(c.getValue().getServiceId()));
@@ -74,7 +81,7 @@ public class ServicesController {
         statusColumn.setCellValueFactory(c ->
                 text(c.getValue().isAvailable() ? "Available" : "Unavailable"));
 
-        statusColumn.setCellFactory(column -> new TableCell<>() {
+        statusColumn.setCellFactory(column -> new TableCell<Service, String>() {
             @Override
             protected void updateItem(String status, boolean empty) {
                 super.updateItem(status, empty);
@@ -91,37 +98,27 @@ public class ServicesController {
         });
     }
 
-    private void loadServices() {
-        FilteredList<Service> services = new FilteredList<>(
-                FXCollections.observableArrayList(manager.findAvailableServices()));
+    private void filterServices() {
+        String search = serviceSearchField.getText().trim().toLowerCase(Locale.ROOT);
 
-        SortedList<Service> sorted = new SortedList<>(services);
-        sorted.comparatorProperty().bind(servicesTable.comparatorProperty());
-        servicesTable.setItems(sorted);
+        List<Service> filtered = new ArrayList<>();
 
-        serviceResultsLabel.setText(services.size() + " services found");
+        for (Service service : allServices) {
+            if (String.valueOf(service.getServiceId()).contains(search)
+                    || matches(service.getServiceName(), search))
+                filtered.add(service);
+        }
 
-        serviceSearchField.textProperty().addListener((obs, old, value) -> {
-            String search = value.trim().toLowerCase(Locale.ROOT);
+        servicesTable.getItems().setAll(filtered);
+        servicesTable.sort();
 
-            services.setPredicate(service ->
-                    String.valueOf(service.getServiceId()).contains(search)
-                            || matches(service.getServiceName(), search));
-
-            serviceResultsLabel.setText(services.size() + " services found");
-        });
+        serviceResultsLabel.setText(filtered.size() + " services found");
     }
 
     private void showServiceDetails(Service service) {
         if (service == null) {
-            Label[] labels = {
-                    serviceIdLabel, serviceNameLabel, statusLabel,
-                    dayLabel, startTimeLabel, priceLabel, descriptionLabel
-            };
-
-            for (Label label : labels) {
-                label.setText("—");
-            }
+            resetLabels(serviceIdLabel, serviceNameLabel, statusLabel,
+                    dayLabel, startTimeLabel, priceLabel, descriptionLabel);
 
             serviceMessageLabel.setText("Select a service.");
             return;
@@ -143,8 +140,6 @@ public class ServicesController {
         servicesTable.getSelectionModel().clearSelection();
     }
 
-    // ==================== SERVICE ORDERS ====================
-
     private void setupOrdersTable() {
         orderIdColumn.setCellValueFactory(c -> text(c.getValue().getOrderId()));
         reservationIdColumn.setCellValueFactory(c -> text(getReservationId(c.getValue())));
@@ -153,39 +148,28 @@ public class ServicesController {
         totalAmountColumn.setCellValueFactory(c -> text(calculateOrderTotal(c.getValue())));
     }
 
-    private void loadOrders() {
-        FilteredList<ServiceOrder> orders = new FilteredList<>(
-                FXCollections.observableArrayList(manager.findAllOrders()));
+    private void filterOrders() {
+        String search = orderSearchField.getText().trim().toLowerCase(Locale.ROOT);
 
-        SortedList<ServiceOrder> sorted = new SortedList<>(orders);
-        sorted.comparatorProperty().bind(ordersTable.comparatorProperty());
-        ordersTable.setItems(sorted);
+        List<ServiceOrder> filtered = new ArrayList<>();
 
-        orderResultsLabel.setText(orders.size() + " orders found");
+        for (ServiceOrder order : allOrders) {
+            if (String.valueOf(order.getOrderId()).contains(search)
+                    || getReservationId(order).contains(search)
+                    || matches(getGuestName(order), search))
+                filtered.add(order);
+        }
 
-        orderSearchField.textProperty().addListener((obs, old, value) -> {
-            String search = value.trim().toLowerCase(Locale.ROOT);
+        ordersTable.getItems().setAll(filtered);
+        ordersTable.sort();
 
-            orders.setPredicate(order ->
-                    String.valueOf(order.getOrderId()).contains(search)
-                            || getReservationId(order).contains(search)
-                            || matches(getGuestName(order), search));
-
-            orderResultsLabel.setText(orders.size() + " orders found");
-        });
+        orderResultsLabel.setText(filtered.size() + " orders found");
     }
 
     private void showOrderDetails(ServiceOrder order) {
         if (order == null) {
-            Label[] labels = {
-                    orderIdLabel, reservationIdLabel, guestNameLabel,
-                    orderTimeLabel, totalAmountLabel, bookedServicesLabel
-            };
-
-            for (Label label : labels) {
-                label.setText("—");
-            }
-
+            resetLabels(orderIdLabel, reservationIdLabel, guestNameLabel,
+                    orderTimeLabel, totalAmountLabel, bookedServicesLabel);
             return;
         }
 
@@ -195,30 +179,24 @@ public class ServicesController {
         orderTimeLabel.setText(getOrderTime(order));
         totalAmountLabel.setText(calculateOrderTotal(order) + " EGP");
 
-        StringBuilder services = new StringBuilder();
+        String services = "";
 
         for (ServiceOrderItem item : order.getItems()) {
-            if (services.length() > 0) {
-                services.append(", ");
-            }
+            if (!services.isEmpty())
+                services += ", ";
 
-            services.append(item.getService().getServiceName())
-                    .append(" × ")
-                    .append(item.getQuantity());
+            services += item.getService().getServiceName()
+                    + " × " + item.getQuantity();
         }
 
-        bookedServicesLabel.setText(
-                services.length() == 0 ? "—" : services.toString());
+        bookedServicesLabel.setText(services.isEmpty() ? "—" : services);
     }
-
 
     @FXML
     private void clearOrderSearch() {
         orderSearchField.clear();
         ordersTable.getSelectionModel().clearSelection();
     }
-
-    // ==================== HELPERS ====================
 
     private String getReservationId(ServiceOrder order) {
         return order.getReservation() == null ? "—"
@@ -227,9 +205,8 @@ public class ServicesController {
 
     private String getGuestName(ServiceOrder order) {
         if (order.getReservation() == null
-                || order.getReservation().getGuest() == null) {
+                || order.getReservation().getGuest() == null)
             return "—";
-        }
 
         return order.getReservation().getGuest().getFirstName()
                 + " " + order.getReservation().getGuest().getLastName();
@@ -243,16 +220,14 @@ public class ServicesController {
     private BigDecimal calculateOrderTotal(ServiceOrder order) {
         BigDecimal total = BigDecimal.ZERO;
 
-        for (ServiceOrderItem item : order.getItems()) {
+        for (ServiceOrderItem item : order.getItems())
             total = total.add(item.calculateTotal());
-        }
 
         return total;
     }
 
     private boolean matches(String value, String search) {
-        return value != null
-                && value.toLowerCase(Locale.ROOT).contains(search);
+        return value != null && value.toLowerCase(Locale.ROOT).contains(search);
     }
 
     private String display(Object value) {
@@ -261,5 +236,10 @@ public class ServicesController {
 
     private ReadOnlyStringWrapper text(Object value) {
         return new ReadOnlyStringWrapper(display(value));
+    }
+
+    private void resetLabels(Label... labels) {
+        for (Label label : labels)
+            label.setText("—");
     }
 }

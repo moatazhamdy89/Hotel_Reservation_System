@@ -5,12 +5,12 @@ import com.hotel.enums.RoomStatus;
 import com.hotel.enums.ViewType;
 import com.hotel.manager.RoomManager;
 import com.hotel.model.*;
-        import gui.utils.CustomAlert;
+import gui.utils.CustomAlert;
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.*;
-        import javafx.scene.layout.HBox;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -51,8 +51,6 @@ public class RoomFormController {
     @FXML private ComboBox<Integer> numberOfRoomsBox;
     @FXML private Button saveButton;
 
-    // ==================== INITIALIZATION ====================
-
     @FXML
     private void initialize() {
         numberOfRoomsBox.getItems().addAll(1, 2, 3);
@@ -66,23 +64,15 @@ public class RoomFormController {
         roomIdField.setText("Auto Generated");
         statusLabel.setText("Available");
 
-        roomTypeGroup.selectedToggleProperty().addListener((obs, oldValue, newValue) -> {
-            if (newValue == null) {
-                if (oldValue != null) {
-                    oldValue.setSelected(true);
-                }
-                return;
-            }
-
-            updateFeatures();
-        });
-
-        ToggleGroup[] groups = {viewTypeGroup, bedTypeGroup};
+        ToggleGroup[] groups = {roomTypeGroup, viewTypeGroup, bedTypeGroup};
 
         for (ToggleGroup group : groups) {
-            group.selectedToggleProperty().addListener((obs, oldValue, newValue) -> {
-                if (newValue == null && oldValue != null) {
-                    oldValue.setSelected(true);
+            group.selectedToggleProperty().addListener((obs, old, value) -> {
+                if (value == null) {
+                    if (old != null)
+                        old.setSelected(true);
+                } else if (group == roomTypeGroup) {
+                    updateFeatures();
                 }
             });
         }
@@ -102,8 +92,6 @@ public class RoomFormController {
         return saved;
     }
 
-    // ==================== ADD MODE ====================
-
     public void setupAddMode() {
         editingRoom = null;
         saved = false;
@@ -112,10 +100,12 @@ public class RoomFormController {
         saveButton.setText("+ Add Room");
         roomIdField.setText("Auto Generated");
 
-        roomNumberField.clear();
-        floorField.clear();
-        priceField.clear();
-        descriptionField.clear();
+        TextInputControl[] fields = {
+                roomNumberField, floorField, priceField, descriptionField
+        };
+
+        for (TextInputControl field : fields)
+            field.clear();
 
         roomNumberField.setDisable(false);
         roomTypeSection.setDisable(false);
@@ -134,10 +124,8 @@ public class RoomFormController {
                 privatePoolBox, butlerServiceBox, vipLoungeBox
         };
 
-        for (CheckBox box : boxes) {
+        for (CheckBox box : boxes)
             box.setSelected(false);
-        }
-
 
         butlerServiceBox.setDisable(false);
         setSectionVisible(butlerNoteLabel, false);
@@ -147,12 +135,8 @@ public class RoomFormController {
         updateFeatures();
     }
 
-    // ==================== EDIT MODE ====================
-
     public void setupEditMode(Room room) {
-        if (room == null) {
-            return;
-        }
+        if (room == null) return;
 
         editingRoom = room;
         saved = false;
@@ -171,34 +155,36 @@ public class RoomFormController {
         setSectionVisible(floorSection, false);
         setSectionVisible(descriptionSection, false);
 
-        if (room.getViewType() == ViewType.SEAVIEW) {
+        if (room.getViewType() == ViewType.SEAVIEW)
             seaViewButton.setSelected(true);
-        } else if (room.getViewType() == ViewType.GARDENVIEW) {
+        else if (room.getViewType() == ViewType.GARDENVIEW)
             gardenViewButton.setSelected(true);
-        } else if (room.getViewType() == ViewType.POOLVIEW) {
+        else if (room.getViewType() == ViewType.POOLVIEW)
             poolViewButton.setSelected(true);
-        }
 
-        if (room instanceof SingleRoom single) {
+        if (room instanceof SingleRoom) {
+            SingleRoom single = (SingleRoom) room;
             singleButton.setSelected(true);
 
-            if (single.getBedType() == BedType.KING) {
+            if (single.getBedType() == BedType.KING)
                 kingBedButton.setSelected(true);
-            } else {
+            else
                 singleBedButton.setSelected(true);
-            }
 
-        } else if (room instanceof DoubleRoom doubleRoom) {
+        } else if (room instanceof DoubleRoom) {
+            DoubleRoom doubleRoom = (DoubleRoom) room;
             doubleButton.setSelected(true);
             doubleBedBox.setSelected(doubleRoom.isDoubleBedAvailable());
 
-        } else if (room instanceof SuiteRoom suite) {
+        } else if (room instanceof SuiteRoom) {
+            SuiteRoom suite = (SuiteRoom) room;
             suiteButton.setSelected(true);
             numberOfRoomsBox.setValue(suite.getNumberOfRooms());
             livingRoomBox.setSelected(suite.hasLivingRoom());
             diningAreaBox.setSelected(suite.hasDiningArea());
 
-        } else if (room instanceof VIPRoom vip) {
+        } else if (room instanceof VIPRoom) {
+            VIPRoom vip = (VIPRoom) room;
             vipButton.setSelected(true);
             privatePoolBox.setSelected(vip.hasPrivatePoolOrJacuzzi());
             vipLoungeBox.setSelected(vip.isHasVipLoungeAccess());
@@ -208,10 +194,9 @@ public class RoomFormController {
             butlerServiceBox.setSelected(available && vip.hasButlerService());
             butlerServiceBox.setDisable(!available);
 
-            if (!available) {
+            if (!available)
                 butlerNoteLabel.setText(
                         "Butler service can only be edited when the room is available.");
-            }
 
             setSectionVisible(butlerNoteLabel, !available);
         }
@@ -224,8 +209,6 @@ public class RoomFormController {
         displayStatus(room.getStatus());
         messageLabel.setText("");
     }
-
-    // ==================== ROOM FEATURES ====================
 
     private void updateFeatures() {
         ToggleButton[] buttons = {
@@ -240,28 +223,20 @@ public class RoomFormController {
         String[] capacities = {"1 Guest", "2 Guests", "4 Guests", "3 Guests"};
 
         for (int i = 0; i < buttons.length; i++) {
-            setSectionVisible(sections[i], false);
-        }
+            boolean selected = buttons[i].isSelected();
 
-        for (int i = 0; i < buttons.length; i++) {
-            if (buttons[i].isSelected()) {
-                setSectionVisible(sections[i], true);
+            setSectionVisible(sections[i], selected);
+
+            if (selected) {
                 featuresTitleLabel.setText("04 · " + types[i] + " Room Features");
                 capacityLabel.setText(capacities[i]);
-                break;
             }
         }
     }
 
     private ViewType getSelectedView() {
-        if (seaViewButton.isSelected()) {
-            return ViewType.SEAVIEW;
-        }
-
-        if (poolViewButton.isSelected()) {
-            return ViewType.POOLVIEW;
-        }
-
+        if (seaViewButton.isSelected()) return ViewType.SEAVIEW;
+        if (poolViewButton.isSelected()) return ViewType.POOLVIEW;
 
         return ViewType.GARDENVIEW;
     }
@@ -269,8 +244,6 @@ public class RoomFormController {
     private BedType getSelectedBedType() {
         return kingBedButton.isSelected() ? BedType.KING : BedType.SINGLE;
     }
-
-    // ==================== ROOM STATUS ====================
 
     private void displayStatus(RoomStatus status) {
         String text, background, color;
@@ -311,8 +284,6 @@ public class RoomFormController {
                 + "-fx-text-fill:" + color + ";");
     }
 
-    // ==================== SAVE ====================
-
     @FXML
     private void handleSave() {
         if (!isAdmin()) {
@@ -326,11 +297,10 @@ public class RoomFormController {
             BigDecimal price = validatePrice();
             boolean adding = editingRoom == null;
 
-            if (adding) {
+            if (adding)
                 addRoom(price);
-            } else {
+            else
                 updateRoom(price);
-            }
 
             saved = true;
 
@@ -340,20 +310,16 @@ public class RoomFormController {
                     adding
                             ? "The new room has been added successfully."
                             : "Room information has been updated successfully.",
-                    "OK"
-            );
+                    "OK");
 
             closeForm();
 
         } catch (Exception e) {
             e.printStackTrace();
-
             showError(e.getMessage() == null
                     ? "Could not save room." : e.getMessage());
         }
     }
-
-    // ==================== ADD ROOM ====================
 
     private void addRoom(BigDecimal price) {
         int roomNumber = readPositiveInteger(roomNumberField, "Room Number");
@@ -361,18 +327,15 @@ public class RoomFormController {
 
         String description = descriptionField.getText().trim();
 
-        if (description.isEmpty()) {
+        if (description.isEmpty())
             throw new IllegalArgumentException("Please enter a room description.");
-        }
 
-        if (description.length() > 255) {
+        if (description.length() > 255)
             throw new IllegalArgumentException("Description cannot exceed 255 characters.");
-        }
 
         for (Room room : roomManager.findAllRooms()) {
-            if (room.getRoomNumber() == roomNumber) {
+            if (room.getRoomNumber() == roomNumber)
                 throw new IllegalArgumentException("Room number already exists.");
-            }
         }
 
         ViewType viewType = getSelectedView();
@@ -380,37 +343,22 @@ public class RoomFormController {
         Room newRoom;
 
         if (singleButton.isSelected()) {
-            newRoom = new SingleRoom(
-                    0, roomNumber, floorNumber, price,
-                    status, viewType, description,
-                    getSelectedBedType()
-            );
+            newRoom = new SingleRoom(0, roomNumber, floorNumber, price,
+                    status, viewType, description, getSelectedBedType());
 
         } else if (doubleButton.isSelected()) {
-            newRoom = new DoubleRoom(
-                    0, roomNumber, floorNumber, price,
-                    status, viewType, description,
-                    doubleBedBox.isSelected()
-            );
-
+            newRoom = new DoubleRoom(0, roomNumber, floorNumber, price,
+                    status, viewType, description, doubleBedBox.isSelected());
 
         } else if (suiteButton.isSelected()) {
-            newRoom = new SuiteRoom(
-                    0, roomNumber, floorNumber, price,
-                    status, viewType, description,
-                    numberOfRoomsBox.getValue(),
-                    livingRoomBox.isSelected(),
-                    diningAreaBox.isSelected()
-            );
+            newRoom = new SuiteRoom(0, roomNumber, floorNumber, price,
+                    status, viewType, description, numberOfRoomsBox.getValue(),
+                    livingRoomBox.isSelected(), diningAreaBox.isSelected());
 
         } else if (vipButton.isSelected()) {
-            newRoom = new VIPRoom(
-                    0, roomNumber, floorNumber, price,
-                    status, viewType, description,
-                    privatePoolBox.isSelected(),
-                    butlerServiceBox.isSelected(),
-                    vipLoungeBox.isSelected()
-            );
+            newRoom = new VIPRoom(0, roomNumber, floorNumber, price,
+                    status, viewType, description, privatePoolBox.isSelected(),
+                    butlerServiceBox.isSelected(), vipLoungeBox.isSelected());
 
         } else {
             throw new IllegalArgumentException("Please select a room type.");
@@ -418,50 +366,43 @@ public class RoomFormController {
 
         Room addedRoom = roomManager.addRoom(newRoom);
 
-        if (addedRoom == null || addedRoom.getRoomId() <= 0) {
+        if (addedRoom == null || addedRoom.getRoomId() <= 0)
             throw new IllegalStateException("Room creation could not be confirmed.");
-        }
     }
-
-    // ==================== UPDATE ROOM ====================
 
     private void updateRoom(BigDecimal price) {
         Room room = roomManager.findRoomById(editingRoom.getRoomId());
 
-        if (room == null) {
+        if (room == null)
             throw new IllegalArgumentException("Room no longer exists.");
-        }
 
         room.setBasePrice(price);
 
-        if (room instanceof SingleRoom single) {
-            single.setBedType(getSelectedBedType());
+        if (room instanceof SingleRoom) {
+            ((SingleRoom) room).setBedType(getSelectedBedType());
 
-        } else if (room instanceof DoubleRoom doubleRoom) {
-            doubleRoom.setDoubleBedAvailable(doubleBedBox.isSelected());
+        } else if (room instanceof DoubleRoom) {
+            ((DoubleRoom) room).setDoubleBedAvailable(doubleBedBox.isSelected());
 
-        } else if (room instanceof SuiteRoom suite) {
+        } else if (room instanceof SuiteRoom) {
+            SuiteRoom suite = (SuiteRoom) room;
             suite.setNumberOfRooms(numberOfRoomsBox.getValue());
             suite.setHasLivingRoom(livingRoomBox.isSelected());
             suite.setHasDiningArea(diningAreaBox.isSelected());
 
-        } else if (room instanceof VIPRoom vip) {
+        } else if (room instanceof VIPRoom) {
+            VIPRoom vip = (VIPRoom) room;
             vip.setHasPrivatePoolOrJacuzzi(privatePoolBox.isSelected());
             vip.setHasVipLoungeAccess(vipLoungeBox.isSelected());
 
             if (!butlerServiceBox.isDisabled()
-                    && room.getStatus() == RoomStatus.AVAILABLE) {
-
+                    && room.getStatus() == RoomStatus.AVAILABLE)
                 vip.setHasButlerService(butlerServiceBox.isSelected());
-            }
         }
 
-        if (roomManager.updateRoom(room) == null) {
+        if (roomManager.updateRoom(room) == null)
             throw new IllegalStateException("Room update could not be confirmed.");
-        }
     }
-
-    // ==================== VALIDATION ====================
 
     private BigDecimal validatePrice() {
         BigDecimal price;
@@ -472,17 +413,14 @@ public class RoomFormController {
             throw new IllegalArgumentException("Please enter a valid room price.");
         }
 
-        if (price.compareTo(BigDecimal.ZERO) <= 0) {
+        if (price.compareTo(BigDecimal.ZERO) <= 0)
             throw new IllegalArgumentException("Room price must be greater than zero.");
-        }
 
-        if (price.stripTrailingZeros().scale() > 2) {
+        if (price.stripTrailingZeros().scale() > 2)
             throw new IllegalArgumentException("Price cannot have more than two decimal places.");
-        }
 
-        if (price.compareTo(new BigDecimal("99999999.99")) > 0) {
+        if (price.compareTo(new BigDecimal("99999999.99")) > 0)
             throw new IllegalArgumentException("Room price exceeds the allowed limit.");
-        }
 
         return price;
     }
@@ -496,14 +434,11 @@ public class RoomFormController {
             throw new IllegalArgumentException(fieldName + " must be a valid integer.");
         }
 
-        if (value <= 0) {
+        if (value <= 0)
             throw new IllegalArgumentException(fieldName + " must be greater than zero.");
-        }
 
         return value;
     }
-
-    // ==================== HELPERS ====================
 
     private void setSectionVisible(Node node, boolean visible) {
         node.setVisible(visible);
@@ -516,9 +451,7 @@ public class RoomFormController {
         CustomAlert.error(
                 saveButton.getScene() == null
                         ? null : saveButton.getScene().getWindow(),
-                "Room Error",
-                message
-        );
+                "Room Error", message);
     }
 
     @FXML
@@ -527,7 +460,6 @@ public class RoomFormController {
     }
 
     private void closeForm() {
-        Stage stage = (Stage) saveButton.getScene().getWindow();
-        stage.close();
+        ((Stage) saveButton.getScene().getWindow()).close();
     }
 }
