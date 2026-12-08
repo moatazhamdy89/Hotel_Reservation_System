@@ -1,4 +1,3 @@
-
 package gui.controller.receptionist;
 
 import com.hotel.enums.ReservationStatus;
@@ -37,15 +36,11 @@ public class CheckInOutController {
     @FXML private ComboBox<String> filterBox;
     @FXML private TableView<Reservation> reservationsTable;
 
-    @FXML private TableColumn<Reservation, String> idColumn;
-    @FXML private TableColumn<Reservation, String> guestColumn;
-    @FXML private TableColumn<Reservation, String> roomColumn;
-    @FXML private TableColumn<Reservation, String> checkInColumn;
-    @FXML private TableColumn<Reservation, String> checkOutColumn;
-    @FXML private TableColumn<Reservation, String> statusColumn;
+    @FXML private TableColumn<Reservation, String> idColumn, guestColumn,
+            roomColumn, checkInColumn, checkOutColumn, statusColumn;
 
-    @FXML private Label guestNameLabel, roomLabel, depositLabel;
-    @FXML private Label roomStatusLabel, messageLabel;
+    @FXML private Label guestNameLabel, roomLabel, depositLabel,
+            roomStatusLabel, messageLabel;
     @FXML private Button checkInButton, checkOutButton;
 
     @FXML
@@ -54,14 +49,11 @@ public class CheckInOutController {
         setupFilters();
 
         reservationsTable.getSelectionModel().selectedItemProperty()
-                .addListener((obs, oldValue, newValue) ->
-                        showReservationDetails(newValue));
+                .addListener((obs, oldValue, newValue) -> showReservationDetails(newValue));
 
         showReservationDetails(null);
-
         todayDateLabel.setText(LocalDate.now().format(
-                DateTimeFormatter.ofPattern(
-                        "EEEE, dd MMMM yyyy", Locale.ENGLISH)));
+                DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", Locale.ENGLISH)));
     }
 
     public void setReceptionist(Receptionist receptionist) {
@@ -70,55 +62,30 @@ public class CheckInOutController {
     }
 
     private void setupTable() {
-        idColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(
-                        "#" + data.getValue().getReservationId()));
-
-        guestColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(getGuestName(data.getValue())));
-
-        roomColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(String.valueOf(
-                        data.getValue().getRoom().getRoomNumber())));
-
-        checkInColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(
-                        data.getValue().getCheckInDate().toString()));
-
-        checkOutColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(
-                        data.getValue().getCheckOutDate().toString()));
-
-        statusColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(
-                        data.getValue().getStatus().name()));
+        idColumn.setCellValueFactory(d -> new SimpleStringProperty("#" + d.getValue().getReservationId()));
+        guestColumn.setCellValueFactory(d -> new SimpleStringProperty(getGuestName(d.getValue())));
+        roomColumn.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().getRoom().getRoomNumber())));
+        checkInColumn.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCheckInDate().toString()));
+        checkOutColumn.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCheckOutDate().toString()));
+        statusColumn.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getStatus().name()));
     }
 
     private void setupFilters() {
-        filterBox.getItems().addAll(
-                "All Reservations",
-                "Today's Arrivals",
-                "Today's Departures"
-        );
+        filterBox.getItems().addAll("All Reservations", "Today's Arrivals", "Today's Departures");
 
         for (ReservationStatus status : ReservationStatus.values()) {
             filterBox.getItems().add(status.name().replace("_", " "));
         }
 
         filterBox.setValue("All Reservations");
-
-        searchField.textProperty().addListener(
-                (obs, oldValue, newValue) -> applyFilters());
-
-        filterBox.valueProperty().addListener(
-                (obs, oldValue, newValue) -> applyFilters());
+        searchField.textProperty().addListener((obs, oldValue, newValue) -> applyFilters());
+        filterBox.valueProperty().addListener((obs, oldValue, newValue) -> applyFilters());
     }
 
     private void applyFilters() {
         String search = searchField.getText().trim().toLowerCase();
         String filter = filterBox.getValue();
         LocalDate today = LocalDate.now();
-
         List<Reservation> results = new ArrayList<>();
 
         for (Reservation r : allReservations) {
@@ -126,29 +93,19 @@ public class CheckInOutController {
             String id = "#" + r.getReservationId();
             String room = String.valueOf(r.getRoom().getRoomNumber());
 
-            if (!guest.contains(search)
-                    && !id.contains(search)
-                    && !room.contains(search)) {
+            if (!guest.contains(search) && !id.contains(search) && !room.contains(search))
                 continue;
-            }
 
             ReservationStatus status = r.getStatus();
 
             if (filter == null || filter.equals("All Reservations")) {
                 results.add(r);
-
             } else if (filter.equals("Today's Arrivals")) {
-                if (today.equals(r.getCheckInDate())
-                        && status == ReservationStatus.CONFIRMED) {
+                if (today.equals(r.getCheckInDate()) && status == ReservationStatus.CONFIRMED)
                     results.add(r);
-                }
-
             } else if (filter.equals("Today's Departures")) {
-                if (today.equals(r.getCheckOutDate())
-                        && status == ReservationStatus.CHECKED_IN) {
+                if (today.equals(r.getCheckOutDate()) && status == ReservationStatus.CHECKED_IN)
                     results.add(r);
-                }
-
             } else if (status.name().replace("_", " ").equals(filter)) {
                 results.add(r);
             }
@@ -162,7 +119,6 @@ public class CheckInOutController {
         try {
             allReservations = reservationManager.findAllReservations();
             applyFilters();
-
         } catch (Exception e) {
             allReservations = new ArrayList<>();
             reservationsTable.getSelectionModel().clearSelection();
@@ -195,63 +151,48 @@ public class CheckInOutController {
         roomStatusLabel.setText(r.getRoom().getStatus().name());
         depositLabel.setText(r.isDepositPaid() ? "Paid" : "Not Paid");
 
-        if (currentReceptionist == null
-                || !currentReceptionist.isLoggedIn()) {
+        if (currentReceptionist == null || !currentReceptionist.isLoggedIn()) {
             messageLabel.setText("Please log in.");
             return;
         }
 
         LocalDate today = LocalDate.now();
+        String message = "No action available.";
 
         if (r.getStatus() == ReservationStatus.CONFIRMED) {
-
-            if (!today.equals(r.getCheckInDate())) {
-                messageLabel.setText(
-                        "Check-in is only allowed on " + r.getCheckInDate());
-
-            } else if (!r.isDepositPaid()) {
-                messageLabel.setText("Deposit must be paid first.");
-
-            } else if (r.getRoom().getStatus() != RoomStatus.AVAILABLE) {
-                messageLabel.setText("Room is not available for check-in.");
-
-            } else {
+            if (!today.equals(r.getCheckInDate()))
+                message = "Check-in is only allowed on " + r.getCheckInDate();
+            else if (!r.isDepositPaid())
+                message = "Deposit must be paid first.";
+            else if (r.getRoom().getStatus() != RoomStatus.AVAILABLE)
+                message = "Room is not available for check-in.";
+            else {
                 checkInButton.setDisable(false);
-                messageLabel.setText("Check-in available.");
+                message = "Check-in available.";
             }
-
         } else if (r.getStatus() == ReservationStatus.CHECKED_IN) {
-
-            if (today.isBefore(r.getCheckInDate())
-                    || today.isAfter(r.getCheckOutDate())) {
-                messageLabel.setText(
-                        "Check-out must be within the reservation period.");
-
-            } else if (r.getRoom().getStatus() != RoomStatus.OCCUPIED) {
-                messageLabel.setText("Room is not occupied.");
-
-            } else {
+            if (today.isBefore(r.getCheckInDate()) || today.isAfter(r.getCheckOutDate()))
+                message = "Check-out must be within the reservation period.";
+            else if (r.getRoom().getStatus() != RoomStatus.OCCUPIED)
+                message = "Room is not occupied.";
+            else {
                 checkOutButton.setDisable(false);
-                messageLabel.setText("Check-out available.");
+                message = "Check-out available.";
             }
-
-        } else {
-            messageLabel.setText("No action available.");
         }
+
+        messageLabel.setText(message);
     }
 
     @FXML
     private void handleCheckIn() {
         Reservation r = reservationsTable.getSelectionModel().getSelectedItem();
-
-        if (r == null || currentReceptionist == null)
-            return;
+        if (r == null || currentReceptionist == null) return;
 
         try {
             currentReceptionist.checkInGuest(r);
             loadReservations();
             messageLabel.setText("Check-in completed successfully.");
-
         } catch (Exception e) {
             showError(e.getMessage());
         }
@@ -260,13 +201,10 @@ public class CheckInOutController {
     @FXML
     private void handleCheckOut() {
         Reservation r = reservationsTable.getSelectionModel().getSelectedItem();
-
-        if (r == null || currentReceptionist == null)
-            return;
+        if (r == null || currentReceptionist == null) return;
 
         try {
             currentReceptionist.checkOutGuest(r);
-
         } catch (Exception e) {
             showError(e.getMessage());
             loadReservations();
@@ -275,36 +213,22 @@ public class CheckInOutController {
 
         try {
             int id = r.getReservationId();
-
-            Reservation reservation =
-                    reservationManager.findReservationById(id);
-
-            ServiceOrder order =
-                    serviceOrderManager.findOrderByReservationId(id);
-
-            RoomInvoice invoice =
-                    invoiceManager.createRoomInvoice(reservation, order);
+            Reservation reservation = reservationManager.findReservationById(id);
+            ServiceOrder order = serviceOrderManager.findOrderByReservationId(id);
+            RoomInvoice invoice = invoiceManager.createRoomInvoice(reservation, order);
 
             loadReservations();
+            messageLabel.setText("Check-out completed. Invoice ID: " + invoice.getInvoiceId());
 
-            messageLabel.setText(
-                    "Check-out completed. Invoice ID: " + invoice.getInvoiceId());
-
-            CustomAlert.success(
-                    reservationsTable.getScene().getWindow(),
+            CustomAlert.success(reservationsTable.getScene().getWindow(),
                     "Check-out Successful",
                     "Invoice ID: " + invoice.getInvoiceId()
-                            + "\nRemaining Amount: "
-                            + invoice.getRemainingAmount() + " EGP",
-                    "OK"
-            );
+                            + "\nRemaining Amount: " + invoice.getRemainingAmount() + " EGP",
+                    "OK");
 
         } catch (Exception e) {
             loadReservations();
-
-            messageLabel.setText(
-                    "Check-out completed, but invoice creation failed.");
-
+            messageLabel.setText("Check-out completed, but invoice creation failed.");
             showError(e.getMessage());
         }
     }
@@ -314,10 +238,6 @@ public class CheckInOutController {
     }
 
     private void showError(String message) {
-        CustomAlert.error(
-                reservationsTable.getScene().getWindow(),
-                "Error",
-                message
-        );
+        CustomAlert.error(reservationsTable.getScene().getWindow(), "Error", message);
     }
 }
