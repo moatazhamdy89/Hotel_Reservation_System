@@ -1,0 +1,1260 @@
+/* =========================================
+   ELITE HOTEL - GUEST GUI
+   ========================================= */
+
+/* Shared Colors and Common Components */
+/* Guest Main Layout and Sidebar */
+
+.guest-nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 15 0 18;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.guest-nav-button:hover {
+    -fx-background-color: #203A60;
+    -fx-background-radius: 10;
+}
+
+.filter-label {
+    -fx-text-fill: #102344;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* Room Booking */
+.guest-room-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 15;
+    -fx-border-color: #EAE6DF;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(
+            gaussian, rgba(0,0,0,0.07), 12, 0, 0, 3
+    );
+}
+
+.room-image-placeholder {
+    -fx-background-color: #EAE3D7;
+    -fx-background-radius: 10;
+}
+
+.room-image-label {
+    -fx-text-fill: #8B806F;
+    -fx-font-size: 13px;
+}
+
+.room-title {
+    -fx-text-fill: #102344;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.room-description {
+    -fx-text-fill: #777777;
+    -fx-font-size: 12px;
+}
+
+.room-details {
+    -fx-text-fill: #555555;
+    -fx-font-size: 12px;
+}
+
+.room-features {
+    -fx-text-fill: #52647A;
+    -fx-font-size: 12px;
+}
+
+.room-price {
+    -fx-text-fill: #B17B25;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.reserve-button {
+    -fx-background-color:
+            linear-gradient(#F8D992, #D69B39);
+    -fx-text-fill: #102344;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9;
+    -fx-cursor: hand;
+}
+
+.reserve-button:hover {
+    -fx-background-color:
+            linear-gradient(#FFE5AB, #E5AD4B);
+}
+
+.date-picker,
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #D8DDE3;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.guest-nav-button:pressed {
+    -fx-background-color: #D69B39;
+    -fx-text-fill: #102344;
+}
+
+.elite-sidebar {
+    -fx-background-color: linear-gradient(
+            to bottom, #142B50, #0D203D
+    );
+}
+
+.sidebar-role {
+    -fx-text-fill: #E6B75C;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.elite-nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 14px;
+    -fx-padding: 12px 15px;
+    -fx-pref-height: 46px;
+    -fx-background-radius: 9px;
+    -fx-cursor: hand;
+}
+
+.elite-nav-button:hover {
+    -fx-background-color: #263E60;
+}
+
+.elite-nav-active,
+.elite-nav-active:hover {
+    -fx-background-color: linear-gradient(
+            to bottom, #F8DEA0, #E6B75C
+    );
+    -fx-text-fill: #102344;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9px;
+    -fx-effect: dropshadow(
+            gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2
+    );
+}
+
+.sidebar-separator .line {
+    -fx-border-color: #A5B3C7;
+    -fx-border-width: 1px 0 0 0;
+}
+
+/* My Reservations */
+.reservations-scroll {
+    -fx-background-color: #F8F7F4;
+    -fx-background: #F8F7F4;
+    -fx-border-color: transparent;
+}
+.reservations-scroll > .viewport {
+    -fx-background-color: #F8F7F4;
+}
+.reservations-scroll .reservations-root {
+    -fx-background-color: #F8F7F4;
+    -fx-font-family: "Segoe UI";
+}
+.reservations-scroll .page-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+.reservations-scroll .page-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #85745E;
+}
+.reservations-scroll .header-separator .line {
+    -fx-border-color: #DCC9A7;
+    -fx-border-width: 1px 0 0 0;
+}
+.reservations-scroll .refresh-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #C99A45;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #102443;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 22px;
+    -fx-cursor: hand;
+}
+.reservations-scroll .refresh-button:hover {
+    -fx-background-color: #F4E5CB;
+}
+.reservations-scroll .filters-container {
+    -fx-padding: 5px 0;
+}
+.reservations-scroll .filter-button {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #DED5C7;
+    -fx-border-radius: 8px;
+    -fx-text-fill: #102443;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 20px;
+    -fx-cursor: hand;
+}
+.reservations-scroll .filter-button:hover {
+    -fx-background-color: #F4E5CB;
+    -fx-border-color: #C99A45;
+}
+.reservations-scroll .filter-button::selection {
+    -fx-background-color: #102443;
+    -fx-border-color: #102443;
+    -fx-text-fill: white;
+}
+.reservations-scroll .reservations-count {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+.reservations-scroll .sort-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #85745E;
+}
+.reservations-scroll .reservation-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-border-color: #E5DCCE;
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-padding: 24px;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(16, 36, 67, 0.08),
+            15, 0, 0, 4
+    );
+}
+.reservations-scroll .reservation-card:hover {
+    -fx-border-color: #C99A45;
+}
+.reservations-scroll .card-room-image {
+    -fx-background-color: #F4EDE1;
+    -fx-background-radius: 12px;
+}
+.reservations-scroll .card-room-title {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+.reservations-scroll .card-reservation-id {
+    -fx-font-size: 13px;
+    -fx-text-fill: #85745E;
+}
+.reservations-scroll .card-accommodation {
+    -fx-font-size: 14px;
+    -fx-text-fill: #102443;
+}
+.reservations-scroll .card-separator .line {
+    -fx-border-color: #E8E2D8;
+    -fx-border-width: 1px 0 0 0;
+}
+.reservations-scroll .status-badge {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 14px;
+    -fx-background-radius: 20px;
+}
+.reservations-scroll .status-confirmed {
+    -fx-background-color: #E5F3E9;
+    -fx-text-fill: #287A45;
+}
+.reservations-scroll .status-pending {
+    -fx-background-color: #FFF1D6;
+    -fx-text-fill: #A66C13;
+}
+.reservations-scroll .status-cancelled {
+    -fx-background-color: #FCE8E8;
+    -fx-text-fill: #B3261E;
+}
+.reservations-scroll .status-checked-in {
+    -fx-background-color: #E5EDF9;
+    -fx-text-fill: #245A9C;
+}
+.reservations-scroll .status-checked-out {
+    -fx-background-color: #ECEEF1;
+    -fx-text-fill: #626B78;
+}
+.reservations-scroll .detail-title {
+    -fx-font-size: 12px;
+    -fx-text-fill: #85745E;
+}
+.reservations-scroll .detail-value {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+.reservations-scroll .deposit-paid {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #287A45;
+}
+.reservations-scroll .deposit-unpaid {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #B3261E;
+}
+.reservations-scroll .price-summary {
+    -fx-background-color: #F4EDE1;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E5D5BF;
+    -fx-border-radius: 10px;
+    -fx-padding: 18px;
+}
+.reservations-scroll .price-title {
+    -fx-font-size: 14px;
+    -fx-text-fill: #102443;
+}
+.reservations-scroll .price-value {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+.reservations-scroll .paid-price {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #287A45;
+}
+.reservations-scroll .remaining-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+.reservations-scroll .remaining-value {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+.reservations-scroll .price-separator .line {
+    -fx-border-color: #D9C9AF;
+    -fx-border-width: 1px 0 0 0;
+}
+.reservations-scroll .cancel-reservation-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8px;
+    -fx-border-color: #B94A48;
+    -fx-border-radius: 8px;
+    -fx-text-fill: #B94A48;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 11px 20px;
+    -fx-cursor: hand;
+}
+.reservations-scroll .cancel-reservation-button:hover {
+    -fx-background-color: #FCE8E8;
+}
+.reservations-scroll .cancel-reservation-button:disabled {
+    -fx-opacity: 0.5;
+    -fx-cursor: default;
+}
+.reservations-scroll .empty-container {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-border-color: #E5DCCE;
+    -fx-border-radius: 16px;
+    -fx-padding: 60px 30px;
+}
+.reservations-scroll .empty-icon {
+    -fx-font-size: 55px;
+    -fx-text-fill: #C99A45;
+}
+.reservations-scroll .empty-title {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+.reservations-scroll .empty-message {
+    -fx-font-size: 14px;
+    -fx-text-fill: #85745E;
+    -fx-text-alignment: center;
+}
+.reservations-scroll .browse-button {
+    -fx-background-color: #E6B75C;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #102443;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 25px;
+    -fx-cursor: hand;
+}
+.reservations-scroll .browse-button:hover {
+    -fx-background-color: #D4A44C;
+}
+.reservations-scroll .loading-container {
+    -fx-padding: 50px;
+}
+.reservations-scroll .loading-container .progress-indicator {
+    -fx-progress-color: #C99A45;
+}
+.reservations-scroll .loading-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #85745E;
+}
+.reservations-scroll .error-label {
+    -fx-background-color: #FCE8E8;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #B3261E;
+    -fx-font-size: 14px;
+    -fx-padding: 15px;
+}
+.reservations-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 9px;
+}
+.reservations-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #D5C5AB;
+    -fx-background-radius: 10px;
+}
+.reservations-scroll .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+.reservations-scroll .scroll-bar .increment-button,
+.reservations-scroll .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.reservations-scroll .scroll-bar .increment-arrow,
+.reservations-scroll .scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+}
+
+
+/* Reservation Details */
+.reservation-scroll {
+    -fx-background-color: transparent;
+    -fx-background: #F8F7F4;
+}
+.reservation-scroll > .viewport {
+    -fx-background-color: #F8F7F4;
+}
+.reservation-scroll .reservation-page {
+    -fx-padding: 25;
+    -fx-background-color: #F8F7F4;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+.reservation-scroll .reservation-title {
+    -fx-font-family: Georgia;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+.reservation-scroll .reservation-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #687180;
+}
+.reservation-scroll .reservation-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-border-color: #EAE6DF;
+    -fx-padding: 18;
+
+    -fx-effect: dropshadow(
+            gaussian, rgba(0,0,0,0.07),
+            12, 0, 0, 3
+    );
+}
+.reservation-scroll .reservation-image {
+    -fx-background-color: #EAE3D7;
+    -fx-background-radius: 12;
+}
+.reservation-scroll .room-heading {
+    -fx-font-family: Georgia;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+.reservation-scroll .reservation-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #687180;
+}
+.reservation-scroll .section-heading {
+    -fx-font-family: Georgia;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+.reservation-scroll .detail-value {
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+.reservation-scroll .amenity-tile {
+    -fx-background-color: #F5F0E8;
+    -fx-background-radius: 10;
+    -fx-padding: 12;
+    -fx-alignment: CENTER;
+}
+.reservation-scroll .amenity-icon {
+    -fx-font-size: 23px;
+    -fx-text-fill: #B17B25;
+}
+.reservation-scroll .amenity-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: #102344;
+    -fx-text-alignment: center;
+}
+.reservation-scroll .price-card {
+    -fx-background-color: #F5EEE3;
+    -fx-background-radius: 15;
+    -fx-border-color: #EAE0CF;
+    -fx-border-radius: 15;
+    -fx-padding: 18;
+}
+.reservation-scroll .deposit-box {
+    -fx-background-color:
+            linear-gradient(#F8D992, #E6B75C);
+    -fx-background-radius: 9;
+    -fx-padding: 12;
+}
+.reservation-scroll .deposit-value {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+.reservation-scroll .deposit-button {
+    -fx-background-color: #102344;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.reservation-scroll .deposit-button:hover {
+    -fx-background-color: #203A60;
+}
+.reservation-scroll .back-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #102344;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: #102344;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.reservation-scroll .back-button:hover {
+    -fx-background-color: #EAE6DF;
+}
+.reservation-scroll .reservation-page .radio-button {
+    -fx-text-fill: #102344;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+.reservation-scroll .reservation-page .radio-button:selected .dot {
+    -fx-background-color: #B17B25;
+}
+
+
+/* My Invoices */
+.invoices-scroll,
+.invoices-scroll > .viewport,
+.invoices-scroll .invoices-root {
+    -fx-background-color: #FCF7F3;
+}
+.invoices-scroll .invoice-page-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+.invoices-scroll .invoice-page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #777777;
+}
+.invoices-scroll .invoice-header-icon {
+    -fx-font-size: 38px;
+    -fx-text-fill: #C49A50;
+}
+.invoices-scroll .invoice-separator .line {
+    -fx-border-color: #D9B56A;
+    -fx-border-width: 1 0 0 0;
+}
+.invoices-scroll .invoice-filters {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2D2B8;
+    -fx-border-radius: 10;
+    -fx-padding: 15;
+}
+.invoices-scroll .invoice-filters .label {
+    -fx-text-fill: #102344;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.invoices-scroll .invoice-filters .date-picker,
+.invoices-scroll .invoice-filters .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #DCCDB5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-pref-height: 36;
+}
+.invoices-scroll .invoice-filters .date-picker .text-field {
+    -fx-background-color: transparent;
+}
+.invoices-scroll .invoice-filters .date-picker .arrow-button {
+    -fx-background-color: #F5E8D2;
+}
+.invoices-scroll .invoice-search-button {
+    -fx-background-color: #102344;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+.invoices-scroll .invoice-search-button:hover {
+    -fx-background-color: #263F62;
+}
+.invoices-scroll .invoice-count {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #777777;
+}
+.invoices-scroll .invoice-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #DDC9A6;
+    -fx-border-radius: 12;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian,
+    rgba(16,35,68,0.08), 12, 0, 0, 3);
+}
+.invoices-scroll .invoice-room-image {
+    -fx-background-color: #F3E8D7;
+    -fx-background-radius: 8;
+}
+.invoices-scroll .invoice-id {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+.invoices-scroll .invoice-date {
+    -fx-font-size: 11px;
+    -fx-text-fill: #888888;
+}
+.invoices-scroll .invoice-room-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+.invoices-scroll .invoice-detail-title {
+    -fx-font-size: 11px;
+    -fx-text-fill: #888888;
+}
+.invoices-scroll .invoice-detail-value {
+    -fx-font-size: 12px;
+    -fx-text-fill: #102344;
+}
+.invoices-scroll .invoice-services {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666666;
+}
+.invoices-scroll .invoice-bill-summary {
+    -fx-background-color: #FFFCF7;
+    -fx-background-radius: 8;
+    -fx-padding: 12;
+}
+.invoices-scroll .invoice-price-title {
+    -fx-font-size: 12px;
+    -fx-text-fill: #555555;
+}
+.invoices-scroll .invoice-price-value {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+.invoices-scroll .invoice-discount {
+    -fx-text-fill: #39784A;
+}
+.invoices-scroll .invoice-total-row {
+    -fx-background-color: #F2E4CB;
+    -fx-background-radius: 5;
+    -fx-padding: 8;
+}
+.invoices-scroll .invoice-total-row .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+.invoices-scroll .invoice-balance-row {
+    -fx-background-color: #FBE9E6;
+    -fx-background-radius: 5;
+    -fx-padding: 8;
+}
+.invoices-scroll .invoice-balance-row .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #A52C2C;
+}
+.invoices-scroll .invoice-settled-row {
+    -fx-background-color: #E6F3E9;
+    -fx-background-radius: 5;
+    -fx-padding: 8;
+}
+.invoices-scroll .invoice-settled-row .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #39784A;
+}
+.invoices-scroll .invoice-status {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-padding: 6 14;
+}
+.invoices-scroll .invoice-paid {
+    -fx-background-color: #E5F3E8;
+    -fx-text-fill: #39784A;
+}
+.invoices-scroll .invoice-unpaid {
+    -fx-background-color: #FBE7E3;
+    -fx-text-fill: #A52C2C;
+}
+.invoices-scroll .pay-invoice-button {
+    -fx-background-color: linear-gradient(#F8D992, #D69B39);
+    -fx-text-fill: #102344;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+.invoices-scroll .pay-invoice-button:hover {
+    -fx-background-color: linear-gradient(#FFE5A9, #E6B75C);
+}
+.invoices-scroll .pay-invoice-button:disabled {
+    -fx-opacity: 0.6;
+}
+.invoices-scroll .invoice-empty-container {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #E2D2B8;
+    -fx-border-radius: 12;
+    -fx-padding: 50;
+}
+.invoices-scroll .invoice-empty-icon {
+    -fx-font-size: 50px;
+    -fx-text-fill: #C49A50;
+}
+.invoices-scroll .invoice-empty-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+.invoices-scroll .invoice-empty-message {
+    -fx-font-size: 13px;
+    -fx-text-fill: #888888;
+}
+.invoices-scroll .invoice-error {
+    -fx-background-color: #FBE7E3;
+    -fx-background-radius: 8;
+    -fx-text-fill: #A52C2C;
+    -fx-padding: 12;
+}
+.invoices-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 9;
+}
+.invoices-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #D6BD91;
+    -fx-background-radius: 10;
+}
+.invoices-scroll .increment-button,
+.invoices-scroll .decrement-button {
+    -fx-padding: 0;
+}
+
+
+/* My Profile */
+.profile-page { -fx-background-color: #FCF7F3; -fx-padding: 18 25; -fx-font-family: "Segoe UI"; }
+.profile-page .page-title { -fx-font-size: 27px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.profile-page .page-subtitle { -fx-font-size: 13px; -fx-text-fill: #666666; }
+.profile-page .profile-hero { -fx-background-color: #102344; -fx-background-radius: 14; -fx-padding: 17 22; }
+.profile-page .avatar { -fx-background-color: #E6B75C; -fx-background-radius: 50; }
+.profile-page .initials { -fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.profile-page .hero-brand { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #E6B75C; }
+.profile-page .hero-name { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white; }
+.profile-page .hero-id { -fx-font-size: 13px; -fx-text-fill: #D8DFEB; }
+.profile-page .profile-card { -fx-background-color: white; -fx-background-radius: 14; -fx-border-radius: 14; -fx-border-color: #E7DED1; -fx-padding: 17; }
+.profile-page .card-title { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.profile-page .profile-field { -fx-spacing: 3; -fx-padding: 0 0 6 0; -fx-border-color: transparent transparent #EFEAE2 transparent; }
+.profile-page .field-title { -fx-font-size: 11px; -fx-text-fill: #777777; }
+.profile-page .field-value { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.profile-page .stat-card { -fx-background-color: #102344; -fx-background-radius: 10; -fx-padding: 13; }
+.profile-page .stat-title { -fx-font-size: 12px; -fx-text-fill: #D8DFEB; }
+.profile-page .stat-value { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #E6B75C; }
+.profile-page .progress-bar { -fx-accent: #C49A48; }
+.profile-page .progress-text { -fx-font-size: 13px; -fx-text-fill: #666666; }
+.profile-page .loyalty-error { -fx-text-fill: #9B4B36; }
+
+
+/* Services and Service Dialogs */
+.services-page,
+.booking-page { -fx-background-color: #FCF7F3; -fx-padding: 25; -fx-font-family: "Segoe UI"; }
+.services-page .page-title,
+.booking-page .page-title { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.services-page .service-card,
+.booking-page .service-card { -fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #E1D9CC; -fx-border-radius: 10; }
+.services-page .service-card-name { -fx-font-size: 21px; -fx-font-weight: bold; }
+.services-page .service-card-price { -fx-font-size: 18px; -fx-font-weight: bold; }
+.reviews-page .rating-number { -fx-text-fill: #E6B75C; }
+.reviews-page .rating-value { -fx-text-fill: white; }
+.reviews-page .review-card-rating { -fx-font-size: 24px; -fx-text-fill: #B38D42; }
+.reviews-page .review-card-title { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.reviews-page .review-card-edit { -fx-background-color: #102344; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 12 20; }
+.review-form .review-form-save { -fx-background-color: #102344; -fx-text-fill: #E6B75C; -fx-background-radius: 8; -fx-padding: 12 20; }
+.payment-scroll .payment-error.payment-message-success { -fx-text-fill: #287A45; }
+.payment-scroll .payment-error.payment-message-error { -fx-text-fill: #B3261E; }
+.services-page .service-details,
+.booking-page .service-details { -fx-padding: 15; }
+.services-page .service-picture,
+.booking-page .service-picture { -fx-background-color: #E9DFD1; }
+.services-page .service-button,
+.booking-page .service-button { -fx-background-color: #102344; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 11; -fx-cursor: hand; }
+.services-page .check-button,
+.booking-page .check-button { -fx-background-color: #E6B75C; -fx-text-fill: #102344; -fx-background-radius: 8; -fx-padding: 11; -fx-cursor: hand; }
+.services-page .booking-title,
+.booking-page .booking-title { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.services-page .booking-price,
+.booking-page .booking-price { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #A1844E; }
+.services-page .section-title,
+.booking-page .section-title { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.services-page .stepper,
+.booking-page .stepper,
+.services-page .combo-box,
+.booking-page .combo-box { -fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #DCCFB9; -fx-border-radius: 8; }
+.services-page .step-button,
+.booking-page .step-button { -fx-background-color: #F0E6D5; -fx-text-fill: #102344; }
+.services-page .date-hint,
+.booking-page .date-hint { -fx-text-fill: #92703B; -fx-font-size: 13px; -fx-background-color: #F3E9D7; -fx-background-radius: 8; -fx-padding: 10; }
+.services-page .booking-summary,
+.booking-page .booking-summary { -fx-background-color: #102344; -fx-background-radius: 12; -fx-padding: 20; }
+.services-page .booking-summary .label,
+.booking-page .booking-summary .label { -fx-text-fill: white; }
+.services-page .booking-summary .summary-title,
+.booking-page .booking-summary .summary-title { -fx-text-fill: #E6B75C; -fx-font-size: 19px; -fx-font-weight: bold; }
+.services-page .booking-summary .summary-total,
+.booking-page .booking-summary .summary-total { -fx-text-fill: #E6B75C; -fx-font-size: 25px; -fx-font-weight: bold; }
+
+
+/* Reviews and Review Dialogs */
+.reviews-page,
+.review-form { -fx-background-color: #FCF7F3; -fx-padding: 28; -fx-font-family: "Segoe UI"; }
+.review-form { -fx-padding: 24; }
+.reviews-page .page-title,
+.review-form .page-title { -fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.reviews-page .muted,
+.review-form .muted { -fx-font-size: 13px; -fx-text-fill: #716C65; }
+.reviews-page .rating-hero,
+.review-form .rating-hero { -fx-background-color: #102344; -fx-background-radius: 18; -fx-padding: 25; }
+.reviews-page .hero-caption,
+.review-form .hero-caption { -fx-font-size: 13px; -fx-text-fill: #E0E5EF; }
+.reviews-page .average,
+.review-form .average { -fx-font-size: 44px; -fx-text-fill: #E6B75C; }
+.reviews-page .hero-stars,
+.review-form .hero-stars { -fx-font-size: 28px; -fx-text-fill: #E6B75C; }
+.reviews-page .rating-bar,
+.review-form .rating-bar { -fx-accent: #E6B75C; }
+.reviews-page .review-panel,
+.review-form .review-panel { -fx-background-color: white; -fx-background-radius: 14; -fx-border-color: #E5DCCF; -fx-border-radius: 14; -fx-padding: 20; }
+.reviews-page .section-title,
+.review-form .section-title { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.reviews-page .reviews-title,
+.review-form .reviews-title { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.reviews-page .write-button,
+.review-form .write-button { -fx-background-color: #E6B75C; -fx-text-fill: #102344; -fx-background-radius: 8; -fx-padding: 12 20; -fx-font-weight: bold; -fx-cursor: hand; }
+.reviews-page .form-title,
+.review-form .form-title { -fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.reviews-page .form-label,
+.review-form .form-label { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.reviews-page .star-button,
+.review-form .star-button { -fx-background-color: transparent; -fx-text-fill: #B38D42; -fx-font-size: 34px; -fx-padding: 2 5; -fx-cursor: hand; }
+.reviews-page .form-error,
+.review-form .form-error { -fx-font-size: 13px; -fx-text-fill: #A52A2A; }
+.reviews-page .save-button,
+.review-form .save-button { -fx-background-color: #102344; -fx-text-fill: #E6B75C; -fx-background-radius: 8; -fx-padding: 12 20; -fx-font-weight: bold; }
+.reviews-page .cancel-button,
+.review-form .cancel-button { -fx-background-color: #EDE5D8; -fx-text-fill: #102344; -fx-background-radius: 8; -fx-padding: 12 20; -fx-font-weight: bold; }
+
+
+/* Event Halls */
+.halls-page {
+    -fx-background-color: #FCF7F3;
+    -fx-padding: 25;
+    -fx-font-family: "Segoe UI";
+}
+.halls-page .page-title { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.halls-page .page-subtitle { -fx-font-size: 14px; -fx-text-fill: #666666; }
+.halls-page .hall-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E1D9CC;
+    -fx-border-radius: 10;
+}
+.halls-page .hall-picture { -fx-background-color: #E9DFD1; }
+.halls-page .hall-details { -fx-padding: 15; }
+.halls-page .hall-name { -fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.halls-page .hall-price { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.halls-page .hall-button {
+    -fx-background-color: #102344;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 12 20;
+    -fx-cursor: hand;
+}
+
+
+/* Event Booking */
+.event-booking-scroll { -fx-background: #FCF7F3; -fx-background-color: #FCF7F3; }
+.event-booking-page { -fx-background-color: #FCF7F3; -fx-padding: 25; -fx-font-family: "Segoe UI"; }
+.event-booking-heading { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.event-booking-subtitle { -fx-font-size: 14px; -fx-text-fill: #666666; }
+.event-booking-card { -fx-background-color: white; -fx-background-radius: 14; -fx-border-color: #E7DED1; -fx-border-radius: 14; -fx-padding: 18; }
+.selected-hall-image { -fx-background-color: #E9DFD1; -fx-background-radius: 10; }
+.event-hall-heading { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.event-section-heading { -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #102344; }
+.event-booking-page .rental-price { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #A1844E; }
+.event-booking-summary { -fx-background-color: #102344; -fx-background-radius: 12; -fx-padding: 20; }
+.event-booking-summary .label { -fx-text-fill: white; }
+.event-booking-summary .event-summary-title { -fx-text-fill: #E6B75C; -fx-font-size: 19px; -fx-font-weight: bold; }
+.event-form-error { -fx-text-fill: #B00020; }
+.event-book-button { -fx-background-color: #102344; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 12 20; -fx-font-weight: bold; -fx-cursor: hand; }
+.event-back-button { -fx-background-color: transparent; -fx-border-color: #E6B75C; -fx-border-radius: 8; -fx-text-fill: #102344; -fx-padding: 12 20; -fx-font-weight: bold; -fx-cursor: hand; }
+
+/* Shared Payment Page */
+.payment-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+.payment-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.payment-scroll .payment-root {
+    -fx-background-color: #F5E8D8;
+
+    -fx-background-image: url("../images/reception.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+}
+.payment-scroll .payment-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+.payment-scroll .payment-title-icon {
+    -fx-font-size: 35px;
+    -fx-text-fill: #B98224;
+}
+.payment-scroll .gold-line {
+    -fx-background-color: #C99A45;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+.payment-scroll .payment-container {
+    -fx-background-color: rgba(255, 250, 244, 0.96);
+    -fx-background-radius: 22;
+
+    -fx-border-color: #FFFFFF;
+    -fx-border-radius: 22;
+    -fx-border-width: 1;
+
+    -fx-padding: 16;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(70, 45, 20, 0.22),
+            25, 0.15, 0, 8
+    );
+}
+.payment-scroll .summary-card {
+    -fx-background-color: linear-gradient(
+            to bottom right,
+            #F8EBDC,
+            #FFF8EF
+    );
+
+    -fx-background-radius: 17;
+    -fx-padding: 18;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(70, 45, 20, 0.12),
+            12, 0.12, 0, 3
+    );
+}
+.payment-scroll .section-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+.payment-scroll .summary-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #263244;
+}
+.payment-scroll .summary-value {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+.payment-scroll .summary-card .separator .line {
+    -fx-border-color: #E4D5C3;
+    -fx-border-width: 1 0 0 0;
+}
+.payment-scroll .price-summary {
+    -fx-background-color: #FFF9F1;
+    -fx-background-radius: 12;
+
+    -fx-border-color: #E5D5BF;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+}
+.payment-scroll .price-row {
+    -fx-padding: 13 12;
+}
+.payment-scroll .deposit-row {
+    -fx-background-color: linear-gradient(
+            to right,
+            #F3D29A,
+            #FAE6C4
+    );
+
+    -fx-padding: 14 12;
+}
+.payment-scroll .price-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+.payment-scroll .remaining-note {
+    -fx-background-color: #FFF3DF;
+    -fx-background-radius: 10;
+
+    -fx-border-color: #C99A45;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+
+    -fx-padding: 12;
+}
+.payment-scroll .note-icon {
+    -fx-font-size: 23px;
+    -fx-text-fill: #A87528;
+}
+.payment-scroll .note-text {
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+    -fx-text-fill: #87602C;
+}
+.payment-scroll .payment-card {
+    -fx-background-color: linear-gradient(
+            to bottom right,
+            #FFF9F2,
+            #F8EBDD
+    );
+
+    -fx-background-radius: 17;
+    -fx-padding: 24;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(70, 45, 20, 0.10),
+            12, 0.10, 0, 3
+    );
+}
+.payment-scroll .field-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+}
+.payment-scroll .payment-option {
+    -fx-background-color: #FFF9F3;
+    -fx-background-radius: 12;
+
+    -fx-border-color: #D8C8B8;
+    -fx-border-radius: 12;
+    -fx-border-width: 1.5;
+
+    -fx-padding: 14 10;
+    -fx-min-height: 72;
+
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+
+    -fx-alignment: center;
+    -fx-cursor: hand;
+}
+.payment-scroll .payment-option:hover {
+    -fx-background-color: #FFF0D8;
+    -fx-border-color: #C99A45;
+}
+.payment-scroll .payment-option:selected {
+    -fx-background-color: linear-gradient(
+            to bottom right,
+            #FBE8C6,
+            #F5D69F
+    );
+
+    -fx-border-color: #B98224;
+    -fx-border-width: 2;
+}
+.payment-scroll .payment-option .radio {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 50;
+
+    -fx-border-color: #B48A4A;
+    -fx-border-radius: 50;
+    -fx-border-width: 1.5;
+
+    -fx-padding: 4;
+}
+.payment-scroll .payment-option:selected .radio {
+    -fx-border-color: #B98224;
+}
+.payment-scroll .payment-option:selected .dot {
+    -fx-background-color: #102443;
+    -fx-background-radius: 50;
+}
+.payment-scroll .payment-field {
+    -fx-background-color: #FFFCF8;
+    -fx-background-radius: 10;
+
+    -fx-border-color: #D4C5B5;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.2;
+
+    -fx-pref-height: 48;
+    -fx-font-size: 14px;
+
+    -fx-text-fill: #102443;
+    -fx-prompt-text-fill: #A3988D;
+
+    -fx-padding: 0 14;
+}
+.payment-scroll .payment-field:hover {
+    -fx-border-color: #C99A45;
+}
+.payment-scroll .payment-field:focused {
+    -fx-border-color: #C58B29;
+    -fx-border-width: 1.5;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(201, 154, 69, 0.18),
+            8, 0.1, 0, 0
+    );
+}
+.payment-scroll .cash-confirmation {
+    -fx-font-size: 14px;
+    -fx-text-fill: #102443;
+    -fx-cursor: hand;
+}
+.payment-scroll .cash-confirmation .box {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 4;
+
+    -fx-border-color: #C99A45;
+    -fx-border-radius: 4;
+}
+.payment-scroll .cash-confirmation:selected .box {
+    -fx-background-color: #C99A45;
+}
+.payment-scroll .cash-confirmation:selected .mark {
+    -fx-background-color: #102443;
+}
+.payment-scroll .payment-hint {
+    -fx-font-size: 12px;
+    -fx-text-fill: #89745C;
+    -fx-font-style: italic;
+}
+.payment-scroll .payment-error {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #B3261E;
+}
+.payment-scroll .pay-deposit-button {
+    -fx-background-color: linear-gradient(
+            to bottom,
+            #F8D78F,
+            #E3B15A,
+            #BE8430
+    );
+
+    -fx-background-radius: 12;
+
+    -fx-font-family: "Georgia";
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+
+    -fx-min-height: 58;
+    -fx-cursor: hand;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(130, 85, 25, 0.25),
+            10, 0.1, 0, 4
+    );
+}
+.payment-scroll .pay-deposit-button:hover {
+    -fx-background-color: linear-gradient(
+            to bottom,
+            #FFE5A9,
+            #E9BA69,
+            #C9953E
+    );
+}
+.payment-scroll .pay-deposit-button:disabled {
+    -fx-opacity: 0.6;
+}
+.payment-scroll .payment-back-button {
+    -fx-background-color: transparent;
+
+    -fx-border-color: #C99A45;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102443;
+
+    -fx-pref-height: 42;
+    -fx-cursor: hand;
+}
+.payment-scroll .payment-back-button:hover {
+    -fx-background-color: #F4E2C7;
+}
+.payment-scroll .payment-back-button:disabled {
+    -fx-opacity: 0.6;
+}
+
+/* Success Dialogs: shared CustomAlert uses custom-alert.css. */
+.payment-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+}
+.payment-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #C9A36B;
+    -fx-background-radius: 10;
+}
+.payment-scroll .scroll-bar .increment-button,
+.payment-scroll .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}

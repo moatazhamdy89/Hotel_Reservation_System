@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToHeight="true" fitToWidth="true"
+            hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+            style="-fx-background: #F8F5EE;"
+            stylesheets="@../../css/receptionist.css"
+            xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/26"
+            fx:controller="gui.controller.receptionist.ProfileController">
+
+    <VBox spacing="15" style="-fx-background-color: #F8F5EE;">
+        <padding>
+            <Insets bottom="20" left="25" right="25" top="20"/>
+        </padding>
+
+        <!-- PAGE TITLE -->
+        <VBox spacing="4">
+            <Label styleClass="profile-page-title" text="My Profile"/>
+            <Label styleClass="profile-subtitle"
+                   text="View your personal and employment information."/>
+        </VBox>
+
+        <!-- PROFILE HEADER -->
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="profile-header">
+
+            <StackPane minHeight="85" minWidth="85"
+                       prefHeight="85" prefWidth="85"
+                       styleClass="profile-avatar">
+                <Label fx:id="initialsLabel"
+                       style="-fx-text-fill: #C6A15B;
+                              -fx-font-size: 27px;
+                              -fx-font-weight: bold;
+                              -fx-alignment: CENTER;"/>
+            </StackPane>
+
+            <VBox alignment="CENTER_LEFT" spacing="7" HBox.hgrow="ALWAYS">
+                <Label fx:id="headerName" styleClass="profile-header-name"/>
+                <Label fx:id="headerRole" styleClass="profile-header-role"
+                       text="Receptionist"/>
+                <Label fx:id="headerId" styleClass="profile-header-id"/>
+            </VBox>
+
+            <!-- SHIFT CARD -->
+            <HBox alignment="CENTER" spacing="10" styleClass="profile-shift-card">
+                <ImageView fitHeight="40" fitWidth="40" preserveRatio="true">
+                    <image>
+                        <Image url="@../../images/icons/shift.png"/>
+                    </image>
+                    <HBox.margin>
+                        <Insets top="2"/>
+                    </HBox.margin>
+                </ImageView>
+                <Label fx:id="headerShift" styleClass="profile-shift-text"/>
+            </HBox>
+        </HBox>
+
+        <!-- PERSONAL INFORMATION -->
+        <VBox spacing="14" styleClass="profile-info-card">
+            <Label styleClass="profile-section-title" text="Personal Information"/>
+            <Separator styleClass="profile-separator"/>
+
+            <GridPane hgap="25" vgap="18">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                </columnConstraints>
+
+                <!-- FULL NAME -->
+                <HBox alignment="CENTER_LEFT" spacing="12"
+                      GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <StackPane styleClass="profile-field-icon">
+                        <ImageView fitHeight="26" fitWidth="26" preserveRatio="true">
+                            <image>
+                                <Image url="@../../images/icons/profile.png"/>
+                            </image>
+                            <StackPane.margin>
+                                <Insets bottom="3" right="6"/>
+                            </StackPane.margin>
+                        </ImageView>
+                    </StackPane>
+                    <VBox spacing="5">
+                        <Label styleClass="profile-field-caption" text="Full Name"/>
+                        <Label fx:id="fullName" styleClass="profile-field-value"/>
+                    </VBox>
+                </HBox>
+
+                <!-- NATIONAL ID -->
+                <HBox alignment="CENTER_LEFT" spacing="12"
+                      GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <StackPane styleClass="profile-field-icon">
+                        <ImageView fitHeight="26" fitWidth="26" preserveRatio="true">
+                            <image>
+                                <Image url="@../../images/icons/national-id.png"/>
+                            </image>
+                            <StackPane.margin>
+                                <Insets bottom="2"/>
+                            </StackPane.margin>
+                        </ImageView>
+                    </StackPane>
+                    <VBox spacing="5">
+                        <Label styleClass="profile-field-caption" text="National ID"/>
+                        <Label fx:id="nationalId" styleClass="profile-field-value"/>
+                    </VBox>
+                </HBox>
+
+                <!-- GENDER -->
+                <HBox alignment="CENTER_LEFT" spacing="12"
+                      GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <StackPane styleClass="profile-field-icon">
+                        <ImageView fitHeight="26" fitWidth="26" preserveRatio="true">
+                            <image>
+                                <Image url="@../../images/icons/gender.png"/>
+                            </image>
+                        </ImageView>
+                    </StackPane>
+                    <VBox spacing="5">
+                        <Label styleClass="profile-field-caption" text="Gender"/>
+                        <Label fx:id="gender" styleClass="profile-field-value"/>
+                    </VBox>
+                </HBox>
+
+                <!-- AGE -->
+                <HBox alignment="CENTER_LEFT" spacing="12"
+                      GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <StackPane styleClass="profile-field-icon">
+                        <ImageView fitHeight="26" fitWidth="26" preserveRatio="true">
+                            <image>
+                                <Image url="@../../images/icons/age.png"/>
+                            </image>
+                        </ImageView>
+                    </StackPane>
+                    <VBox spacing="5">
+                        <Label styleClass="profile-field-caption" text="Age"/>
+                        <Label fx:id="age" styleClass="profile-field-value"/>
+                    </VBox>
+                </HBox>
+
+                <rowConstraints>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                </rowConstraints>
+            </GridPane>
+        </VBox>
+
+        <!-- CONTACT INFORMATION -->
+        <VBox spacing="14" styleClass="profile-info-card">
+            <Label styleClass="profile-section-title" text="Contact Information"/>
+            <Separator styleClass="profile-separator"/>
+
+            <GridPane hgap="25" vgap="15">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                </columnConstraints>
+
+                <!-- EMAIL -->
+                <HBox alignment="CENTER_LEFT" spacing="12"
+                      GridPane.columnIndex="0">
+                    <StackPane styleClass="profile-field-icon">
+                        <ImageView fitHeight="26" fitWidth="26" preserveRatio="true">
+                            <image>
+                                <Image url="@../../images/icons/email.png"/>
+                            </image>
+                            <StackPane.margin>
+                                <Insets bottom="5" left="3"/>
+                            </StackPane.margin>
+                        </ImageView>
+                    </StackPane>
+                    <VBox spacing="5">
+                        <Label styleClass="profile-field-caption" text="Email Address"/>
+                        <Label fx:id="email" styleClass="profile-field-value"
+                               wrapText="true"/>
+                    </VBox>
+                </HBox>
+
+                <!-- PHONE -->
+                <HBox alignment="CENTER_LEFT" spacing="12"
+                      GridPane.columnIndex="1">
+                    <StackPane styleClass="profile-field-icon">
+                        <ImageView fitHeight="26" fitWidth="26" preserveRatio="true">
+                            <image>
+                                <Image url="@../../images/icons/phone.png"/>
+                            </image>
+                            <StackPane.margin>
+                                <Insets bottom="5" left="7"/>
+                            </StackPane.margin>
+                        </ImageView>
+                    </StackPane>
+                    <VBox spacing="5">
+                        <Label styleClass="profile-field-caption" text="Phone Number"/>
+                        <Label fx:id="phone" styleClass="profile-field-value"/>
+                    </VBox>
+                </HBox>
+
+                <rowConstraints>
+                    <RowConstraints/>
+                </rowConstraints>
+            </GridPane>
+        </VBox>
+
+        <!-- EMPLOYMENT INFORMATION -->
+        <VBox spacing="14" styleClass="profile-info-card">
+            <Label styleClass="profile-section-title"
+                   text="Employment Information"/>
+            <Separator styleClass="profile-separator"/>
+
+            <GridPane hgap="20" vgap="15">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.34"/>
+                </columnConstraints>
+
+                <!-- EMPLOYEE ID -->
+                <HBox alignment="CENTER_LEFT" spacing="12"
+                      GridPane.columnIndex="0">
+                    <StackPane styleClass="profile-field-icon">
+                        <ImageView fitHeight="26" fitWidth="26" preserveRatio="true">
+                            <image>
+                                <Image url="@../../images/icons/employee-id.png"/>
+                            </image>
+                            <StackPane.margin>
+                                <Insets bottom="1" left="2"/>
+                            </StackPane.margin>
+                        </ImageView>
+                    </StackPane>
+                    <VBox spacing="5">
+                        <Label styleClass="profile-field-caption" text="Employee ID"/>
+                        <Label fx:id="userId" styleClass="profile-field-value"/>
+                    </VBox>
+                </HBox>
+
+                <!-- ROLE -->
+                <HBox alignment="CENTER_LEFT" spacing="12"
+                      GridPane.columnIndex="1">
+                    <StackPane styleClass="profile-field-icon">
+                        <ImageView fitHeight="26" fitWidth="26" preserveRatio="true">
+                            <image>
+                                <Image url="@../../images/icons/role.png"/>
+                            </image>
+                            <StackPane.margin>
+                                <Insets bottom="1" left="4"/>
+                            </StackPane.margin>
+                        </ImageView>
+                    </StackPane>
+                    <VBox spacing="5">
+                        <Label styleClass="profile-field-caption" text="Role"/>
+                        <Label fx:id="role" styleClass="profile-field-value"/>
+                    </VBox>
+                </HBox>
+
+                <!-- WORKING SHIFT -->
+                <HBox alignment="CENTER_LEFT" spacing="12"
+                      GridPane.columnIndex="2">
+                    <StackPane styleClass="profile-field-icon">
+                        <ImageView fitHeight="26" fitWidth="26" preserveRatio="true">
+                            <image>
+                                <Image url="@../../images/icons/shift.png"/>
+                            </image>
+                            <StackPane.margin>
+                                <Insets right="5" top="3"/>
+                            </StackPane.margin>
+                        </ImageView>
+                        <HBox.margin>
+                            <Insets right="8"/>
+                        </HBox.margin>
+                    </StackPane>
+                    <VBox spacing="5">
+                        <Label styleClass="profile-field-caption" text="Working Shift"/>
+                        <Label fx:id="shift" styleClass="profile-field-value"/>
+                    </VBox>
+                </HBox>
+
+                <rowConstraints>
+                    <RowConstraints/>
+                </rowConstraints>
+            </GridPane>
+        </VBox>
+
+        <!-- FOOTER -->
+        <HBox alignment="CENTER">
+            <Label styleClass="profile-footer"
+                   text="Exceptional stays. Unforgettable experiences."/>
+        </HBox>
+
+    </VBox>
+</ScrollPane>

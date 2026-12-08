@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns:fx="http://javafx.com/fxml" fx:controller="gui.controller.guest.EventHallController"
+            fitToWidth="true" hbarPolicy="NEVER" stylesheets="@../../css/guest.css">
+    <content>
+        <VBox spacing="18" styleClass="halls-page">
+            <Label text="Event Halls" styleClass="page-title"/>
+            <Label text="Choose the perfect hall for your event" styleClass="page-subtitle"/>
+            <Label fx:id="hallCount" text="Loading event halls..." styleClass="page-subtitle"/>
+            <TilePane fx:id="hallsContainer" hgap="16" vgap="16" prefColumns="3"/>
+        </VBox>
+    </content>
+</ScrollPane>

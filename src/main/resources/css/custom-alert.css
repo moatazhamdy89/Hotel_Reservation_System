@@ -1,0 +1,162 @@
+
+.custom-alert {
+    -fx-background-color: #F8F7F4;
+    -fx-background-radius: 20;
+    -fx-border-color: #D6B477;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 20;
+    -fx-padding: 28;
+
+    -fx-effect: dropshadow(
+            gaussian, rgba(0,0,0,0.25),
+            20, 0, 0, 5
+    );
+}
+
+.alert-crown {
+    -fx-font-size: 42px;
+    -fx-text-fill: #B17B25;
+}
+
+.alert-hotel-name {
+    -fx-font-family: Georgia;
+    -fx-font-size: 27px;
+    -fx-font-style: italic;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+}
+
+.alert-separator {
+    -fx-background-color: #D6B477;
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+}
+
+.alert-icon-container {
+    -fx-background-radius: 100;
+    -fx-border-radius: 100;
+    -fx-border-width: 1.5;
+}
+
+.alert-icon {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.success-icon {
+    -fx-background-color: #F1E5CE;
+    -fx-border-color: #C49B52;
+}
+
+.success-icon .alert-icon {
+    -fx-text-fill: #B17B25;
+}
+
+.error-icon {
+    -fx-background-color: #F5E5E1;
+    -fx-border-color: #B65349;
+}
+
+.error-icon .alert-icon {
+    -fx-text-fill: #B65349;
+}
+
+.warning-icon {
+    -fx-background-color: #FFF0D2;
+    -fx-border-color: #D69B39;
+}
+
+.warning-icon .alert-icon {
+    -fx-text-fill: #B17B25;
+}
+
+.information-icon {
+    -fx-background-color: #E5EBF4;
+    -fx-border-color: #102344;
+}
+
+.information-icon .alert-icon {
+    -fx-text-fill: #102344;
+}
+
+.alert-title {
+    -fx-font-family: Georgia;
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102344;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.alert-message {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-text-fill: #687180;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+    -fx-line-spacing: 5px;
+}
+
+.alert-button {
+    -fx-background-color: #102344;
+    -fx-background-radius: 10;
+    -fx-text-fill: #F8D992;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.alert-button:hover {
+    -fx-background-color: #203A60;
+}
+
+.alert-button:pressed {
+    -fx-background-color: #0B192F;
+}
+
+.alert-footer {
+    -fx-font-size: 10px;
+    -fx-font-style: italic;
+    -fx-text-fill: #9A8B75;
+}
+.alert-cancel-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #102344;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: #102344;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.alert-cancel-button:hover {
+    -fx-background-color: #F1EDE5;
+}
+
+
+/* Alert Input */
+
+.alert-input {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #D6B477;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-font-size: 13px;
+    -fx-text-fill: #102344;
+    -fx-prompt-text-fill: #929292;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.alert-input .content {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+}
+
+.alert-input:focused {
+    -fx-border-color: #B17B25;
+    -fx-border-width: 1.5;
+}

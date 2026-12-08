@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml" spacing="12" prefWidth="420" styleClass="review-form">
+  <Label text="Completed Reservation"/>
+  <ComboBox fx:id="reservation" maxWidth="Infinity"/>
+  <Label text="Rating (1 - 5)"/>
+  <ComboBox fx:id="rating"/>
+  <Label text="Your Comment (Optional)"/>
+  <TextArea fx:id="comment" promptText="Tell us about your experience..." wrapText="true" prefRowCount="4"/>
+  <Button fx:id="save" maxWidth="Infinity" styleClass="review-form-save"/>
+</VBox>

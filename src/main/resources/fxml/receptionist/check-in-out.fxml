@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="gui.controller.receptionist.CheckInOutController"
+      prefWidth="840"
+      prefHeight="650"
+      spacing="16"
+      stylesheets="@../../css/receptionist.css"
+      style="-fx-background-color:#FCF7F3;
+             -fx-padding:25;">
+
+    <!-- PAGE HEADER -->
+
+    <HBox spacing="15" alignment="CENTER_LEFT">
+
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+
+            <Label text="Check-in / Check-out"
+                   style="-fx-font-size:30px;
+                          -fx-font-weight:bold;
+                          -fx-text-fill:#102344;"/>
+
+            <Label text="Manage guest arrivals and departures."
+                   style="-fx-font-size:14px;
+                          -fx-text-fill:#687180;"/>
+
+        </VBox>
+
+        <HBox spacing="10"
+              alignment="CENTER_LEFT"
+              styleClass="date-card">
+
+            <Label text="▦"
+                   styleClass="date-icon"/>
+
+            <VBox spacing="4">
+
+                <Label text="Today's Date"
+                       styleClass="detail-caption"/>
+
+                <Label fx:id="todayDateLabel"
+                       styleClass="date-value"/>
+
+            </VBox>
+
+        </HBox>
+
+    </HBox>
+
+    <!-- SEARCH AND FILTER -->
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <TextField fx:id="searchField"
+                   promptText="Search reservation ID, guest or room..."
+                   prefHeight="38"
+                   HBox.hgrow="ALWAYS"
+                   styleClass="receptionist-input"/>
+
+        <ComboBox fx:id="filterBox"
+                  prefWidth="175"
+                  prefHeight="38"
+                  styleClass="receptionist-input"/>
+
+        <Button text="Refresh"
+                onAction="#refresh"
+                prefHeight="38"
+                styleClass="receptionist-secondary-button"/>
+
+    </HBox>
+
+    <!-- RESERVATIONS TABLE -->
+
+    <TableView fx:id="reservationsTable"
+               prefHeight="330"
+               VBox.vgrow="ALWAYS">
+
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+
+        <columns>
+
+            <TableColumn fx:id="idColumn"
+                         text="ID"
+                         prefWidth="65"/>
+
+            <TableColumn fx:id="guestColumn"
+                         text="Guest Name"
+                         prefWidth="155"/>
+
+            <TableColumn fx:id="roomColumn"
+                         text="Room"
+                         prefWidth="75"/>
+
+            <TableColumn fx:id="checkInColumn"
+                         text="Check-in"
+                         prefWidth="115"/>
+
+            <TableColumn fx:id="checkOutColumn"
+                         text="Check-out"
+                         prefWidth="115"/>
+
+            <TableColumn fx:id="statusColumn"
+                         text="Status"
+                         prefWidth="125"/>
+
+        </columns>
+
+    </TableView>
+
+    <!-- SELECTED RESERVATION -->
+
+    <VBox spacing="12"
+          styleClass="receptionist-details-card">
+
+        <Label text="Selected Reservation"
+               style="-fx-font-size:19px;
+                      -fx-font-weight:bold;
+                      -fx-text-fill:#102344;"/>
+
+        <HBox spacing="20">
+
+            <VBox spacing="4"
+                  HBox.hgrow="ALWAYS">
+
+                <Label text="Guest"
+                       styleClass="detail-caption"/>
+
+                <Label fx:id="guestNameLabel"
+                       text="—"
+                       styleClass="detail-value"/>
+
+            </VBox>
+
+            <VBox spacing="4"
+                  HBox.hgrow="ALWAYS">
+
+                <Label text="Room"
+                       styleClass="detail-caption"/>
+
+                <Label fx:id="roomLabel"
+                       text="—"
+                       styleClass="detail-value"/>
+
+            </VBox>
+
+            <VBox spacing="4"
+                  HBox.hgrow="ALWAYS">
+
+                <Label text="Deposit"
+                       styleClass="detail-caption"/>
+
+                <Label fx:id="depositLabel"
+                       text="—"
+                       styleClass="detail-value"/>
+
+            </VBox>
+
+            <VBox spacing="4"
+                  HBox.hgrow="ALWAYS">
+
+                <Label text="Room Status"
+                       styleClass="detail-caption"/>
+
+                <Label fx:id="roomStatusLabel"
+                       text="—"
+                       styleClass="detail-value"/>
+
+            </VBox>
+
+        </HBox>
+
+        <Label fx:id="messageLabel"
+               text="Select a reservation to continue."
+               wrapText="true"
+               style="-fx-font-size:12px;
+                      -fx-text-fill:#687180;"/>
+
+        <!-- ACTION BUTTONS -->
+
+        <HBox spacing="12">
+
+            <Button fx:id="checkInButton"
+                    text="Check-in Guest"
+                    onAction="#handleCheckIn"
+                    disable="true"
+                    prefHeight="40"
+                    maxWidth="Infinity"
+                    HBox.hgrow="ALWAYS"
+                    styleClass="receptionist-gold-button"/>
+
+            <Button fx:id="checkOutButton"
+                    text="Check-out Guest"
+                    onAction="#handleCheckOut"
+                    disable="true"
+                    prefHeight="40"
+                    maxWidth="Infinity"
+                    HBox.hgrow="ALWAYS"
+                    styleClass="receptionist-gold-button"/>
+
+        </HBox>
+
+    </VBox>
+
+</VBox>

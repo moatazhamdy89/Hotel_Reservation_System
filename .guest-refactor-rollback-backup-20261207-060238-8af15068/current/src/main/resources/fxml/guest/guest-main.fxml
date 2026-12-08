@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:id="guestRoot"
+            fx:controller="gui.controller.guest.GuestMainController"
+            prefWidth="1050"
+            prefHeight="650"
+            stylesheets="@../../css/guest.css"
+            style="-fx-background-color:#FCF7F3;">
+
+    <!-- SIDEBAR -->
+
+    <left>
+
+        <VBox prefWidth="210"
+              spacing="8"
+              style="-fx-background-color:#102344;
+                     -fx-padding:10 8 10 8;">
+
+            <!-- HOTEL LOGO -->
+
+            <VBox alignment="CENTER"
+                  spacing="2"
+                  style="-fx-padding:0 0 10 0;">
+
+                <ImageView fitWidth="200"
+                           fitHeight="160"
+                           preserveRatio="true"
+                           smooth="true">
+
+                    <image>
+                        <Image url="@../../images/hotel-logo-white.png"/>
+                    </image>
+
+                </ImageView>
+
+                <Label text="Guest"
+                       style="-fx-text-fill:#E6B75C;
+                              -fx-font-size:14px;
+                              -fx-font-weight:bold;"/>
+
+            </VBox>
+
+            <!-- BOOK A ROOM -->
+
+            <Button text="Book a Room"
+                    onAction="#showBooking"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="elite-nav-button, elite-nav-active">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+
+                        <image>
+                            <Image url="@../../images/icons/sidebar-icons/rooms-active.png"/>
+                        </image>
+
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+            <!-- MY RESERVATIONS -->
+
+            <Button text="My Reservations"
+                    onAction="#showMyReservations"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="elite-nav-button">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+
+                        <image>
+                            <Image url="@../../images/icons/sidebar-icons/reservations.png"/>
+                        </image>
+
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+            <!-- MY INVOICES -->
+
+            <Button text="My Invoices"
+                    onAction="#showMyInvoices"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="elite-nav-button">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+
+                        <image>
+                            <Image url="@../../images/icons/sidebar-icons/invoices1.png"/>
+                        </image>
+
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+            <!-- SERVICES -->
+
+            <Button text="Services"
+                    onAction="#showServices"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="elite-nav-button">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+
+                        <image>
+                            <Image url="@../../images/icons/sidebar-icons/services.png"/>
+                        </image>
+
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+            <!-- EVENTS -->
+
+            <Button text="Events"
+                    onAction="#showEventHalls"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="elite-nav-button">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+
+                        <image>
+                            <Image url="@../../images/icons/sidebar-icons/events.png"/>
+                        </image>
+
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+            <!-- REVIEWS -->
+
+            <Button text="Reviews"
+                    onAction="#showReviews"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="elite-nav-button">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+
+                        <image>
+                            <Image url="@../../images/icons/sidebar-icons/reviews.png"/>
+                        </image>
+
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+            <!-- MY PROFILE -->
+
+            <Button text="My Profile"
+                    onAction="#showMyProfile"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="elite-nav-button">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+
+                        <image>
+                            <Image url="@../../images/icons/sidebar-icons/my-profile.png"/>
+                        </image>
+
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Separator styleClass="sidebar-separator"/>
+
+            <!-- LOGOUT -->
+
+            <Button text="Logout"
+                    onAction="#logout"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    styleClass="elite-nav-button">
+
+                <graphic>
+                    <ImageView fitWidth="22"
+                               fitHeight="22"
+                               preserveRatio="true"
+                               smooth="true">
+
+                        <image>
+                            <Image url="@../../images/icons/sidebar-icons/logout.png"/>
+                        </image>
+
+                    </ImageView>
+                </graphic>
+
+            </Button>
+
+        </VBox>
+
+    </left>
+
+    <!-- MAIN CONTENT -->
+
+    <center>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    style="-fx-background:#FCF7F3;
+                           -fx-background-color:transparent;">
+
+            <VBox spacing="24"
+                  style="-fx-padding:30;
+                         -fx-background-color:#FCF7F3;">
+
+                <!-- PAGE HEADER -->
+
+                <VBox spacing="8">
+
+                    <Label fx:id="welcomeLabel"
+                           text="Welcome!"
+                           wrapText="true"
+                           style="-fx-text-fill:#102344;
+                                  -fx-font-size:30px;
+                                  -fx-font-weight:bold;"/>
+
+                    <Label text="Enjoy your stay at Elite Hotel."
+                           style="-fx-text-fill:#687180;
+                                  -fx-font-size:14px;"/>
+
+                    <Separator/>
+
+                    <Label text="Book a Room"
+                           style="-fx-text-fill:#102344;
+                                  -fx-font-size:24px;
+                                  -fx-font-weight:bold;"/>
+
+                    <Label text="Explore our rooms, then reserve the type you love."
+                           wrapText="true"
+                           style="-fx-text-fill:#687180;
+                                  -fx-font-size:14px;"/>
+
+                </VBox>
+
+                <!-- MATCHING FILTERS -->
+
+                <HBox spacing="12"
+                      alignment="BOTTOM_LEFT">
+
+                    <VBox spacing="7"
+                          HBox.hgrow="ALWAYS">
+
+                        <Label text="Check-in Date"
+                               styleClass="filter-label"/>
+
+                        <DatePicker fx:id="checkInPicker"
+                                    maxWidth="Infinity"
+                                    prefHeight="40"/>
+
+                    </VBox>
+
+                    <VBox spacing="7"
+                          HBox.hgrow="ALWAYS">
+
+                        <Label text="Check-out Date"
+                               styleClass="filter-label"/>
+
+                        <DatePicker fx:id="checkOutPicker"
+                                    maxWidth="Infinity"
+                                    prefHeight="40"/>
+
+                    </VBox>
+
+                    <VBox spacing="7"
+                          HBox.hgrow="ALWAYS">
+
+                        <Label text="Room Type"
+                               styleClass="filter-label"/>
+
+                        <ComboBox fx:id="roomTypeCombo"
+                                  maxWidth="Infinity"
+                                  prefHeight="40"/>
+
+                    </VBox>
+
+                    <VBox spacing="7"
+                          prefWidth="85">
+
+                        <Label text="Guests"
+                               styleClass="filter-label"/>
+
+                        <ComboBox fx:id="guestsCombo"
+                                  maxWidth="Infinity"
+                                  prefHeight="40"/>
+
+                    </VBox>
+
+                    <Button fx:id="searchButton"
+                            text="Find Match"
+                            onAction="#findMatches"
+                            prefWidth="120"
+                            prefHeight="40"
+                            style="-fx-background-color:#102344;
+                                   -fx-text-fill:white;
+                                   -fx-font-size:14px;
+                                   -fx-font-weight:bold;
+                                   -fx-background-radius:10;"/>
+
+                </HBox>
+
+                <!-- ROOMS HEADER -->
+
+                <HBox spacing="12"
+                      alignment="CENTER_LEFT">
+
+                    <Label text="Explore Our Rooms"
+                           style="-fx-text-fill:#102344;
+                                  -fx-font-size:21px;
+                                  -fx-font-weight:bold;"/>
+
+                    <Button text="Show All Rooms"
+                            onAction="#showAllRooms"/>
+
+                </HBox>
+
+                <Label fx:id="statusLabel"
+                       wrapText="true"
+                       style="-fx-text-fill:#687180;"/>
+
+                <VBox fx:id="roomsContainer"
+                      spacing="16"
+                      fillWidth="true">
+                    <Label fx:id="noRoomsLabel" text="No rooms found." visible="false" managed="false" wrapText="true"/>
+                </VBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+</BorderPane>

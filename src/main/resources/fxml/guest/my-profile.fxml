@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns:fx="http://javafx.com/fxml" fx:controller="gui.controller.guest.MyProfileController"
+            fitToWidth="true" hbarPolicy="NEVER" stylesheets="@../../css/guest.css">
+  <content>
+    <VBox spacing="13" styleClass="profile-page">
+      <Label text="My Profile" styleClass="page-title"/>
+      <Label text="Manage your guest experience at Elite Hotel." styleClass="page-subtitle"/>
+      <HBox spacing="17" alignment="CENTER_LEFT" styleClass="profile-hero">
+        <StackPane minWidth="68" minHeight="68" maxWidth="68" maxHeight="68" styleClass="avatar">
+          <Label fx:id="initials" styleClass="initials"/>
+        </StackPane>
+        <VBox spacing="4">
+          <Label text="ELITE HOTEL • GUEST" styleClass="hero-brand"/>
+          <Label fx:id="fullName" styleClass="hero-name"/>
+          <Label fx:id="guestId" styleClass="hero-id"/>
+        </VBox>
+      </HBox>
+      <HBox spacing="15" alignment="TOP_LEFT">
+        <VBox spacing="10" styleClass="profile-card" HBox.hgrow="ALWAYS">
+          <Label text="Personal Information" styleClass="card-title"/>
+          <VBox styleClass="profile-field"><Label text="First name" styleClass="field-title"/><Label fx:id="firstName" styleClass="field-value"/></VBox>
+          <VBox styleClass="profile-field"><Label text="Last name" styleClass="field-title"/><Label fx:id="lastName" styleClass="field-value"/></VBox>
+          <VBox styleClass="profile-field"><Label text="Gender" styleClass="field-title"/><Label fx:id="gender" styleClass="field-value"/></VBox>
+          <VBox styleClass="profile-field"><Label text="Age" styleClass="field-title"/><Label fx:id="age" styleClass="field-value"/></VBox>
+          <VBox styleClass="profile-field"><Label text="Nationality" styleClass="field-title"/><Label fx:id="nationality" styleClass="field-value"/></VBox>
+        </VBox>
+        <VBox spacing="10" styleClass="profile-card" HBox.hgrow="ALWAYS">
+          <Label text="Contact Information" styleClass="card-title"/>
+          <VBox styleClass="profile-field"><Label text="Email address" styleClass="field-title"/><Label fx:id="email" styleClass="field-value"/></VBox>
+          <VBox styleClass="profile-field"><Label text="Phone number" styleClass="field-title"/><Label fx:id="phone" styleClass="field-value"/></VBox>
+          <VBox styleClass="profile-field"><Label text="Account type" styleClass="field-title"/><Label fx:id="role" styleClass="field-value"/></VBox>
+        </VBox>
+      </HBox>
+      <VBox spacing="10" styleClass="profile-card">
+        <Label text="Elite Loyalty Program" styleClass="card-title"/>
+        <HBox fx:id="loyaltyStats" spacing="16">
+          <VBox spacing="6" prefWidth="0" maxWidth="Infinity" styleClass="stat-card" HBox.hgrow="ALWAYS"><Label text="Membership" styleClass="stat-title"/><Label fx:id="membership" styleClass="stat-value"/></VBox>
+          <VBox spacing="6" prefWidth="0" maxWidth="Infinity" styleClass="stat-card" HBox.hgrow="ALWAYS"><Label text="Loyalty points" styleClass="stat-title"/><Label fx:id="points" styleClass="stat-value"/></VBox>
+          <VBox spacing="6" prefWidth="0" maxWidth="Infinity" styleClass="stat-card" HBox.hgrow="ALWAYS"><Label text="Discount" styleClass="stat-title"/><Label fx:id="discount" styleClass="stat-value"/></VBox>
+        </HBox>
+        <ProgressBar fx:id="progress" maxWidth="Infinity"/>
+        <Label fx:id="progressText" styleClass="progress-text" wrapText="true"/>
+      </VBox>
+    </VBox>
+  </content>
+</ScrollPane>

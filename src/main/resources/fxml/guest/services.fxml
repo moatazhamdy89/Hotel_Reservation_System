@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns:fx="http://javafx.com/fxml" fx:controller="gui.controller.guest.ServicesController"
+            fitToWidth="true" hbarPolicy="NEVER" stylesheets="@../../css/guest.css">
+  <content><VBox spacing="18" styleClass="services-page">
+    <Label text="Hotel Activities" styleClass="page-title"/>
+    <Label text="Explore our activities and book during your stay."/>
+    <Label fx:id="status" text="Loading activities..."/>
+    <TilePane fx:id="cards" hgap="16" vgap="16" prefColumns="2"/>
+  </VBox></content>
+</ScrollPane>

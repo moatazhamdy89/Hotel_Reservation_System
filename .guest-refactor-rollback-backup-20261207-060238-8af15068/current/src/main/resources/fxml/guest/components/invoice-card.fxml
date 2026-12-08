@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<HBox xmlns:fx="http://javafx.com/fxml" fx:controller="gui.controller.guest.components.InvoiceCardController" spacing="15" alignment="CENTER_LEFT" styleClass="invoice-card">
+  <StackPane minWidth="125" minHeight="160" prefWidth="125" prefHeight="160" maxWidth="125" maxHeight="160" styleClass="invoice-room-image">
+    <ImageView fx:id="image" fitWidth="125" fitHeight="160" preserveRatio="false"/>
+    <Label fx:id="fallback" wrapText="true"/>
+  </StackPane>
+  <VBox spacing="8" prefWidth="190" HBox.hgrow="ALWAYS">
+    <Label fx:id="invoiceId" wrapText="true" styleClass="invoice-id"/>
+    <Label fx:id="bookingId" wrapText="true" styleClass="invoice-date"/>
+    <Label fx:id="title" wrapText="true" styleClass="invoice-room-title"/>
+    <VBox fx:id="detail1" spacing="2"><Label fx:id="detailTitle1" wrapText="true" styleClass="invoice-detail-title"/><Label fx:id="detailValue1" wrapText="true" styleClass="invoice-detail-value"/></VBox>
+    <VBox fx:id="detail2" spacing="2"><Label fx:id="detailTitle2" wrapText="true" styleClass="invoice-detail-title"/><Label fx:id="detailValue2" wrapText="true" styleClass="invoice-detail-value"/></VBox>
+    <VBox fx:id="detail3" spacing="2"><Label fx:id="detailTitle3" wrapText="true" styleClass="invoice-detail-title"/><Label fx:id="detailValue3" wrapText="true" styleClass="invoice-detail-value"/></VBox>
+    <VBox fx:id="detail4" spacing="2"><Label fx:id="detailTitle4" wrapText="true" styleClass="invoice-detail-title"/><Label fx:id="detailValue4" wrapText="true" styleClass="invoice-detail-value"/></VBox>
+  </VBox>
+  <VBox spacing="7" prefWidth="260" HBox.hgrow="ALWAYS" styleClass="invoice-bill-summary">
+    <HBox fx:id="row1" spacing="8" alignment="CENTER_LEFT"><Label fx:id="priceTitle1" styleClass="invoice-price-title" wrapText="true"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="priceValue1" styleClass="invoice-price-value" wrapText="true"/></HBox>
+    <HBox fx:id="row2" spacing="8" alignment="CENTER_LEFT"><Label fx:id="priceTitle2" styleClass="invoice-price-title" wrapText="true"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="priceValue2" styleClass="invoice-price-value" wrapText="true"/></HBox>
+    <HBox fx:id="row3" spacing="8" alignment="CENTER_LEFT"><Label fx:id="priceTitle3" styleClass="invoice-price-title" wrapText="true"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="priceValue3" styleClass="invoice-price-value" wrapText="true"/></HBox>
+    <HBox fx:id="row4" spacing="8" alignment="CENTER_LEFT"><Label fx:id="priceTitle4" styleClass="invoice-price-title" wrapText="true"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="priceValue4" styleClass="invoice-price-value" wrapText="true"/></HBox>
+    <HBox fx:id="row5" spacing="8" alignment="CENTER_LEFT"><Label fx:id="priceTitle5" styleClass="invoice-price-title" wrapText="true"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="priceValue5" styleClass="invoice-price-value" wrapText="true"/></HBox>
+    <HBox fx:id="row6" spacing="8" alignment="CENTER_LEFT"><Label fx:id="priceTitle6" styleClass="invoice-price-title" wrapText="true"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="priceValue6" styleClass="invoice-price-value" wrapText="true"/></HBox>
+  </VBox>
+  <VBox spacing="15" alignment="CENTER" minWidth="110">
+    <Label fx:id="status" wrapText="true" styleClass="invoice-status"/>
+    <Label fx:id="settled" text="Fully Settled" wrapText="true" styleClass="invoice-detail-value"/>
+    <Button fx:id="pay" text="Pay Invoice" styleClass="pay-invoice-button" onAction="#pay"/>
+  </VBox>
+</HBox>

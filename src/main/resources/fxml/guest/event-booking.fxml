@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns:fx="http://javafx.com/fxml" fx:controller="gui.controller.guest.EventHallController"
+            fitToWidth="true" hbarPolicy="NEVER" stylesheets="@../../css/guest.css"
+            styleClass="event-booking-scroll">
+  <content>
+    <VBox spacing="20" styleClass="event-booking-page">
+      <VBox spacing="6">
+        <Label text="Book Event Hall" styleClass="event-booking-heading"/>
+        <Label text="Review the hall and choose your event time before paying the deposit." wrapText="true" styleClass="event-booking-subtitle"/>
+        <Separator/>
+      </VBox>
+      <FlowPane hgap="18" vgap="18" alignment="TOP_CENTER" rowValignment="TOP" styleClass="event-booking-columns">
+        <VBox spacing="15" prefWidth="420" minWidth="280" maxHeight="-1.0" styleClass="event-booking-card">
+          <StackPane fx:id="selectedImage" minHeight="200" prefHeight="220" styleClass="selected-hall-image"/>
+          <Label fx:id="hallName" styleClass="event-hall-heading" wrapText="true"/>
+          <Label fx:id="hallLocation" wrapText="true"/>
+          <Label fx:id="hallCapacity" wrapText="true"/>
+          <Separator/>
+          <Label text="Rental Price" styleClass="event-section-heading"/>
+          <Label fx:id="rentalPrice" styleClass="rental-price"/>
+        </VBox>
+        <VBox spacing="16" prefWidth="350" minWidth="290">
+          <VBox spacing="12" styleClass="event-booking-card">
+            <Label text="Event Details" styleClass="event-section-heading"/>
+            <Label text="Event Date"/>
+            <DatePicker fx:id="eventDate" promptText="Select event date" maxWidth="Infinity"/>
+            <Label text="Start Time"/>
+            <TextField fx:id="startTime" promptText="e.g. 18:00"/>
+            <Label text="End Time"/>
+            <TextField fx:id="endTime" promptText="e.g. 23:00"/>
+          </VBox>
+          <VBox spacing="12" styleClass="event-booking-summary">
+            <Label text="Booking Summary" styleClass="event-summary-title"/>
+            <Separator/>
+            <HBox spacing="10"><Label text="Total rental price"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="summaryRental"/></HBox>
+            <HBox spacing="10"><Label text="Required deposit (20%)"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="summaryDeposit"/></HBox>
+            <HBox spacing="10"><Label text="Remaining amount (80%)"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="summaryRemaining"/></HBox>
+          </VBox>
+          <Label fx:id="message" wrapText="true" styleClass="event-form-error"/>
+          <Button text="Continue to Payment" onAction="#continueToPayment" maxWidth="Infinity" styleClass="event-book-button"/>
+          <Button text="Back to Event Halls" onAction="#backToHalls" maxWidth="Infinity" styleClass="event-back-button"/>
+        </VBox>
+      </FlowPane>
+    </VBox>
+  </content>
+</ScrollPane>
