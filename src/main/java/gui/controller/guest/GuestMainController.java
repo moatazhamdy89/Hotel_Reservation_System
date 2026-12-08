@@ -324,6 +324,7 @@ public class GuestMainController {
                 "Something Went Wrong", message);
     }
 
+
     @FXML
     private void logout() {
         boolean confirmed = CustomAlert.confirm(
@@ -333,10 +334,15 @@ public class GuestMainController {
                 "Logout");
 
         if (confirmed) {
+            if (currentGuest != null) {
+                currentGuest.logout();
+            }
+
             sceneManager.logout();
             currentGuest = null;
         }
     }
+
 
     private void highlightNavigation(String selectedPage) {
         for (Node node : guestRoot.getLeft()
