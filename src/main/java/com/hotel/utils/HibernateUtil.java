@@ -52,7 +52,7 @@ public class HibernateUtil {
 
                 .setProperty(
                         "hibernate.connection.url",
-                        "jdbc:mysql://10.29.214.187:3306/hotel_reservation_system?sslMode=REQUIRED&tlsVersions=TLSv1.2")
+                        "jdbc:mysql://localhost:3306/hotel_reservation_system?sslMode=REQUIRED&tlsVersions=TLSv1.2")
 
                 .setProperty(
                         "hibernate.connection.username",
