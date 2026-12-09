@@ -337,3 +337,8 @@
 .register-field.password-input {
     -fx-padding: 0 36 0 10;
 }
+/* LOGIN LOADING */
+
+#loginButton:disabled {
+    -fx-opacity: 1;
+}
