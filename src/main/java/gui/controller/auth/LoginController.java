@@ -1,4 +1,3 @@
-
 package gui.controller.auth;
 
 import com.hotel.manager.UserManager;
@@ -6,6 +5,7 @@ import com.hotel.model.*;
 import gui.navigation.SceneManager;
 import gui.utils.PasswordHelper;
 
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
@@ -88,6 +88,10 @@ public class LoginController {
     @FXML
     private void handleLogin() {
 
+        if (loginButton.isDisabled()) {
+            return;
+        }
+
         String email = emailField.getText().trim();
         String password = passwordField.getText();
 
@@ -97,57 +101,94 @@ public class LoginController {
             return;
         }
 
+        ProgressIndicator spinner = new ProgressIndicator();
+        spinner.setMaxSize(24, 24);
+        spinner.setStyle("-fx-progress-color: #102443;");
+
+        message.setText("");
         loginButton.setDisable(true);
+        loginButton.setText("");
+        loginButton.setGraphic(spinner);
 
-        try {
-
-            User user = login(email, password);
-
-            if (user == null) {
-                message.setText("Invalid email or password.");
-                return;
+        Task<User> task = new Task<>() {
+            @Override
+            protected User call() {
+                return login(email, password);
             }
+        };
 
-            if (sceneManager == null) {
-                message.setText("Navigation error.");
-                return;
+        task.setOnSucceeded(event -> {
+
+            try {
+
+                User user = task.getValue();
+
+                if (user == null) {
+                    message.setText("Invalid email or password.");
+                    return;
+                }
+
+                if (sceneManager == null) {
+                    message.setText("Navigation error.");
+                    return;
+                }
+
+                passwordField.clear();
+                message.setText("");
+
+                if (user instanceof Guest) {
+
+                    sceneManager.openGuestHome((Guest) user);
+
+                } else if (user instanceof Receptionist) {
+
+                    sceneManager.openReceptionistHome(
+                            (Receptionist) user);
+
+                } else if (user instanceof Admin) {
+
+                    sceneManager.openAdminHome((Admin) user);
+
+                } else {
+
+                    message.setText("Welcome, " + user.getFirstName()
+                            + "! Role: " + user.getRole());
+                }
+
+            } catch (Exception e) {
+
+                message.setText("Login failed. Please try again.");
+                e.printStackTrace();
+
+            } finally {
+
+                loginButton.setGraphic(null);
+                loginButton.setText("Login");
+                loginButton.setDisable(false);
             }
+        });
 
-            passwordField.clear();
-            message.setText("");
+        task.setOnFailed(event -> {
 
-            if (user instanceof Guest) {
-
-                sceneManager.openGuestHome((Guest) user);
-
-            } else if (user instanceof Receptionist) {
-
-                sceneManager.openReceptionistHome(
-                        (Receptionist) user);
-
-            } else if (user instanceof Admin) {
-
-                sceneManager.openAdminHome((Admin) user);
-
-            } else {
-
-                message.setText("Welcome, " + user.getFirstName()
-                        + "! Role: " + user.getRole());
-            }
-
-        } catch (Exception e) {
+            loginButton.setGraphic(null);
+            loginButton.setText("Login");
+            loginButton.setDisable(false);
 
             message.setText("Login failed. Please try again.");
-            e.printStackTrace();
+            task.getException().printStackTrace();
+        });
 
-        } finally {
-
-            loginButton.setDisable(false);
-        }
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
     }
 
     @FXML
     private void openRegister() {
+
+        if (loginButton.isDisabled()) {
+            return;
+        }
 
         if (sceneManager == null) {
             message.setText(
